@@ -1,5 +1,5 @@
 // Arranque, navegación y pantallas de inicio y ajustes.
-import { BRANDS, logoUrl } from './brands.js';
+import { BRANDS, logoUrl, LEVELS } from './brands.js';
 import { settings, totalStars, resetStars } from './storage.js';
 import { speak, stopSpeaking, unlockSpeech, spanishVoices, hasSpeech, sayBrand } from './speech.js';
 import { unlockAudio, sfx } from './sounds.js';
@@ -73,10 +73,32 @@ function route() {
   view.focus({ preventScroll: true });
 }
 
+/** Ventana con opciones grandes (nivel). */
+function picker(title, options, current, onPick) {
+  const modal = el('div.modal', { onclick: (e) => { if (e.target === modal) modal.remove(); } },
+    el('div.modal-card.picker-card.pop-in', {},
+      el('h2', {}, title),
+      el('div.picker-grid', { dataset: { n: options.length } }, options.map((o) =>
+        el('button.picker-option', {
+          type: 'button', 'aria-pressed': String(o.id === current),
+          onclick: () => { modal.remove(); sfx.pop(); onPick(o); },
+        },
+        el('span.picker-icon', { 'aria-hidden': 'true' }, o.icon),
+        el('span.picker-label', {}, o.label),
+        el('span.picker-hint', {}, `${o.hint} · ${BRANDS.filter((b) => (b.level || 1) <= o.id).length} marcas`)))),
+      el('button.btn', { type: 'button', onclick: () => modal.remove() }, '✖ Cerrar')));
+  document.body.append(modal);
+  speak(title);
+}
+
 function renderHome() {
   const stars = totalStars();
+  const lvl = LEVELS.find((l) => l.id === (settings.get('level') || 1)) || LEVELS[0];
   view.replaceChildren(
     el('div.home-head', {},
+      el('button.chooser', { type: 'button', onclick: () => picker('¿Qué nivel?', LEVELS, lvl.id, (o) => {
+        settings.set('level', o.id); speak(`Nivel ${o.label}`); renderHome();
+      }) }, el('span.chooser-icon', { 'aria-hidden': 'true' }, lvl.icon), el('span', {}, lvl.label), el('span.chooser-caret', { 'aria-hidden': 'true' }, '▾')),
       el('p.home-stars', {}, stars ? `⭐ ${stars} ${stars === 1 ? 'estrella' : 'estrellas'}` : '¡Elige un juego!'),
       el('div.install-slot.home-install')),
     el('div.home-area', {},

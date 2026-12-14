@@ -18,6 +18,15 @@ que empieza a leer: interfaz predecible, colores suaves, botones grandes, sin ti
 5. **Escribe la marca** — tocar las letras en orden; cada letra se pronuncia y hay pista tras dos fallos.
 6. **Mi garaje** — todas las marcas para explorar, con las estrellas ganadas.
 
+## Niveles
+En la pantalla de inicio se elige el nivel (cada uno incluye las marcas del anterior):
+1. ⭐ **Fácil**: 40 marcas de siempre (SEAT, Renault, Ferrari, BMW…).
+2. ⭐⭐ **Medio**: 53, con las que se ven por España (MG, BYD, DS, Lancia, Abarth, Alpine, Polestar…).
+3. ⭐⭐⭐ **Difícil**: 76, con deportivos y de lujo (Pagani, Koenigsegg, Lotus, Maybach…) y americanos
+   (Chevrolet, Dodge, Cadillac, Hummer, Rivian…).
+
+«Mi garaje» muestra siempre las 76.
+
 ## Ajustes (para adultos)
 Mantener pulsado el engranaje ⚙️ durante 2 segundos. Se puede elegir el nº de opciones, piezas del puzle,
 parejas, velocidad y voz, sonidos, animaciones mínimas y qué marcas aparecen (sus favoritas).
@@ -34,7 +43,8 @@ node scripts/make-social.mjs  # regenera la miniatura para compartir y el favico
 ```
 
 - Marcas y su pronunciación: `js/brands.js` (campo `say`, escrito como suena en español).
-- Para añadir una marca: añádela a `js/brands.js` (el `slug` debe existir en el dataset) y ejecuta `npm run logos`.
+- Para añadir una marca: añádela a `js/brands.js` con su `level` (el `slug` debe existir en el dataset) y ejecuta
+  `npm run logos` (solo descarga y prepara los logos nuevos).
 - Al publicar cambios, sube `VERSION` en `sw.js` para que los dispositivos instalados se actualicen.
 - Cada `push` a `main` se publica solo en GitHub Pages (`.github/workflows/pages.yml`).
 

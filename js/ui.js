@@ -1,5 +1,5 @@
 // Utilidades compartidas por todos los juegos.
-import { BRANDS, logoUrl } from './brands.js';
+import { BRANDS, logoUrl, levelOf } from './brands.js';
 import { settings, addStar } from './storage.js';
 import { speak, sayBrand } from './speech.js';
 import { sfx } from './sounds.js';
@@ -41,12 +41,13 @@ export function sample(arr, n, exclude = []) {
   return shuffle(arr.filter((x) => !exclude.includes(x))).slice(0, n);
 }
 
-/** Marcas activas según los ajustes (mínimo 4 para que los juegos funcionen). */
+/** Marcas en juego: las del nivel elegido (y anteriores) que estén activas en los ajustes (mínimo 4). */
 export function activeBrands() {
+  const byLevel = BRANDS.filter((b) => levelOf(b) <= (settings.get('level') || 1));
   const chosen = settings.get('brands');
-  if (!chosen) return BRANDS;
-  const list = BRANDS.filter((b) => chosen.includes(b.slug));
-  return list.length >= 4 ? list : BRANDS;
+  if (!chosen) return byLevel;
+  const list = byLevel.filter((b) => chosen.includes(b.slug));
+  return list.length >= 4 ? list : byLevel;
 }
 
 /**

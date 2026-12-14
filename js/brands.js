@@ -41,6 +41,56 @@ export const BRANDS = [
   { slug: 'subaru', name: 'Subaru', say: 'Subaru' },
   { slug: 'lexus', name: 'Lexus', say: 'Lexus' },
   { slug: 'smart', name: 'Smart', say: 'Esmart' },
+
+  // ---- Nivel 2 · Medio: marcas que se ven por España ----
+  { slug: 'mg', name: 'MG', say: 'Eme Ge', level: 2 },
+  { slug: 'byd', name: 'BYD', say: 'Be Ye De', level: 2 },
+  { slug: 'ds', name: 'DS', say: 'De Ese', level: 2 },
+  { slug: 'lancia', name: 'Lancia', say: 'Lancia', level: 2 },
+  { slug: 'abarth', name: 'Abarth', say: 'Abart', level: 2 },
+  { slug: 'alpine', name: 'Alpine', say: 'Alpín', level: 2 },
+  { slug: 'mitsubishi', name: 'Mitsubishi', say: 'Mitsubishi', level: 2 },
+  { slug: 'ssangyong', name: 'SsangYong', say: 'Sangyong', level: 2 },
+  { slug: 'lynk-and-co', name: 'Lynk & Co', say: 'Link and Co', level: 2 },
+  { slug: 'omoda', name: 'Omoda', say: 'Omoda', level: 2 },
+  { slug: 'jaecoo', name: 'Jaecoo', say: 'Yeicu', level: 2 },
+  { slug: 'polestar', name: 'Polestar', say: 'Poulstar', level: 2 },
+  { slug: 'genesis', name: 'Genesis', say: 'Génesis', level: 2 },
+
+  // ---- Nivel 3 · Difícil: deportivos y de lujo ----
+  { slug: 'pagani', name: 'Pagani', say: 'Pagani', level: 3 },
+  { slug: 'koenigsegg', name: 'Koenigsegg', say: 'Kónigseg', level: 3 },
+  { slug: 'lotus', name: 'Lotus', say: 'Lotus', level: 3 },
+  { slug: 'maybach', name: 'Maybach', say: 'Maibaj', level: 3 },
+  { slug: 'mercedes-amg', name: 'Mercedes-AMG', say: 'Mercedes A Eme Ge', level: 3 },
+  { slug: 'bmw-m', name: 'BMW M', say: 'Be eme uve doble Eme', level: 3 },
+  { slug: 'audi-sport', name: 'Audi Sport', say: 'Audi Sport', level: 3 },
+  { slug: 'ford-mustang', name: 'Mustang', say: 'Mustang', level: 3 },
+  { slug: 'nissan-gt-r', name: 'Nissan GT-R', say: 'Nisan Ge Te Erre', level: 3 },
+  { slug: 'rimac', name: 'Rimac', say: 'Rímac', level: 3 },
+  { slug: 'hispano-suiza', name: 'Hispano Suiza', say: 'Hispano Suiza', level: 3 },
+  { slug: 'morgan', name: 'Morgan', say: 'Morgan', level: 3 },
+
+  // ---- Nivel 3 · Difícil: americanos ----
+  { slug: 'chevrolet', name: 'Chevrolet', say: 'Chévrolet', level: 3 },
+  { slug: 'dodge', name: 'Dodge', say: 'Dodch', level: 3 },
+  { slug: 'cadillac', name: 'Cadillac', say: 'Cadilac', level: 3 },
+  { slug: 'chrysler', name: 'Chrysler', say: 'Craisler', level: 3 },
+  { slug: 'ram', name: 'RAM', say: 'Ram', level: 3 },
+  { slug: 'gmc', name: 'GMC', say: 'Ge Eme Ce', level: 3 },
+  { slug: 'lincoln', name: 'Lincoln', say: 'Lincoln', level: 3 },
+  { slug: 'buick', name: 'Buick', say: 'Biuik', level: 3 },
+  { slug: 'hummer', name: 'Hummer', say: 'Jamer', level: 3 },
+  { slug: 'lucid', name: 'Lucid', say: 'Lúcid', level: 3 },
+  { slug: 'rivian', name: 'Rivian', say: 'Rivian', level: 3 },
 ];
 
 export const logoUrl = (b) => `assets/logos/${b.slug}.png`;
+
+/** Niveles: cada uno incluye las marcas de los anteriores. */
+export const LEVELS = [
+  { id: 1, label: 'Fácil', icon: '⭐', hint: 'Las marcas de siempre' },
+  { id: 2, label: 'Medio', icon: '⭐⭐', hint: 'Más marcas que se ven en España' },
+  { id: 3, label: 'Difícil', icon: '⭐⭐⭐', hint: 'Deportivos, lujo y americanos' },
+];
+export const levelOf = (b) => b.level || 1;

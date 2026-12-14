@@ -9,6 +9,9 @@ const SIZE = 512, INNER = 440;
 for (const b of BRANDS) {
   const file = new URL(`../assets/logos/${b.slug}.png`, import.meta.url);
   const input = await readFile(file);
+  // Ya normalizado (512×512): no se vuelve a tocar
+  const meta = await sharp(input).metadata();
+  if (meta.width === SIZE && meta.height === SIZE) continue;
   const trimmed = await sharp(input).trim({ threshold: 10 }).toBuffer();
   const fitted = await sharp(trimmed)
     .resize(INNER, INNER, { fit: 'inside', background: { r: 0, g: 0, b: 0, alpha: 0 } })

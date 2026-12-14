@@ -10,6 +10,7 @@ const DEFAULTS = {
   sounds: true,      // efectos de sonido
   calm: false,       // animaciones mínimas
   brands: null,      // null = todas; si no, lista de slugs activos
+  level: 1,          // 1 fácil (40 marcas) · 2 medio (+ las que se ven en España) · 3 difícil (todas)
   stars: {},         // { slug: nº de estrellas }
 };
 

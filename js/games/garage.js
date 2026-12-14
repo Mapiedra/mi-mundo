@@ -41,7 +41,7 @@ export function mount(view, { scope, setRepeat }) {
     el('div.fit-area.garage-area', {}, grid),
   );
   // Todas las marcas a la vista; si no caben con un tamaño cómodo, se desplaza en vertical.
-  fitGrid(scope, grid, list.length, { gap: (w) => (w < 500 ? 8 : 12), min: 92, max: 200 });
+  fitGrid(scope, grid, list.length, { gap: (w) => (w < 500 ? 8 : 10), min: 76, max: 200 });
   setRepeat(() => speak('Este es tu garaje. Toca un logo para escucharlo'));
   speak('Este es tu garaje');
   return close;
