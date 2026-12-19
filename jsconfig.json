@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "checkJs": false,
+    "allowJs": true,
+    "noEmit": true,
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "strict": false,
+    "skipLibCheck": true
+  },
+  "include": ["core/**/*.js", "mundo.js", "mi-garage/paquete.js", "mi-pasaporte/paquete.js", "mi-pasaporte/datos/zonas.js"],
+  "exclude": ["core/sw-core.js", "node_modules"]
+}

@@ -1,4 +1,4 @@
-// Genera js/countries.js y descarga las banderas a assets/flags/.
+// Genera datos/countries.js y descarga las banderas a assets/flags/.
 // Fuentes: source/countries-source.json (github.com/mledoze/countries, licencia ODbL)
 //          y las banderas SVG de flag-icons (github.com/lipis/flag-icons, licencia MIT).
 // Uso: node scripts/build-data.mjs [--no-flags]
@@ -119,7 +119,7 @@ const out = `// Generado por scripts/build-data.mjs — no editar a mano.
 // Datos: mledoze/countries (ODbL). Banderas: flag-icons (MIT).
 export const COUNTRIES = ${JSON.stringify(final.map(({ dup, missing, ...x }) => x), null, 0).replace(/},{/g, '},\n  {')};
 `;
-await writeFile(new URL('js/countries.js', root), out);
+await writeFile(new URL('datos/countries.js', root), out);
 const by = (k) => final.reduce((m, x) => ((m[x[k]] = (m[x[k]] || 0) + 1), m), {});
 console.log('total', final.length, 'por nivel', by('level'), 'por continente', by('cont'));
 if (dropped.length) console.log('banderas repetidas:', dropped.join(' '));

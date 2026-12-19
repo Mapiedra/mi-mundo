@@ -1,7 +1,7 @@
 // Descarga una sola vez los logotipos a color desde el dataset abierto
 // https://github.com/filippofilip95/car-logos-dataset  (uso: node scripts/fetch-logos.mjs)
 import { writeFile, mkdir, access } from 'node:fs/promises';
-import { BRANDS } from '../js/brands.js';
+import { BRANDS } from '../datos/marcas.js';
 
 const BASE = 'https://raw.githubusercontent.com/filippofilip95/car-logos-dataset/master/logos/optimized/';
 await mkdir(new URL('../assets/logos/', import.meta.url), { recursive: true });

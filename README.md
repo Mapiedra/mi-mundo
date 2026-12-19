@@ -1,0 +1,92 @@
+# Mi Mundo 🌍
+
+Centro de juegos gratis, con voz en español, pensado para niños con autismo. Es una PWA:
+se instala desde el navegador, funciona sin conexión y no pasa por ninguna tienda de apps.
+
+**Web:** https://mapiedra.github.io/mi-mundo/
+
+| Juego | Carpeta | Dirección |
+|---|---|---|
+| Centro «Mi Mundo» | `/` | https://mapiedra.github.io/mi-mundo/ |
+| 🚗 Coches · Mi Garaje de Marcas | `mi-garage/` | https://mapiedra.github.io/mi-mundo/mi-garage/ |
+| 🌍 Banderas · Mi Pasaporte | `mi-pasaporte/` | https://mapiedra.github.io/mi-mundo/mi-pasaporte/ |
+
+La primera vez, el centro pregunta el nombre del niño y pasa a llamarse «El mundo de Miguel». Cada juego
+se puede usar e instalar por separado, o todos juntos desde el centro.
+
+## Cómo está hecho
+Sin compilación ni librerías: HTML, CSS y JavaScript (módulos ES), con tipos en comentarios (JSDoc +
+`// @ts-check`) para que VS Code avise de errores y autocomplete.
+
+```
+index.html  mundo.js  sw.js  manifest.webmanifest   ← centro «Mi Mundo»
+core/                    ← el motor, común a todos los juegos
+  motor.js               arranca un paquete: barra, rutas, inicio, niveles y zonas, ajustes, instalar…
+  paquete.js             convierte la declaración (paquete.js de cada juego) en lo que usan los juegos
+  tipos.d.js             tipos JSDoc: Paquete, JuegoDecl, Coleccion, Nivel, Zona…
+  juegos/                tipos de juego genéricos: elegir, escuchar, categoria, puzle, parejas, escribir, album
+  componentes/           Web Components: mm-barra, mm-progreso, mm-opcion, mm-casilla, mm-selector,
+                         mm-fin-ronda, mm-instalar, mm-tarjeta
+  lib/                   voz, sonidos, almacén, perfil (nombre del niño), control parental, ajuste a pantalla…
+  plantilla.css          estética común (cada juego solo cambia su paleta y la forma de sus imágenes)
+  sw-core.js             lógica común de los service workers
+mi-garage/  mi-pasaporte/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
+scripts/                 generadores de iconos y miniaturas; scripts/pruebas/ para capturas de comparación
+```
+
+### Un juego es una declaración
+Todo Mi Garaje es esto (resumido, ver `mi-garage/paquete.js`):
+
+```js
+export default {
+  id: 'mi-garage', nombre: 'Mi Garaje de Marcas', corto: 'Mi Garaje', clave: 'mi-garage:v1',
+  forma: 'cuadrada',                                   // imágenes cuadradas ('rect' = 4:3, como banderas)
+  tema: { principal: '#2e6da4', suave: '#dce8f3', borde: '#bcd3e9' },
+  coleccion: { cargar: …, imagen: (m) => `assets/logos/${m.slug}.png`, cosa: 'marca',
+               premio: { uno: 'estrella', varios: 'estrellas', icono: '⭐' } },
+  progreso: { icono: '🚗', meta: '🏁' },
+  niveles: [ … ],
+  juegos: [
+    { id: 'quiz', tipo: 'elegir', titulo: '¿Cuál es?', icono: '🔤', color: 'blue', pista: 'Mira el logo y elige el nombre' },
+    { id: 'puzzle', tipo: 'puzle', … },
+    …
+  ],
+};
+```
+
+Lo que no es genérico se escribe como **juego propio**: `{ tipo: 'propio', modulo: './juegos/donde.js', … }`.
+El módulo exporta `mount(view, ctx)` y usa las mismas piezas del motor (`core/juegos/comun.js`). Así están
+«¿Dónde está?» (con el globo `<mm-globo>`) y el álbum «Mi pasaporte».
+
+### Añadir un juego nuevo (por ejemplo, Números)
+1. Crear la carpeta (`mis-numeros/`) con `index.html` (copiar el de `mi-garage/`), `paquete.js`, sus datos e imágenes,
+   `manifest.webmanifest`, `sw.js` (dos líneas, como el de Mi Garaje) e iconos (`scripts/make-icons.mjs`).
+2. Si necesita algo propio (trazar números con el dedo), un juego propio y, si conviene, un componente propio.
+3. Añadirlo a la lista `JUEGOS` de `mundo.js` y a `excluir` en `sw.js` (centro).
+4. En `.github/workflows/pages.yml`, añadir la carpeta a la copia.
+
+## Control parental
+En Ajustes (del centro o de cualquier juego):
+- **Entrar en Ajustes:** pulsación larga de 2 s, PIN de 4 cifras (se guarda solo su huella SHA-256) o una suma.
+- **Tiempo de juego:** límite por sesión con aviso de voz 2 minutos antes y pantalla de descanso que solo
+  quita un adulto.
+- **Pantalla completa** al empezar; el botón «atrás» no saca de la app.
+- **Juegos que aparecen** en el centro.
+- **Bloquear el dispositivo:** una web no puede impedir salir con el botón de inicio; el sistema sí, gratis:
+  «Fijar pantalla» (Android) o «Acceso Guiado» (iPhone/iPad). La guía está en Ajustes.
+
+## Desarrollo
+```bash
+npm install        # solo para regenerar iconos y miniaturas (sharp)
+npm start          # sirve C:\dev en http://localhost:5175 → abrir /mi-mundo/
+npx -p typescript tsc -p jsconfig.json   # comprobar los tipos (sin compilar nada)
+```
+- Al cambiar archivos, sube `version` en el `sw.js` de cada app afectada (y del centro) para que los
+  dispositivos instalados se actualicen.
+- `scripts/pruebas/capturas.sh` y `comparar.cjs` hacen capturas con Edge y las comparan con las de referencia.
+- Cada `push` a `main` se publica en GitHub Pages (`.github/workflows/pages.yml`).
+
+## Créditos
+- Logotipos: [car-logos-dataset](https://github.com/filippofilip95/car-logos-dataset) (marcas registradas de sus dueños; uso educativo sin ánimo de lucro).
+- Países: [mledoze/countries](https://github.com/mledoze/countries) (ODbL). Banderas: [flag-icons](https://github.com/lipis/flag-icons) (MIT) y Wikimedia Commons.
+- Mapas: [Natural Earth](https://www.naturalearthdata.com/) (dominio público) y [es-atlas](https://github.com/martgnz/es-atlas) (datos © IGN, CC BY 4.0).

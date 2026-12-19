@@ -1,3 +1,0 @@
-User-agent: *
-Allow: /
-Sitemap: https://mapiedra.github.io/mi-garage/sitemap.xml

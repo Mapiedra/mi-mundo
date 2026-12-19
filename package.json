@@ -1,0 +1,12 @@
+{
+  "name": "mi-mundo",
+  "private": true,
+  "type": "module",
+  "description": "Mi Mundo: centro de juegos con un motor común",
+  "scripts": {
+    "start": "npx --yes http-server .. -p 5175 -c-1"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.5"
+  }
+}

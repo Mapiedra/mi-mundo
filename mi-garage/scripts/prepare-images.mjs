@@ -3,7 +3,7 @@
 // y el puzle puede cortarlos en piezas iguales). También crea una contact sheet.
 import sharp from 'sharp';
 import { readFile, writeFile } from 'node:fs/promises';
-import { BRANDS } from '../js/brands.js';
+import { BRANDS } from '../datos/marcas.js';
 
 const SIZE = 512, INNER = 440;
 for (const b of BRANDS) {
