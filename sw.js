@@ -1,13 +1,13 @@
 // Service worker: guarda toda la app para que funcione sin conexión.
 // Al cambiar cualquier archivo, sube VERSION para que se actualice en los dispositivos.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `mis-numeros-${VERSION}`;
 
 const CORE = [
   './', 'index.html', 'manifest.webmanifest', 'css/styles.css',
   'js/app.js', 'js/ui.js', 'js/speech.js', 'js/sounds.js', 'js/storage.js',
   'js/numbers.js', 'js/things.js', 'js/quantity.js', 'js/glyphs.js', 'js/tracer.js',
-  'js/games/trace.js', 'js/games/listen.js', 'js/games/count.js', 'js/games/make.js',
+  'js/games/trace.js', 'js/games/record.js', 'js/games/listen.js', 'js/games/count.js', 'js/games/make.js',
   'js/games/train.js', 'js/games/memory.js', 'js/games/album.js',
   'assets/icons/icon.svg', 'assets/icons/icon-96.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
   'assets/icons/maskable-192.png', 'assets/icons/maskable-512.png', 'assets/icons/apple-touch-icon.png',

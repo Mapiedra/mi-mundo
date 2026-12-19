@@ -22,6 +22,9 @@ En la pantalla de inicio se elige **qué números** y **cuánta ayuda**:
    color según se avanza por el camino. Al terminar, la voz dice el número, aparecen tantas cosas como indica
    y, hasta el 10, se cuentan en voz alta. Después, «Siguiente ➜» lleva al número siguiente (7 → 8 → 9…), y
    también se puede repetir o elegir otro.
+   - **🏆 Modo récord** (botón en la pantalla de elegir número): números seguidos 1, 2, 3… sin pararse en el
+     100, hasta el 9999. Sin vidas ni tiempo: se para con «🏁 Parar» y otro día se sigue desde donde lo dejó.
+     Guarda el número más alto completado y celebra cuando se supera. Las cantidades solo salen hasta el 10.
 2. **Escucha y toca**: la voz dice un número y hay que tocarlo.
 3. **¿Cuántos hay?**: contar cosas (en filas de 5, o en columnas de diez) y elegir el número. Si se tocan,
    se cuentan en voz alta.
@@ -30,7 +33,7 @@ En la pantalla de inicio se elige **qué números** y **cuánta ayuda**:
 6. **Parejas**: memoria que junta cada número con su cantidad.
 7. **Mis números**: todos los números del 0 al 100 con las estrellas ganadas; desde ahí se puede escribir cualquiera.
 
-Ajustes para adultos: mantener pulsado el engranaje ⚙️ 2 segundos (ancho del camino, demostración, colores,
+Ajustes para adultos (incluido borrar estrellas y récord): mantener pulsado el engranaje ⚙️ 2 segundos (ancho del camino, demostración, colores,
 opciones, voz…).
 
 ## Cómo funciona el trazado

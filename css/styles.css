@@ -241,10 +241,12 @@ html.calm .pop-in { animation: none; }
   .trace-layout { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
   .trace-layout[data-digits="2"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
   .trace-layout[data-digits="3"] { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); }
+  .trace-layout[data-digits="4"] { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); }
 }
 /* Números de 2 o 3 cifras en vertical: más sitio para la pizarra */
 @container (aspect-ratio <= 1.1) {
   .trace-layout[data-digits="2"], .trace-layout[data-digits="3"] { grid-template-rows: minmax(0, 1fr) minmax(0, .62fr); }
+  .trace-layout[data-digits="4"] { grid-template-rows: minmax(0, 1fr) minmax(0, .8fr); }
 }
 .board-trace {
   min-width: 0; min-height: 0; display: grid; place-items: stretch; overflow: hidden;
@@ -292,6 +294,11 @@ html.calm .t-pulse { opacity: 0; }
   .trace-actions { grid-column: 1; grid-row: 3; align-self: start; }
   .trace-qty { grid-column: 2; grid-row: 1 / span 3; height: 100%; }
   .trace-side .btn { min-height: 52px; font-size: 19px; padding: 8px 18px; }
+  .trace-side > .trace-actions { align-self: start; }
+  /* Sin cantidad (modo récord, números grandes): todo en una columna centrada */
+  .trace-side:has(> .trace-qty:empty) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; }
+  .trace-side:has(> .trace-qty:empty) > .trace-qty { display: none; }
+  .trace-side:has(> .trace-qty:empty) > .trace-actions { grid-row: auto; max-width: 420px; justify-self: center; width: 100%; }
 }
 /* Panel estrecho (móvil): «Otra vez» y «Elegir» solo con el icono, uno al lado del otro. */
 .trace-actions { container: acts / inline-size; align-self: stretch; }
@@ -300,6 +307,16 @@ html.calm .t-pulse { opacity: 0; }
   .trace-actions .btn-mini { flex: 1 1 0; min-width: 0; padding: 6px; font-size: 24px; }
   .trace-actions .btn-txt { display: none; }
 }
+
+/* ---------- Modo récord ---------- */
+.record-bar { flex: none; display: flex; justify-content: center; margin-bottom: clamp(6px, 1.2vh, 12px); }
+.record-badge {
+  display: inline-flex; align-items: center; gap: 6px; padding: 6px 18px; border-radius: 999px;
+  background: #fff4d6; border: 2px solid #f0c75e; font-weight: 900; font-size: clamp(17px, 2.6vh, 24px);
+}
+.record-badge.is-new { background: #ffe39a; border-color: #e0a100; }
+.record-line { margin: 0; font-size: clamp(20px, 3.2vh, 30px); font-weight: 800; }
+.record-num { color: var(--c); font-size: 1.25em; }
 
 /* ---------- Cantidades ---------- */
 .qty { --s: 12px; width: 100%; height: 100%; min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; }

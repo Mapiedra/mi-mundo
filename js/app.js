@@ -6,6 +6,7 @@ import { unlockAudio, sfx } from './sounds.js';
 import { el, createScope } from './ui.js';
 import { labView } from './tracer.js';
 import * as trace from './games/trace.js';
+import * as record from './games/record.js';
 import * as listen from './games/listen.js';
 import * as count from './games/count.js';
 import * as make from './games/make.js';
@@ -21,6 +22,8 @@ export const GAMES = [
   { id: 'train', title: 'El tren', say: 'El tren de los números', icon: '🚂', color: 'red', mod: train, hint: '¿Qué número va en el vagón?' },
   { id: 'memory', title: 'Parejas', say: 'Parejas', icon: '🃏', color: 'teal', mod: memory, hint: 'Junta el número con su cantidad' },
   { id: 'album', title: 'Mis números', say: 'Mis números', icon: '⭐', color: 'navy', mod: album, hint: 'Todos los números y tus estrellas' },
+  // Se entra desde «Escribe el número» (botón 🏆 Récord), no tiene tarjeta en el inicio.
+  { id: 'record', title: 'Modo récord', say: 'Modo récord', icon: '🏆', color: 'amber', mod: record, hint: 'Números seguidos sin parar', hidden: true },
 ];
 
 const APP = 'Mis Números';
@@ -108,10 +111,10 @@ function renderHome() {
       el('button.chooser', { type: 'button', onclick: () => picker('¿Cuánta ayuda?', LEVELS, l.id, (o) => {
         settings.set('level', o.id); speak(o.label); renderHome();
       }) }, el('span.chooser-icon', { 'aria-hidden': 'true' }, l.icon), el('span', {}, l.label), el('span.chooser-caret', { 'aria-hidden': 'true' }, '▾')),
-      el('p.home-stars', {}, stars ? `⭐ ${stars} ${stars === 1 ? 'estrella' : 'estrellas'}` : ''),
+      el('p.home-stars', {}, [stars ? `⭐ ${stars} ${stars === 1 ? 'estrella' : 'estrellas'}` : '', settings.get('record') ? `  🏆 ${settings.get('record')}` : ''].join('')),
       el('div.install-slot.home-install')),
     el('div.home-area', {},
-      el('div.game-grid', {}, GAMES.map((g) =>
+      el('div.game-grid', {}, GAMES.filter((g) => !g.hidden).map((g) =>
         el(`a.game-card${g.main ? '.main' : ''}`, {
           href: `#/${g.id}`,
           dataset: { color: g.color },
@@ -180,8 +183,8 @@ function renderSettings(scope) {
     el('div.install-slot'),
     el('h2', {}, 'Progreso'),
     el('button.btn', { type: 'button', onclick: () => {
-      if (confirm('¿Borrar todas las estrellas?')) { resetStars(); alert('Estrellas borradas.'); }
-    } }, '🗑️ Borrar estrellas'),
+      if (confirm('¿Borrar todas las estrellas y el récord?')) { resetStars(); alert('Estrellas y récord borrados.'); }
+    } }, '🗑️ Borrar estrellas y récord'),
     el('a.btn.btn-primary.done', { href: '#/' }, '✔ Listo'),
   ));
   refreshInstall();

@@ -32,12 +32,23 @@ const UNITS = ['cero', 'uno', 'dos', 'tres', 'cuatro', 'cinco', 'seis', 'siete',
   'veinte', 'veintiuno', 'veintidós', 'veintitrés', 'veinticuatro', 'veinticinco', 'veintiséis', 'veintisiete', 'veintiocho', 'veintinueve'];
 const TENS = { 3: 'treinta', 4: 'cuarenta', 5: 'cincuenta', 6: 'sesenta', 7: 'setenta', 8: 'ochenta', 9: 'noventa' };
 
-/** 37 → «treinta y siete». Del 0 al 100. */
-export function numWords(n) {
-  if (n === 100) return 'cien';
+const HUNDREDS = { 2: 'doscientos', 3: 'trescientos', 4: 'cuatrocientos', 5: 'quinientos', 6: 'seiscientos', 7: 'setecientos', 8: 'ochocientos', 9: 'novecientos' };
+
+function below100(n) {
   if (n < 30) return UNITS[n];
   const t = Math.floor(n / 10), u = n % 10;
   return u ? `${TENS[t]} y ${UNITS[u]}` : TENS[t];
+}
+
+/** 37 → «treinta y siete», 137 → «ciento treinta y siete», 2500 → «dos mil quinientos». Del 0 al 9999. */
+export function numWords(n) {
+  if (n < 100) return below100(n);
+  const th = Math.floor(n / 1000), h = Math.floor((n % 1000) / 100), rest = n % 100;
+  const parts = [];
+  if (th) parts.push(th === 1 ? 'mil' : `${below100(th)} mil`);
+  if (h) parts.push(h === 1 ? (rest ? 'ciento' : 'cien') : HUNDREDS[h]);
+  if (rest) parts.push(below100(rest));
+  return parts.join(' ');
 }
 
 // ---------- Colores: cada número toma el color de su cifra de las unidades ----------

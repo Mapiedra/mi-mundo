@@ -15,6 +15,8 @@ const DEFAULTS = {
   sounds: true,      // efectos de sonido
   calm: false,       // animaciones mínimas
   stars: {},         // { número: nº de estrellas }
+  record: 0,         // modo récord: número más alto completado
+  recordAt: 1,       // modo récord: número por el que seguir
 };
 
 let state = load();
@@ -51,5 +53,7 @@ export function totalStars() {
 
 export function resetStars() {
   state.stars = {};
+  state.record = 0;
+  state.recordAt = 1;
   save();
 }

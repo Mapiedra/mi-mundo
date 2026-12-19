@@ -48,7 +48,8 @@ export function mount(view, { scope, setRepeat, param }) {
     }
 
     const random = el('button.btn.pick-random', { type: 'button', onclick: () => { sfx.pop(); start(); } }, '🎲 Al azar');
-    view.replaceChildren(el('div.pick-head', {}, el('p.album-head', {}, '¿Qué número quieres escribir?'), random), tabsEl, area);
+    const recordBtn = el('a.btn.pick-random', { href: '#/record', onclick: () => sfx.pop() }, '🏆 Récord');
+    view.replaceChildren(el('div.pick-head', {}, el('p.album-head', {}, '¿Qué número quieres escribir?'), random, recordBtn), tabsEl, area);
     renderTabs();
     renderList();
     const say = () => speak('¿Qué número quieres escribir? Toca uno');
