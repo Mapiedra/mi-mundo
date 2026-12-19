@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Mi Garaje de Marcas</title>
+  <meta name="description" content="Juegos de logotipos de marcas de coches con voz en español: adivina la marca, escucha y toca, puzles, parejas y escribir el nombre. Pensada para niños con autismo. Gratis, sin anuncios y funciona sin conexión.">
+  <meta name="keywords" content="marcas de coches, logos de coches, juego educativo, autismo, TEA, niños, lectura, puzle, memoria, español">
+  <meta name="application-name" content="Mi Garaje">
+  <meta name="robots" content="index, follow">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="canonical" href="https://mapiedra.github.io/mi-garage/">
+
+  <!-- Colores de la barra del navegador -->
+  <meta name="theme-color" content="#2E6DA4">
+  <meta name="color-scheme" content="light">
+
+  <!-- App instalable (PWA) -->
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Mi Garaje">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="msapplication-TileColor" content="#2E6DA4">
+  <meta name="msapplication-TileImage" content="assets/icons/icon-144.png">
+
+  <!-- Iconos -->
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/icons/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/icons/favicon-16.png" type="image/png" sizes="16x16">
+  <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png" sizes="180x180">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-167.png" sizes="167x167">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon-152.png" sizes="152x152">
+
+  <!-- Al compartir el enlace (WhatsApp, Telegram, redes…) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:site_name" content="Mi Garaje de Marcas">
+  <meta property="og:title" content="Mi Garaje de Marcas 🚗">
+  <meta property="og:description" content="Juegos de logos de coches con voz en español, pensados para niños con autismo. Gratis y sin anuncios.">
+  <meta property="og:url" content="https://mapiedra.github.io/mi-garage/">
+  <meta property="og:image" content="https://mapiedra.github.io/mi-garage/assets/social.jpg?v=2">
+  <meta property="og:image:secure_url" content="https://mapiedra.github.io/mi-garage/assets/social.jpg?v=2">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mi Garaje de Marcas: logotipos de SEAT, Ferrari, BMW, Audi y otras marcas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Mi Garaje de Marcas 🚗">
+  <meta name="twitter:description" content="Juegos de logos de coches con voz en español, pensados para niños con autismo.">
+  <meta name="twitter:image" content="https://mapiedra.github.io/mi-garage/assets/social.jpg?v=2">
+  <meta name="twitter:image:alt" content="Mi Garaje de Marcas: logotipos de SEAT, Ferrari, BMW, Audi y otras marcas">
+  <link rel="image_src" href="https://mapiedra.github.io/mi-garage/assets/social.jpg?v=2">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mi Garaje de Marcas",
+    "url": "https://mapiedra.github.io/mi-garage/",
+    "image": "https://mapiedra.github.io/mi-garage/assets/social.jpg?v=2",
+    "description": "Juegos de logotipos de marcas de coches con voz en español, pensados para niños con autismo.",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Android, iOS, Windows, macOS",
+    "inLanguage": "es",
+    "isAccessibleForFree": true,
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a id="home" class="icon-btn" href="#/" aria-label="Volver a casa" hidden>🏠</a>
+    <h1 id="title">Mi Garaje de Marcas</h1>
+    <button id="repeat" class="icon-btn" type="button" aria-label="Repetir" hidden>🔊</button>
+    <button id="gear" class="icon-btn gear" type="button" aria-label="Ajustes (mantener pulsado)" title="Mantén pulsado para abrir los ajustes">⚙️</button>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <div id="start" class="start-overlay">
+    <div class="start-card">
+      <div class="start-car" aria-hidden="true">🚗</div>
+      <h2>Mi Garaje de Marcas</h2>
+      <button id="go" class="btn btn-primary btn-huge" type="button">¡Vamos!</button>
+    </div>
+  </div>
+
+  <noscript>Esta aplicación necesita JavaScript.</noscript>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
