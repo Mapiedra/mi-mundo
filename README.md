@@ -17,9 +17,11 @@ En la pantalla de inicio se elige **qué números** y **cuánta ayuda**:
   3. ⭐⭐⭐ **Yo solo**: solo la silueta y el punto de inicio, y camino estrecho.
 
 ## Juegos
-1. **Escribe el número**: aparece la silueta grande del número y se repasa con el dedo. Un punto verde marca
-   dónde empezar; el trazo se va pintando de color según se avanza por el camino. Al terminar, la voz dice el
-   número, aparecen tantas cosas como indica y, hasta el 10, se cuentan en voz alta.
+1. **Escribe el número**: se elige cualquier número (pestañas del 0 al 100) o «🎲 Al azar», y aparece su
+   silueta grande para repasarla con el dedo. Un punto verde marca dónde empezar; el trazo se va pintando de
+   color según se avanza por el camino. Al terminar, la voz dice el número, aparecen tantas cosas como indica
+   y, hasta el 10, se cuentan en voz alta. Después, «Siguiente ➜» lleva al número siguiente (7 → 8 → 9…), y
+   también se puede repetir o elegir otro.
 2. **Escucha y toca**: la voz dice un número y hay que tocarlo.
 3. **¿Cuántos hay?**: contar cosas (en filas de 5, o en columnas de diez) y elegir el número. Si se tocan,
    se cuentan en voz alta.

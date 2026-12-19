@@ -283,7 +283,7 @@ html.calm .t-pulse { opacity: 0; }
 .trace-word { margin: 0; flex: none; font-size: clamp(20px, min(5cqh, 4cqw), 38px); color: var(--muted); font-weight: 900; }
 .trace-qty { flex: 1 1 0; min-height: 0; width: 100%; display: grid; }
 .trace-qty:empty { flex-grow: 0; }
-.trace-actions { flex: none; display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+.trace-actions { flex: none; display: flex; gap: clamp(8px, 1.6cqh, 12px); flex-wrap: wrap; justify-content: center; }
 .btn-next { font-size: clamp(22px, 4cqh, 30px); min-height: clamp(56px, 10cqh, 88px); padding: 10px 36px; }
 @container (aspect-ratio <= 1.1) {
   .trace-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
@@ -292,6 +292,13 @@ html.calm .t-pulse { opacity: 0; }
   .trace-actions { grid-column: 1; grid-row: 3; align-self: start; }
   .trace-qty { grid-column: 2; grid-row: 1 / span 3; height: 100%; }
   .trace-side .btn { min-height: 52px; font-size: 19px; padding: 8px 18px; }
+}
+/* Panel estrecho (móvil): «Otra vez» y «Elegir» solo con el icono, uno al lado del otro. */
+.trace-actions { container: acts / inline-size; align-self: stretch; }
+@container acts (width < 360px) {
+  .trace-actions .btn-next { flex: 1 0 100%; padding: 8px 12px; }
+  .trace-actions .btn-mini { flex: 1 1 0; min-width: 0; padding: 6px; font-size: 24px; }
+  .trace-actions .btn-txt { display: none; }
 }
 
 /* ---------- Cantidades ---------- */
@@ -424,6 +431,9 @@ html.calm .train.go { transform: none; }
 
 /* ---------- Mis números ---------- */
 .album-head { flex: none; text-align: center; margin: 0 0 10px; font-size: 22px; }
+.pick-head { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.pick-head .album-head { margin: 0; font-weight: 800; }
+.pick-random { min-height: 48px; padding: 6px 20px; font-size: 19px; }
 .tabs { flex: none; display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; margin-bottom: 10px; width: 100%; }
 .tab {
   min-width: 0; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; padding: 4px 2px;

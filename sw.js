@@ -1,6 +1,6 @@
 // Service worker: guarda toda la app para que funcione sin conexión.
 // Al cambiar cualquier archivo, sube VERSION para que se actualice en los dispositivos.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = `mis-numeros-${VERSION}`;
 
 const CORE = [
