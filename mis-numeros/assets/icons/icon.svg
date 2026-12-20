@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Mis Números: un «2» que se está repasando con el dedo -->
+  <rect width="512" height="512" rx="112" fill="#6a4fa3"/>
+  <g transform="translate(105 53) scale(2.9)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M18,42 C18,22 32,10 50,10 C69,10 82,23 82,40 C82,58 66,74 18,130 L86,130" stroke="#4e3784" stroke-width="31" transform="translate(1.2 2)"/>
+    <path d="M18,42 C18,22 32,10 50,10 C69,10 82,23 82,40 C82,58 66,74 18,130 L86,130" stroke="#f3effa" stroke-width="27"/>
+    <path d="M18,42 C18,22 32,10 50,10 C69,10 82,23 82,40 C82,58 66,74 18,130 L86,130" stroke="#a796d4" stroke-width="2.6" stroke-dasharray="0.1 6.5"/>
+    <path d="M18,42 C18,22 32,10 50,10 C69,10 82,23 82,40 C82,58 66,74 18,130 L86,130" stroke="#f5b82e" stroke-width="21" stroke-dasharray="154 400"/>
+    <circle cx="55.7" cy="86" r="10.5" fill="#3aa860" stroke="#ffffff" stroke-width="3.2"/>
+  </g>
+</svg>
