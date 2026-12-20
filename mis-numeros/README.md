@@ -1,11 +1,9 @@
 # Mis Números ✍️
 
 PWA para **escribir los números con el dedo** y jugar a contar, del 0 al 100, con voz en español. Pensada para
-un niño con autismo: interfaz predecible, colores suaves, botones grandes, sin tiempo ni "perder". Es la
-hermana de [Mi Garaje de Marcas](https://github.com/Mapiedra/mi-garage) y
-[Mi Pasaporte](https://github.com/Mapiedra/mi-pasaporte), y comparte su base.
+un niño con autismo: interfaz predecible, colores suaves, botones grandes, sin tiempo ni "perder". Es parte de [Mi Mundo](https://mapiedra.github.io/mi-mundo/) y usa su motor común (`../core/`).
 
-**Web:** https://mapiedra.github.io/mis-numeros/
+**Web:** https://mapiedra.github.io/mi-mundo/mis-numeros/
 
 ## Números y ayuda
 En la pantalla de inicio se elige **qué números** y **cuánta ayuda**:
@@ -37,25 +35,21 @@ Ajustes para adultos (incluido borrar estrellas y récord): mantener pulsado el 
 opciones, voz…).
 
 ## Cómo funciona el trazado
-- Las cifras están dibujadas a mano en `js/glyphs.js`, tal como se enseñan en el cole en España (**1 con pico,
+- Las cifras están dibujadas a mano en `datos/cifras.js`, tal como se enseñan en el cole en España (**1 con pico,
   4 abierto, 7 sin raya**): cada cifra es una lista de trazos en orden de escritura y cada trazo va en el
   sentido en que se escribe. Los números de varias cifras se trazan de izquierda a derecha.
-- `js/tracer.js` dibuja la silueta en SVG y sigue el dedo con Pointer Events. El progreso avanza solo hacia
+- `componentes/trazo.js` dibuja la silueta en SVG y sigue el dedo con Pointer Events. El progreso avanza solo hacia
   delante y siguiendo el camino (no se puede atajar), con una tolerancia generosa. Salirse no penaliza: lo
   pintado se queda. Tras dos intentos sin avanzar llegan la pista hablada y la demostración. Solo cuenta un
   dedo (la palma o un segundo dedo se ignoran).
-- `?lab` muestra las 10 cifras con el orden, el sentido y el inicio de cada trazo, para revisarlas.
+- `#/lab` muestra las 10 cifras con el orden, el sentido y el inicio de cada trazo, para revisarlas.
 
-## Desarrollo
-Sin compilación: HTML, CSS y JavaScript (módulos ES), sin librerías en la app.
+## Cómo está hecho
+- `paquete.js`: la declaración para el motor (bloques, niveles de ayuda, juegos y ajustes propios).
+- `juegos/`: los juegos (todos propios); `comun.js`: sus piezas comunes (cifras con color, voz con números…).
+- `componentes/trazo.js` (seguir el dedo) y `componentes/cantidad.js` (cantidades con emojis).
+- `datos/`: números y palabras, cifras dibujadas a mano y cosas para contar (emojis del sistema).
+- `estilos.css`: solo lo propio; lo común está en `../core/plantilla.css`.
+- `scripts/make-icons.mjs` y `make-social.mjs`: iconos y miniatura (ejecutar desde la raíz de Mi Mundo).
 
-```bash
-npm install                    # solo para regenerar imágenes (sharp)
-npm start                      # http://localhost:8175
-node scripts/make-icons.mjs    # iconos de la app (a partir de assets/icons/icon.svg)
-node scripts/make-social.mjs   # miniatura para compartir y favicon
-```
-
-- Al publicar cambios, sube `VERSION` en `sw.js` para que los dispositivos instalados se actualicen.
-- Cada `push` a `main` se publica solo en GitHub Pages (`.github/workflows/pages.yml`).
-- Los emojis para contar son los del sistema (`js/things.js`); no se descarga ninguna imagen.
+Desarrollo, publicación y créditos: ver el [README de Mi Mundo](../README.md).

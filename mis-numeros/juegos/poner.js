@@ -1,11 +1,8 @@
 // Juego 4 · Pon tantos.  Sale un número y hay que poner tantas cosas como dice.
 // Cada toque añade una (y la voz cuenta); tocar una de las puestas la quita.
-import { speak, sayNumber } from '../speech.js';
-import { pickRound, pool, level, numWords } from '../numbers.js';
-import { el, progressBar, celebrate, tryAgain, roundEnd, numeral } from '../ui.js';
-import { quantity } from '../quantity.js';
-import { randomThing, countOf } from '../things.js';
-import { sfx } from '../sounds.js';
+import { speak, sayNumber, pickRound, pool, level, numWords, el, progressBar, celebrate, tryAgain, roundEnd, numeral, sfx } from '../comun.js';
+import { quantity } from '../componentes/cantidad.js';
+import { randomThing, countOf } from '../datos/cosas.js';
 
 const ROUND = 4;
 export function mount(view, { scope, setRepeat }) {

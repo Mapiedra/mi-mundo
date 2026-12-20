@@ -60,6 +60,9 @@ export function addStar(id) {
   save();
 }
 
+/** Premios de un elemento. @param {string | number} id */
+export const starsOf = (id) => (state.stars || {})[id] || 0;
+
 export function totalStars() {
   return Object.values(state.stars || {}).reduce((a, b) => a + b, 0);
 }

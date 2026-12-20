@@ -1,7 +1,8 @@
 // Cantidades dibujadas con emojis.  Hasta 10: en filas de 5 (como un marco de diez).
 // Más de 10: columnas de diez (decenas) en cajitas y las unidades sueltas al lado.
 // Se ajusta sola a su contenedor (onResize) para no desbordar nunca.
-import { el, onResize } from './ui.js';
+import { el } from '../../core/lib/dom.js';
+import { onResize } from '../../core/lib/ajuste.js';
 
 /**
  * quantity(n, thing, scope, { onItem, onTen }) → { node, items, tens }

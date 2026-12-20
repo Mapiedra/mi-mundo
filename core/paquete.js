@@ -44,7 +44,7 @@ export const pack = {
   zona() {
     const z = decl.zonas;
     if (!z) return null;
-    return z.lista.find((r) => r.id === settings.get('region')) || z.lista[0];
+    return z.lista.find((r) => r.id === settings.get(z.clave || 'region')) || z.lista[0];
   },
   /** Palabra para lo que se adivina: «marca», «país» o, en una zona, «comunidad». */
   cosa() { return this.zona()?.cosa || decl.coleccion.cosa; },
@@ -97,7 +97,7 @@ export const pack = {
 
   // ---------- imágenes y frases ----------
   /** @param {any} e */
-  imgUrl(e) { return decl.coleccion.imagen(e); },
+  imgUrl(e) { return decl.coleccion.imagen ? decl.coleccion.imagen(e) : ''; },
   /** @param {any} e @param {string} [cls] */
   img(e, cls = 'item-img') {
     const alt = decl.coleccion.alt ? decl.coleccion.alt(e) : e.name;

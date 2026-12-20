@@ -71,7 +71,9 @@ export async function arrancar(decl) {
     // Ventanas que se quedaran abiertas de la pantalla anterior
     document.querySelectorAll('body > .modal:not(.gate)').forEach((m) => m.remove());
 
-    const id = location.hash.replace(/^#\/?/, '');
+    // #/juego o #/juego/número (p. ej. #/trace/7 en Mis Números)
+    const [id, arg] = location.hash.replace(/^#\/?/, '').split('/');
+    const param = arg != null && arg !== '' ? Number(arg) : undefined;
     const juego = decl.juegos.find((j) => idDe(j) === id);
     const scope = createScope();
     current = { scope };
@@ -85,7 +87,7 @@ export async function arrancar(decl) {
         ? await import(new URL(/** @type {string} */ (juego.modulo), location.href).href)
         : await TIPOS[juego.tipo]();
       if (gen !== generacion) return; // se cambió de pantalla mientras cargaba
-      const cleanup = mod.mount(view, { scope, setRepeat: barra.repetir.bind(barra), juego, opciones: juego.opciones || {} });
+      const cleanup = mod.mount(view, { scope, setRepeat: barra.repetir.bind(barra), juego, opciones: juego.opciones || {}, param });
       current = { scope, cleanup };
     } else if (id === 'ajustes') {
       barra.titulo('Ajustes');
@@ -105,6 +107,9 @@ export async function arrancar(decl) {
   function renderHome() {
     const stars = totalStars();
     const { icono } = pack.premio;
+    const extra = decl.progreso.extra?.() || '';
+    const visibles = decl.juegos.filter((j) => !j.oculto);
+    const tn = decl.textoNiveles;
     const z = pack.zona(), l = pack.niveles.length ? pack.nivel() : null;
     /** @param {string} titulo @param {any[]} lista @param {any} actual @param {(o: any) => void} alElegir */
     const chooser = (titulo, lista, actual, alElegir) => el('button.chooser', {
@@ -113,14 +118,14 @@ export async function arrancar(decl) {
 
     view.replaceChildren(
       el('div.home-head', {},
-        z && decl.zonas ? chooser(decl.zonas.titulo, decl.zonas.lista, z, (o) => { settings.set('region', o.id); speak(o.label); renderHome(); }) : null,
-        l ? chooser('¿Qué nivel?', pack.niveles.map((n) => ({ ...n, hint: nivelPista(n) })), l, (o) => { settings.set('level', o.id); speak(`Nivel ${o.label}`); renderHome(); }) : null,
-        el('p.home-stars', {}, stars ? `${icono} ${pack.premios(stars)}` : '¡Elige un juego!'),
+        z && decl.zonas ? chooser(decl.zonas.titulo, decl.zonas.lista, z, (o) => { settings.set(decl.zonas?.clave || 'region', o.id); speak(decl.zonas?.decir?.(o) ?? o.label); renderHome(); }) : null,
+        l ? chooser(tn?.titulo || '¿Qué nivel?', pack.niveles.map((n) => ({ ...n, hint: nivelPista(n) })), l, (o) => { settings.set('level', o.id); speak(tn?.decir?.(o) ?? `Nivel ${o.label}`); renderHome(); }) : null,
+        el('p.home-stars', {}, (stars ? `${icono} ${pack.premios(stars)}` : extra ? '' : '¡Elige un juego!') + (extra ? `  ${extra}` : '')),
         el('mm-instalar.home-install')),
       el('div.home-area', {},
-        el('div.game-grid', { dataset: { n: decl.juegos.length } }, decl.juegos.map((j) =>
+        el('div.game-grid', { dataset: { n: visibles.length, principal: visibles.some((j) => j.principal) ? '1' : '' } }, visibles.map((j) =>
           /** @type {any} */ (document.createElement('mm-tarjeta')).configurar({
-            href: `#/${idDe(j)}`, icono: j.icono, titulo: j.titulo, pista: j.pista, color: j.color,
+            href: `#/${idDe(j)}`, icono: j.icono, titulo: j.titulo, pista: j.pista, color: j.color, principal: j.principal,
             onclick: () => { sfx.pop(); speak(j.decir || j.titulo); },
           })))),
     );
@@ -169,15 +174,24 @@ export async function arrancar(decl) {
     const nombreInput = el('input.name-input', { type: 'text', value: perfil.nombre, maxlength: 20, placeholder: 'Nombre del niño o niña', autocomplete: 'off' });
     nombreInput.addEventListener('change', () => { perfil.nombre = nombreInput.value; });
 
+    const comunes = decl.ajustes?.comunes || ['options', 'puzzle', 'pairs'];
+    /** @type {Record<string, () => HTMLElement>} */
+    const COMUNES = {
+      options: () => segmented('Opciones para elegir', 'options', [2, 3, 4]),
+      puzzle: () => segmented('Piezas del puzle', 'puzzle', [2, 3, 4], (v) => `${v * v}`),
+      pairs: () => segmented('Parejas', 'pairs', [3, 4, 6, 8]),
+    };
+    const borrar = decl.ajustes?.borrar;
+    const textoBorrar = borrar?.texto || pack.premio.varios;
+
     view.replaceChildren(el('div.settings-wrap', {},
-      el('h2', {}, 'Juegos'),
-      segmented('Opciones para elegir', 'options', [2, 3, 4]),
-      segmented('Piezas del puzle', 'puzzle', [2, 3, 4], (v) => `${v * v}`),
-      segmented('Parejas', 'pairs', [3, 4, 6, 8]),
+      ...(decl.ajustes?.secciones || []).flatMap((sec) => [el('h2', {}, sec.titulo), ...sec.lista.map(ajustePropio)]),
+      comunes.length ? el('h2', {}, 'Juegos') : null,
+      ...comunes.map((c) => COMUNES[c]()),
       el('h2', {}, 'Voz y sonido'),
       segmented('Velocidad de la voz', 'rate', [0.7, 0.85, 1], (v) => (/** @type {any} */ ({ 0.7: 'Lenta', 0.85: 'Normal', 1: 'Rápida' }))[v]),
       el('div.setting', {}, el('span.setting-label', {}, 'Voz'), voiceSelect),
-      prueba ? el('button.btn', { type: 'button', onclick: () => sayItem(pack.byId[prueba.id], prueba.frase) }, '🔊 Probar voz') : null,
+      prueba ? el('button.btn', { type: 'button', onclick: () => (prueba.id ? sayItem(pack.byId[prueba.id], prueba.frase) : speak(prueba.frase)) }, '🔊 Probar voz') : null,
       hasSpeech ? null : el('p.warn', {}, 'Este navegador no tiene voz. Prueba con Chrome, Edge o Safari.'),
       toggle('Efectos de sonido', !!settings.get('sounds'), (v) => settings.set('sounds', v)),
       toggle('Animaciones mínimas', !!settings.get('calm'), (v) => { settings.set('calm', v); applyCalm(); }),
@@ -190,10 +204,20 @@ export async function arrancar(decl) {
       el('mm-instalar'),
       el('h2', {}, 'Progreso'),
       el('button.btn', { type: 'button', onclick: () => {
-        if (confirm(`¿Borrar todos los ${pack.premio.varios}?`)) { resetStars(); alert('Borrado.'); }
-      } }, `🗑️ Borrar ${pack.premio.varios}`),
+        if (confirm(`¿Borrar ${textoBorrar}?`)) {
+          resetStars();
+          Object.entries(borrar?.tambien || {}).forEach(([k, v]) => settings.set(k, v));
+          alert('Borrado.');
+        }
+      } }, `🗑️ Borrar ${textoBorrar}`),
       el('a.btn.btn-primary.done', { href: '#/' }, '✔ Listo'),
     ));
+  }
+
+  /** Un ajuste declarado por el paquete (botones o interruptor). @param {import('./tipos.d.js').AjusteDecl} a */
+  function ajustePropio(a) {
+    if (a.tipo === 'si-no') return toggle(a.etiqueta, !!settings.get(a.clave), (v) => settings.set(a.clave, v));
+    return segmented(a.etiqueta, a.clave, a.valores || [], (v) => a.nombres?.[String(v)] ?? String(v));
   }
 
   /** Control parental: puerta de Ajustes, tiempo de juego, pantalla completa y bloqueo del sistema. */
@@ -263,10 +287,10 @@ export async function arrancar(decl) {
       unlockAudio();
       unlockSpeech();
       pantallaCompleta();
-      sfx.honk();
+      (/** @type {any} */ (sfx))[decl.sonidoInicio || 'honk']?.();
       overlay.classList.add('hide');
       setTimeout(() => overlay.remove(), 400);
-      const id = location.hash.replace(/^#\/?/, '');
+      const id = location.hash.replace(/^#\/?/, '').split('/')[0];
       const j = decl.juegos.find((x) => idDe(x) === id);
       speak(j ? j.decir || j.titulo : decl.saludos.inicio.replace('¡Hola!', `¡Hola${coletilla()}!`));
     }, { once: true });

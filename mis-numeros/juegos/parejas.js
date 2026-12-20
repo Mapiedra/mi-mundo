@@ -1,11 +1,7 @@
 // Juego 6 · Parejas.  Cartas boca abajo: hay que juntar cada número con su cantidad.
-import { settings, addStar } from '../storage.js';
-import { speak, sayNumber } from '../speech.js';
-import { sfx } from '../sounds.js';
-import { pickRound, numWords } from '../numbers.js';
-import { el, shuffle, progressBar, nudge, roundEnd, fitGrid, numeral } from '../ui.js';
-import { quantity } from '../quantity.js';
-import { randomThing, countOf } from '../things.js';
+import { settings, addStar, speak, sayNumber, sfx, pickRound, numWords, el, shuffle, progressBar, nudge, roundEnd, fitGrid, numeral } from '../comun.js';
+import { quantity } from '../componentes/cantidad.js';
+import { randomThing, countOf } from '../datos/cosas.js';
 
 export function mount(view, { scope, setRepeat }) {
   let layoutOff = null;

@@ -3,10 +3,10 @@
 //
 // Nunca se «pierde»: si el dedo se sale no pasa nada, lo pintado se queda y se puede
 // seguir desde donde se dejó. Tras 2 intentos sin avanzar llegan la pista y la demostración.
-import { GLYPHS, layoutNumber, numberWidth, BOX_H } from './glyphs.js';
-import { svg } from './ui.js';
-import { sfx } from './sounds.js';
-import { digitColor } from './numbers.js';
+import { GLYPHS, layoutNumber, numberWidth, BOX_H } from '../datos/cifras.js';
+import { svg } from '../comun.js';
+import { sfx } from '../../core/lib/sonidos.js';
+import { digitColor } from '../datos/numeros.js';
 
 const STEP = 1;          // un punto de muestra por unidad de longitud
 const LOOK = 26;         // cuánto puede adelantarse el dedo (unidades): impide «cortar camino»

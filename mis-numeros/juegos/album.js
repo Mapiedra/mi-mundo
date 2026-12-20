@@ -1,12 +1,8 @@
 // 7 · Mis números.  Todos los números del 0 al 100 por bloques, con las estrellas ganadas.
 // Tocar uno: se oye, se ve su cantidad y se puede escribir.
-import { totalStars, starsOf } from '../storage.js';
-import { speak, sayNumber } from '../speech.js';
-import { sfx } from '../sounds.js';
-import { BLOCKS, block, pool, numWords, paint } from '../numbers.js';
-import { el, fitGrid, numeral, createScope } from '../ui.js';
-import { quantity } from '../quantity.js';
-import { randomThing, countOf } from '../things.js';
+import { totalStars, starsOf, speak, sayNumber, sfx, BLOCKS, block, pool, numWords, paint, el, fitGrid, numeral, createScope } from '../comun.js';
+import { quantity } from '../componentes/cantidad.js';
+import { randomThing, countOf } from '../datos/cosas.js';
 
 const TABS = BLOCKS.filter((b) => b.id !== 'all');
 

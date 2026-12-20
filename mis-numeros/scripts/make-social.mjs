@@ -3,7 +3,7 @@
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { GLYPHS } from '../js/glyphs.js';
+import { GLYPHS } from '../datos/cifras.js';
 
 const p = (rel) => fileURLToPath(new URL(`../${rel}`, import.meta.url));
 

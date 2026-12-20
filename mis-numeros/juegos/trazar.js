@@ -1,14 +1,10 @@
 // Juego 1 · Escribe el número.  Aparece la silueta del número y se repasa con el dedo.
 // Sin número (#/trace): se elige cualquier número (o «Al azar», una ronda del bloque).
 // Con número (#/trace/7): se escribe ese y al terminar se pasa al siguiente (8, 9…).
-import { settings, starsOf } from '../storage.js';
-import { speak, sayNumber, countAloud } from '../speech.js';
-import { sfx } from '../sounds.js';
-import { el, progressBar, celebrate, roundEnd, numeral, fitGrid } from '../ui.js';
-import { BLOCKS, block, pool, level, numWords, pickRound, paint } from '../numbers.js';
-import { createTracer, TOLERANCE } from '../tracer.js';
-import { quantity } from '../quantity.js';
-import { randomThing, countOf } from '../things.js';
+import { settings, starsOf, speak, sayNumber, countAloud, sfx, el, progressBar, celebrate, roundEnd, numeral, fitGrid, BLOCKS, block, pool, level, numWords, pickRound, paint } from '../comun.js';
+import { createTracer, TOLERANCE } from '../componentes/trazo.js';
+import { quantity } from '../componentes/cantidad.js';
+import { randomThing, countOf } from '../datos/cosas.js';
 
 const GUIDES = { 1: 'all', 2: 'start', 3: 'none' };
 const TOL_BY_LEVEL = { 1: 'wide', 2: 'normal', 3: 'tight' };

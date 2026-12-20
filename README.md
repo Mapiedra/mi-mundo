@@ -10,6 +10,7 @@ se instala desde el navegador, funciona sin conexión y no pasa por ninguna tien
 | Centro «Mi Mundo» | `/` | https://mapiedra.github.io/mi-mundo/ |
 | 🚗 Coches · Mi Garaje de Marcas | `mi-garage/` | https://mapiedra.github.io/mi-mundo/mi-garage/ |
 | 🌍 Banderas · Mi Pasaporte | `mi-pasaporte/` | https://mapiedra.github.io/mi-mundo/mi-pasaporte/ |
+| ✍️ Números · Mis Números | `mis-numeros/` | https://mapiedra.github.io/mi-mundo/mis-numeros/ |
 
 La primera vez, el centro pregunta el nombre del niño y pasa a llamarse «El mundo de Miguel». Cada juego
 se puede usar e instalar por separado, o todos juntos desde el centro.
@@ -30,7 +31,7 @@ core/                    ← el motor, común a todos los juegos
   lib/                   voz, sonidos, almacén, perfil (nombre del niño), control parental, ajuste a pantalla…
   plantilla.css          estética común (cada juego solo cambia su paleta y la forma de sus imágenes)
   sw-core.js             lógica común de los service workers
-mi-garage/  mi-pasaporte/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
+mi-garage/  mi-pasaporte/  mis-numeros/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
 scripts/                 generadores de iconos y miniaturas; scripts/pruebas/ para capturas de comparación
 ```
 
@@ -58,10 +59,20 @@ Lo que no es genérico se escribe como **juego propio**: `{ tipo: 'propio', modu
 El módulo exporta `mount(view, ctx)` y usa las mismas piezas del motor (`core/juegos/comun.js`). Así están
 «¿Dónde está?» (con el globo `<mm-globo>`) y el álbum «Mi pasaporte».
 
-### Añadir un juego nuevo (por ejemplo, Números)
-1. Crear la carpeta (`mis-numeros/`) con `index.html` (copiar el de `mi-garage/`), `paquete.js`, sus datos e imágenes,
+**Mis Números** es el caso contrario: no tiene imágenes y todos sus juegos son propios (trazar con el dedo,
+contar, el tren…), con sus piezas en `mis-numeros/comun.js` y el trazo en `componentes/trazo.js`. Del motor
+usa la carcasa, el inicio (los bloques de números hacen de zonas y la ayuda de niveles), los ajustes
+(declara sus propias secciones), el control parental, la instalación y el modo sin conexión. Además declara:
+- `#/juego/número` (por ejemplo `#/trace/7`): el número llega al juego como `ctx.param`.
+- `oculto: true`: juegos sin tarjeta (`#/record`, que se abre desde «Escribe el número», y `#/lab`, el
+  laboratorio de trazos); `principal: true`: tarjeta destacada.
+- `ajustes.secciones`, `ajustes.comunes`, `ajustes.borrar`, `textoNiveles`, `zonas.clave` y `progreso.extra`
+  (ver `core/tipos.d.js`).
+
+### Añadir un juego nuevo
+1. Crear la carpeta (por ejemplo `mis-letras/`) con `index.html` (copiar el de `mi-garage/`), `paquete.js`, sus datos e imágenes,
    `manifest.webmanifest`, `sw.js` (dos líneas, como el de Mi Garaje) e iconos (`scripts/make-icons.mjs`).
-2. Si necesita algo propio (trazar números con el dedo), un juego propio y, si conviene, un componente propio.
+2. Si necesita algo propio, un juego propio y, si conviene, un componente propio (como el trazo de Mis Números).
 3. Añadirlo a la lista `JUEGOS` de `mundo.js` y a `excluir` en `sw.js` (centro).
 4. En `.github/workflows/pages.yml`, añadir la carpeta a la copia.
 
@@ -89,4 +100,5 @@ npx -p typescript tsc -p jsconfig.json   # comprobar los tipos (sin compilar nad
 ## Créditos
 - Logotipos: [car-logos-dataset](https://github.com/filippofilip95/car-logos-dataset) (marcas registradas de sus dueños; uso educativo sin ánimo de lucro).
 - Países: [mledoze/countries](https://github.com/mledoze/countries) (ODbL). Banderas: [flag-icons](https://github.com/lipis/flag-icons) (MIT) y Wikimedia Commons.
+- Cifras de Mis Números: dibujadas a mano como se enseñan en España (1 con pico, 4 abierto, 7 sin raya).
 - Mapas: [Natural Earth](https://www.naturalearthdata.com/) (dominio público) y [es-atlas](https://github.com/martgnz/es-atlas) (datos © IGN, CC BY 4.0).

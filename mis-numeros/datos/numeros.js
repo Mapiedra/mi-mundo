@@ -1,6 +1,6 @@
 // Qué números entran en juego (bloque y nivel), sus palabras en español y sus colores.
-import { settings, starsOf } from './storage.js';
-import { shuffle } from './ui.js';
+import { settings, starsOf } from '../../core/lib/almacen.js';
+import { shuffle } from '../../core/lib/dom.js';
 
 export const BLOCKS = [
   ...Array.from({ length: 10 }, (_, i) => {

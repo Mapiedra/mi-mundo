@@ -1,14 +1,10 @@
 // Modo récord.  Escribir números seguidos (1, 2, 3… y más allá del 100, hasta el 9999)
 // a ver hasta dónde llega.  Sin vidas ni tiempo: se para cuando quiere y se sigue otro día
 // desde donde lo dejó.  Cantidades solo hasta el 10, para que fluya.
-import { settings } from '../storage.js';
-import { speak, sayNumber, countAloud } from '../speech.js';
-import { sfx } from '../sounds.js';
-import { el, celebrate, numeral } from '../ui.js';
-import { level, numWords, paint } from '../numbers.js';
-import { createTracer, TOLERANCE } from '../tracer.js';
-import { quantity } from '../quantity.js';
-import { randomThing, countOf } from '../things.js';
+import { settings, speak, sayNumber, countAloud, sfx, el, celebrate, numeral, level, numWords, paint } from '../comun.js';
+import { createTracer, TOLERANCE } from '../componentes/trazo.js';
+import { quantity } from '../componentes/cantidad.js';
+import { randomThing, countOf } from '../datos/cosas.js';
 
 const GUIDES = { 1: 'all', 2: 'start', 3: 'none' };
 const TOL_BY_LEVEL = { 1: 'wide', 2: 'normal', 3: 'tight' };

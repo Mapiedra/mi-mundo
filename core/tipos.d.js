@@ -61,12 +61,30 @@ export {};
  * @property {string} pista      subtítulo de la tarjeta
  * @property {string} [modulo]   solo tipo «propio»: ruta del módulo, relativa al paquete
  * @property {Record<string, any>} [opciones]  ajustes propios de cada tipo (ver core/juegos/*.js)
+ * @property {boolean} [oculto]    sin tarjeta en el inicio (se entra desde otro juego, p. ej. #/record)
+ * @property {boolean} [principal] tarjeta destacada (más grande) en el inicio
+ */
+
+/**
+ * Un ajuste propio del paquete (sección de Ajustes para adultos).
+ * @typedef {Object} AjusteDecl
+ * @property {'opciones'|'si-no'} tipo   botones para elegir un valor, o interruptor
+ * @property {string} clave              clave guardada (la leen los juegos con settings.get)
+ * @property {string} etiqueta
+ * @property {any[]} [valores]           solo «opciones»
+ * @property {Record<string, string>} [nombres]   texto de cada valor (si no, el valor tal cual)
+ */
+
+/**
+ * @typedef {Object} SeccionAjustes
+ * @property {string} titulo
+ * @property {AjusteDecl[]} lista
  */
 
 /**
  * @typedef {Object} Coleccion
  * @property {() => Promise<any[]>} cargar     carga los elementos (p. ej. con import())
- * @property {(e: any) => string} imagen        ruta de la imagen de un elemento
+ * @property {(e: any) => string} [imagen]      ruta de la imagen de un elemento (si la colección tiene imágenes)
  * @property {(e: any) => string} [alt]         texto alternativo de la imagen
  * @property {string} cosa                      «marca», «país»…
  * @property {Premio} premio
@@ -83,13 +101,26 @@ export {};
  * @property {'cuadrada'|'rect'} forma   imágenes cuadradas (logos) o 4:3 (banderas)
  * @property {{ principal: string, suave: string, borde: string }} tema
  * @property {Coleccion} coleccion
- * @property {{ icono: string, meta: string }} progreso   icono que avanza y meta de la barra
+ * @property {{ icono: string, meta: string, extra?: () => string }} progreso   icono que avanza y meta de la barra;
+ *           extra: texto que se añade a los premios en el inicio (p. ej. «🏆 120» del récord)
  * @property {{ inicio: string, instalado?: string }} saludos   voz al empezar y al instalar
  * @property {string} [sonidoInicio]   efecto al pulsar «¡Vamos!» (honk, success…)
  * @property {Nivel[]} [niveles]
- * @property {{ titulo: string, lista: Zona[], porDefecto: string }} [zonas]
+ * @property {{ titulo?: string, decir?: (n: Nivel) => string }} [textoNiveles]   título y voz del selector de niveles (por defecto: Qué nivel)
+ * @property {{ titulo: string, lista: Zona[], porDefecto: string, clave?: string, decir?: (z: Zona) => string }} [zonas]
+ *           clave: dónde se guarda la zona elegida (por defecto «region»); decir: qué dice la voz al elegirla
  * @property {JuegoDecl[]} juegos
  * @property {Record<string, any>} [ajustesPorDefecto]    valores propios guardados (p. ej. region)
- * @property {{ elegirElementos?: boolean, probarVoz?: { id: string, frase: string } }} [ajustes]
+ * @property {AjustesPaquete} [ajustes]
  * @property {{ dondeEsta?: (e: any) => string }} [frases]
+ */
+
+/**
+ * Ajustes para adultos de un paquete.
+ * @typedef {Object} AjustesPaquete
+ * @property {boolean} [elegirElementos]   elegir qué elementos aparecen (marcas de Mi Garaje)
+ * @property {{ id?: string, frase: string }} [probarVoz]   con id: «frase + nombre del elemento»; sin id: la frase
+ * @property {('options'|'puzzle'|'pairs')[]} [comunes]   ajustes comunes de juegos que se muestran (por defecto, los tres)
+ * @property {SeccionAjustes[]} [secciones]   secciones propias, antes de «Voz y sonido»
+ * @property {{ texto?: string, tambien?: Record<string, any> }} [borrar]   botón de borrar premios: texto y otros valores que se reinician
  */

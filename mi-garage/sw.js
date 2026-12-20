@@ -4,7 +4,7 @@ importScripts('../core/sw-core.js');
 
 self.mmServiceWorker({
   id: 'mi-garage',
-  version: 'v6',
+  version: 'v7',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'datos/marcas.js', 'favicon.ico',
     'assets/icons/icon.svg', 'assets/icons/icon-96.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',

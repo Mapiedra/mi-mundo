@@ -52,6 +52,19 @@ export const sfx = {
   pop() {
     tone(520, 0, 0.09, { vol: 0.12, slideTo: 760 });
   },
+  /** Avance del trazo: nota muy suave que sube con el progreso (0–1). */
+  tick(p = 0) {
+    tone(440 * 2 ** (p * 1), 0, 0.07, { vol: 0.05 });
+  },
+  /** Silbato del tren / inicio. */
+  toot() {
+    tone(587, 0, 0.22, { type: 'triangle', vol: 0.1 });
+    tone(740, 0, 0.22, { type: 'triangle', vol: 0.07 });
+  },
+  /** Fanfarria corta al terminar una ronda. */
+  fanfare() {
+    [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.12, i === 3 ? 0.5 : 0.16, { type: 'triangle', vol: 0.12 }));
+  },
   /** Claxon "pi-pi". */
   honk() {
     tone(440, 0, 0.16, { type: 'square', vol: 0.07 });

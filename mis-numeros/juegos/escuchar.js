@@ -1,8 +1,5 @@
 // Juego 2 · Escucha y toca.  La voz dice un número y hay que tocar su cifra.
-import { settings } from '../storage.js';
-import { sayNumber } from '../speech.js';
-import { pickRound, distractors, numWords } from '../numbers.js';
-import { el, shuffle, progressBar, celebrate, tryAgain, nudge, roundEnd, fitGrid, numeral } from '../ui.js';
+import { settings, sayNumber, pickRound, distractors, numWords, el, shuffle, progressBar, celebrate, tryAgain, nudge, roundEnd, fitGrid, numeral } from '../comun.js';
 
 const ROUND = 8;
 export function mount(view, { scope, setRepeat }) {

@@ -1,10 +1,6 @@
 // Juego 5 · El tren de los números.  Vagones con números seguidos.
 // Con ayuda: ¿cuál viene ahora?  Un poco: falta uno en medio.  Yo solo: ordena los vagones.
-import { settings } from '../storage.js';
-import { speak, sayNumber } from '../speech.js';
-import { pickRound, distractors, level, numWords, paint } from '../numbers.js';
-import { el, shuffle, progressBar, celebrate, tryAgain, nudge, roundEnd, numeral } from '../ui.js';
-import { sfx } from '../sounds.js';
+import { settings, speak, sayNumber, pickRound, distractors, level, numWords, paint, el, shuffle, progressBar, celebrate, tryAgain, nudge, roundEnd, numeral, sfx } from '../comun.js';
 
 const ROUND = 5;
 const LEN = 4;

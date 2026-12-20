@@ -1,11 +1,8 @@
 // Juego 3 · ¿Cuántos hay?  Se ven unos cuantos emojis ordenados y se elige el número.
 // Tocar los emojis los cuenta en voz alta (uno a uno; en números grandes, de diez en diez).
-import { settings } from '../storage.js';
-import { speak } from '../speech.js';
-import { pickRound, distractors, numWords } from '../numbers.js';
-import { el, shuffle, progressBar, celebrate, tryAgain, nudge, roundEnd, numeral } from '../ui.js';
-import { quantity } from '../quantity.js';
-import { randomThing, howMany, countOf } from '../things.js';
+import { settings, speak, pickRound, distractors, numWords, el, shuffle, progressBar, celebrate, tryAgain, nudge, roundEnd, numeral } from '../comun.js';
+import { quantity } from '../componentes/cantidad.js';
+import { randomThing, howMany, countOf } from '../datos/cosas.js';
 
 const ROUND = 6;
 export function mount(view, { scope, setRepeat }) {

@@ -1,6 +1,6 @@
 // Cosas para contar: emojis del sistema (no se descarga nada) con su nombre en español.
 // f = femenino («¿Cuántas manzanas hay?»).
-import { shuffle } from './ui.js';
+import { shuffle } from '../../core/lib/dom.js';
 
 export const THINGS = [
   { e: '🚗', one: 'coche', many: 'coches' },
