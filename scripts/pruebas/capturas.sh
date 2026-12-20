@@ -10,7 +10,7 @@ label=$1; size=$2; shift 2
 mkdir -p "$OUTDIR"
 OUTW="$(cygpath -m "$(realpath "$OUTDIR")")"
 for r in "$@"; do
-  name="$label-${r:-inicio}"
+  name="$label-$(printf %s "${r:-inicio}" | tr / _)"
   out="$OUTW/$name.png"
   rm -f "$out"
   "$EDGE" --headless=new --disable-gpu --hide-scrollbars --no-first-run --user-data-dir="$PROF-$name-$RANDOM" \
