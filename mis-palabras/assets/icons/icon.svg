@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Mis Palabras: la sílaba «ma» que se está repasando con el dedo -->
+  <rect width="512" height="512" rx="112" fill="#b0562a"/>
+  <g transform="translate(55.9 90.7) scale(1.74)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <g transform="translate(1.2 2)"><path transform="translate(0 0)" d="M18,57 L18,130 L18,90 C18,70 28,57 42,57 C58,57 67,68 67,88 L67,130 L67,90 C67,70 78,57 92,57 C108,57 117,68 117,88 L117,130" stroke="#7e3b1b" stroke-width="29"/>
+    <path transform="translate(136 0)" d="M74,74 C68,63 58,57 46,57 C27,57 14,73 14,93 C14,113 27,129 46,129 C64,129 76,114 76,92 L76,57 L76,130" stroke="#7e3b1b" stroke-width="29"/></g>
+    <path transform="translate(0 0)" d="M18,57 L18,130 L18,90 C18,70 28,57 42,57 C58,57 67,68 67,88 L67,130 L67,90 C67,70 78,57 92,57 C108,57 117,68 117,88 L117,130" stroke="#fdf3ea" stroke-width="25"/>
+    <path transform="translate(136 0)" d="M74,74 C68,63 58,57 46,57 C27,57 14,73 14,93 C14,113 27,129 46,129 C64,129 76,114 76,92 L76,57 L76,130" stroke="#fdf3ea" stroke-width="25"/>
+    <path transform="translate(0 0)" d="M18,57 L18,130 L18,90 C18,70 28,57 42,57 C58,57 67,68 67,88 L67,130 L67,90 C67,70 78,57 92,57 C108,57 117,68 117,88 L117,130" stroke="#d3a78c" stroke-width="2.4" stroke-dasharray="0.1 6.5"/>
+    <path transform="translate(136 0)" d="M74,74 C68,63 58,57 46,57 C27,57 14,73 14,93 C14,113 27,129 46,129 C64,129 76,114 76,92 L76,57 L76,130" stroke="#d3a78c" stroke-width="2.4" stroke-dasharray="0.1 6.5"/>
+    <path transform="translate(0 0)" d="M18,57 L18,130 L18,90 C18,70 28,57 42,57 C58,57 67,68 67,88 L67,130 L67,90 C67,70 78,57 92,57 C108,57 117,68 117,88 L117,130" stroke="#f5b82e" stroke-width="19"/>
+    <path transform="translate(136 0)" d="M74,74 C68,63 58,57 46,57 C27,57 14,73 14,93 C14,113 27,129 46,129 C64,129 76,114 76,92 L76,57 L76,130" stroke="#f5b82e" stroke-width="19" stroke-dasharray="125 1000"/>
+  </g>
+</svg>

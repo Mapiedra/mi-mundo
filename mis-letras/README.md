@@ -30,7 +30,7 @@ Ajustes para adultos: mantener pulsado el engranaje ⚙️ 2 segundos.
 
 ## Cómo está hecho
 - `paquete.js`: la declaración para el motor. «Escucha y toca» y «Parejas» son juegos genéricos de `../core/juegos/`.
-- `datos/letras.js`: las 54 letras y las vocales con tilde, dibujadas a mano. Cada letra es una lista de trazos en
+- `../core/datos/letras.js` (compartido con Mis Palabras): las 54 letras y las vocales con tilde, dibujadas a mano. Cada letra es una lista de trazos en
   orden de escritura, y cada trazo va en el sentido en que se escribe. Un trazo sin longitud es un punto (la i).
 - `datos/alfabeto.js`: la colección, los grupos y las letras que se parecen. `datos/palabras.js`: palabras y emojis.
 - `juegos/`: los juegos propios; `comun.js`: dibujar letras y palabras enteras.

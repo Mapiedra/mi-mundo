@@ -9,6 +9,7 @@ se instala desde el navegador, funciona sin conexión y no pasa por ninguna tien
 |---|---|---|
 | Centro «Mi Mundo» | `/` | https://mapiedra.github.io/mi-mundo/ |
 | 🔤 Letras · Mis Letras | `mis-letras/` | https://mapiedra.github.io/mi-mundo/mis-letras/ |
+| 📝 Palabras · Mis Palabras | `mis-palabras/` | https://mapiedra.github.io/mi-mundo/mis-palabras/ |
 | ✍️ Números · Mis Números | `mis-numeros/` | https://mapiedra.github.io/mi-mundo/mis-numeros/ |
 | 🚗 Coches · Mi Garaje de Marcas | `mi-garage/` | https://mapiedra.github.io/mi-mundo/mi-garage/ |
 | 🌍 Banderas · Mi Pasaporte | `mi-pasaporte/` | https://mapiedra.github.io/mi-mundo/mi-pasaporte/ |
@@ -29,12 +30,15 @@ core/                    ← el motor, común a todos los juegos
   juegos/                tipos de juego genéricos: elegir, escuchar, categoria, puzle, parejas, escribir, album
                          y piezas para los propios: pizarra (trazar con el dedo) y tren
   componentes/           Web Components: mm-barra, mm-progreso, mm-opcion, mm-casilla, mm-selector,
-                         mm-fin-ronda, mm-instalar, mm-tarjeta; trazo.js (seguir el dedo por un dibujo)
+                         mm-fin-ronda, mm-instalar, mm-tarjeta; trazo.js (seguir el dedo por un dibujo);
+                         letras.js (letras y palabras dibujadas con sus trazos)
+  datos/letras.js        los trazos de las letras, comunes a Mis Letras y Mis Palabras
   lib/                   voz, sonidos, almacén, perfil (nombre del niño), control parental, ajuste a pantalla…
   plantilla.css          estética común (cada juego solo cambia su paleta y la forma de sus imágenes)
-  simbolos.css           lo común de Números y Letras: pizarra, baldosas, tren y laboratorio
+  simbolos.css           lo común de Números, Letras y Palabras: pizarra, baldosas, tren y laboratorio
+  letras.css             letras y palabras dibujadas (Letras y Palabras)
   sw-core.js             lógica común de los service workers
-mi-garage/  mi-pasaporte/  mis-numeros/  mis-letras/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
+mi-garage/  mi-pasaporte/  mis-numeros/  mis-letras/  mis-palabras/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
 scripts/                 generadores de iconos y miniaturas; scripts/pruebas/ para capturas de comparación
 ```
 
@@ -79,6 +83,14 @@ usa la carcasa, el inicio (los bloques de números hacen de zonas y la ayuda de 
 - `opciones.segunda` en «Parejas»: la segunda carta es otra (la minúscula de cada mayúscula).
 - `#/juego/texto` (por ejemplo `#/trace/ñ`): el texto llega al juego como `ctx.arg`.
 
+**Mis Palabras** usa casi todo lo anterior y añade:
+- «escribir» por piezas (`opciones.piezas`, `dibujar`, `decirPieza`, `modelo`, `sobran`): sílabas o letras dibujadas.
+- `opciones.imagen` en «escuchar» y `opciones.primera` en «parejas»: la palabra escrita en vez del dibujo.
+- `coleccion.completar`: si un grupo es pequeño, las opciones incorrectas salen de toda la colección.
+- Cuarto nivel de la pizarra: de memoria, sin silueta hasta que se falla.
+- Ajuste `{ tipo: 'modulo', modulo: './ajustes/familia.js' }`: una sección hecha por la app (exporta `montar(caja)`);
+  `pack.recargar()` vuelve a cargar la colección.
+
 ### Añadir un juego nuevo
 1. Crear la carpeta (por ejemplo `mis-colores/`) con `index.html` (copiar el de `mi-garage/`), `paquete.js`, sus datos e imágenes,
    `manifest.webmanifest`, `sw.js` (dos líneas, como el de Mi Garaje) e iconos (`scripts/make-icons.mjs`).
@@ -108,13 +120,14 @@ npx -p typescript tsc -p jsconfig.json   # comprobar los tipos (sin compilar nad
   dispositivos instalados se actualicen.
 - Pruebas con Edge, con el servidor en marcha (`node --experimental-websocket scripts/pruebas/…`):
   - `foto.mjs <carpeta>`: capturas repetibles de todas las apps; `foto.mjs --comparar <antes> <después>` dice qué cambia.
-  - `trazos.mjs`: un dedo simulado repasa todas las cifras, letras y tildes, y comprueba que no se puede atajar.
+  - `trazos.mjs`: un dedo simulado repasa todas las cifras, letras, tildes y sílabas, y comprueba que no se puede atajar.
   - `juegos.mjs`: partidas completas de Mis Letras en todos los niveles y formas.
+  - `palabras.mjs [write,listen…]`: revisa la lista de Mis Palabras y juega partidas completas de sus siete juegos, también con palabras de la familia. Con nombres de juego se puede repartir en varios procesos.
   - `sin-conexion.mjs`: instala cada app con lo que se publica, apaga el servidor y comprueba que sigue abriendo.
 - Cada `push` a `main` se publica en GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Créditos
 - Logotipos: [car-logos-dataset](https://github.com/filippofilip95/car-logos-dataset) (marcas registradas de sus dueños; uso educativo sin ánimo de lucro).
 - Países: [mledoze/countries](https://github.com/mledoze/countries) (ODbL). Banderas: [flag-icons](https://github.com/lipis/flag-icons) (MIT) y Wikimedia Commons.
-- Cifras de Mis Números: dibujadas a mano como se enseñan en España (1 con pico, 4 abierto, 7 sin raya). Letras de Mis Letras: dibujadas a mano, de imprenta.
+- Cifras de Mis Números: dibujadas a mano como se enseñan en España (1 con pico, 4 abierto, 7 sin raya). Letras de Mis Letras y Mis Palabras: dibujadas a mano, de imprenta.
 - Mapas: [Natural Earth](https://www.naturalearthdata.com/) (dominio público) y [es-atlas](https://github.com/martgnz/es-atlas) (datos © IGN, CC BY 4.0).
