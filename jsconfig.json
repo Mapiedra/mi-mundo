@@ -10,6 +10,6 @@
     "strict": false,
     "skipLibCheck": true
   },
-  "include": ["core/**/*.js", "mundo.js", "mi-garage/paquete.js", "mi-pasaporte/paquete.js", "mi-pasaporte/datos/zonas.js", "mis-numeros/paquete.js"],
-  "exclude": ["core/sw-core.js", "node_modules"]
+  "include": ["core/**/*.js", "mundo.js", "mi-garage/paquete.js", "mi-pasaporte/paquete.js", "mi-pasaporte/datos/zonas.js", "mis-numeros/paquete.js", "mis-letras/**/*.js"],
+  "exclude": ["core/sw-core.js", "mis-letras/sw.js", "node_modules"]
 }

@@ -1,0 +1,15 @@
+/* Mis Letras: solo lo propio y su paleta verde.
+   Lo común está en ../core/plantilla.css y ../core/simbolos.css, que se cargan antes. */
+:root {
+  --bg: #f4f8f2;
+  --ink: #26302a;
+  --muted: #5b6a5e;
+  --line: #dbe7d8;
+  --primary: #3d7a3f;
+  --primary-soft: #e3f0e1;
+  --primary-border: #b9d8b6;
+  --carril: #eef6ec;
+  --guia: #8fb98d;
+  --flecha: #4f8a52;
+}
+.lab-title { margin: 6px 0 10px; font-size: 24px; }
