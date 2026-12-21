@@ -4,7 +4,7 @@ importScripts('../core/sw-core.js');
 
 self.mmServiceWorker({
   id: 'mis-numeros',
-  version: 'v4',
+  version: 'v5',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'estilos.css', 'comun.js', 'favicon.ico',
     'datos/numeros.js', 'datos/cifras.js', 'datos/cosas.js', 'componentes/trazo.js', 'componentes/cantidad.js',

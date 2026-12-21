@@ -4,12 +4,13 @@
 // pantalla «¡Vamos!», instalación y service worker. Los juegos son módulos con mount().
 import { iniciarPaquete, pack } from './paquete.js';
 import { configurarAlmacen, settings, totalStars, resetStars } from './lib/almacen.js';
-import { speak, stopSpeaking, unlockSpeech, spanishVoices, hasSpeech, sayItem } from './lib/voz.js';
-import { unlockAudio, sfx } from './lib/sonidos.js';
+import { speak, stopSpeaking, spanishVoices, hasSpeech, sayItem } from './lib/voz.js';
+import { sfx } from './lib/sonidos.js';
 import { el } from './lib/dom.js';
 import { createScope } from './lib/ronda.js';
-import { perfil, coletilla } from './lib/perfil.js';
-import { atraparAtras, pantallaCompleta, vigilarTiempo, guardarPin, guiaBloqueo } from './lib/parental.js';
+import { perfil, coletilla, vieneDeMiMundo } from './lib/perfil.js';
+import { entrar } from './lib/entrada.js';
+import { atraparAtras, vigilarTiempo, guardarPin, guiaBloqueo } from './lib/parental.js';
 import { abrirSelector } from './componentes/mm-selector.js';
 import { configurarInstalar, esApp } from './componentes/mm-instalar.js';
 import './componentes/mm-barra.js';
@@ -272,35 +273,21 @@ export async function arrancar(decl) {
       grid);
   }
 
-  // ---------- Pantalla «¡Vamos!» ----------
-  // El primer toque activa la voz y el sonido (obligatorio en móviles) y la pantalla completa.
-  function startOverlay() {
-    if (new URLSearchParams(location.search).has('captura')) return; // capturas para la tienda y pruebas
-    const go = el('button.btn.btn-primary.btn-huge', { id: 'go', type: 'button' }, '¡Vamos!');
-    const overlay = el('div.start-overlay', { id: 'start' },
-      el('div.start-card', {},
-        el('div.start-car', { 'aria-hidden': 'true' }, decl.progreso.icono),
-        el('h2', {}, decl.nombre),
-        go));
-    document.body.append(overlay);
-    go.addEventListener('click', () => {
-      unlockAudio();
-      unlockSpeech();
-      pantallaCompleta();
-      (/** @type {any} */ (sfx))[decl.sonidoInicio || 'honk']?.();
-      overlay.classList.add('hide');
-      setTimeout(() => overlay.remove(), 400);
-      const id = location.hash.replace(/^#\/?/, '').split('/')[0];
-      const j = decl.juegos.find((x) => idDe(x) === id);
-      speak(j ? j.decir || j.titulo : decl.saludos.inicio.replace('¡Hola!', `¡Hola${coletilla()}!`));
-    }, { once: true });
-    go.focus();
-  }
-
   window.addEventListener('hashchange', route);
   atraparAtras();
   await route();
-  startOverlay();
+  // Pantalla «¡Vamos!»; si se viene de Mi Mundo no hace falta: allí ya se pulsó
+  entrar({
+    directa: vieneDeMiMundo(),
+    icono: decl.progreso.icono,
+    titulo: decl.nombre,
+    sonido: () => (/** @type {any} */ (sfx))[decl.sonidoInicio || 'honk']?.(),
+    saludar: () => {
+      const id = location.hash.replace(/^#\/?/, '').split('/')[0];
+      const j = decl.juegos.find((x) => idDe(x) === id);
+      speak(j ? j.decir || j.titulo : decl.saludos.inicio.replace('¡Hola!', `¡Hola${coletilla()}!`));
+    },
+  });
   vigilarTiempo();
 
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

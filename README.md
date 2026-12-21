@@ -82,6 +82,8 @@ En Ajustes (del centro o de cualquier juego):
 - **Tiempo de juego:** límite por sesión con aviso de voz 2 minutos antes y pantalla de descanso que solo
   quita un adulto.
 - **Pantalla completa** al empezar; el botón «atrás» no saca de la app.
+- **Pantalla «¡Vamos!»** (`core/lib/entrada.js`): sale al abrir Mi Mundo o un juego suelto; ese toque activa la voz,
+  el sonido y la pantalla completa. Al pasar del centro a un juego, o al volver, se entra directamente.
 - **Juegos que aparecen** en el centro.
 - **Bloquear el dispositivo:** una web no puede impedir salir con el botón de inicio; el sistema sí, gratis:
   «Fijar pantalla» (Android) o «Acceso Guiado» (iPhone/iPad). La guía está en Ajustes.

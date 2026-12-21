@@ -38,6 +38,9 @@ export const perfil = {
   setParental(cambios) { state.parental = { ...state.parental, ...cambios }; save(); },
 };
 
+/** ¿Se llegó a este juego desde el centro? (lo apunta el centro al tocar una tarjeta) */
+export const vieneDeMiMundo = () => sessionStorage.getItem('desde-mi-mundo') === '1';
+
 /** «El mundo de Miguel» o «Mi Mundo» si aún no hay nombre. */
 export const nombreMundo = () => (state.nombre ? `El mundo de ${state.nombre}` : 'Mi Mundo');
 

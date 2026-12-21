@@ -4,10 +4,11 @@
 // Usa las mismas piezas del motor (core/) que los juegos.
 import { el } from './core/lib/dom.js';
 import { configurarAlmacen, settings, premiosDe } from './core/lib/almacen.js';
-import { speak, unlockSpeech, spanishVoices, hasSpeech } from './core/lib/voz.js';
-import { unlockAudio, sfx } from './core/lib/sonidos.js';
+import { speak, spanishVoices, hasSpeech } from './core/lib/voz.js';
+import { sfx } from './core/lib/sonidos.js';
 import { perfil, nombreMundo, coletilla } from './core/lib/perfil.js';
-import { atraparAtras, pantallaCompleta, vigilarTiempo, guardarPin, guiaBloqueo } from './core/lib/parental.js';
+import { atraparAtras, vigilarTiempo, guardarPin, guiaBloqueo } from './core/lib/parental.js';
+import { entrar } from './core/lib/entrada.js';
 import { configurarInstalar, esApp } from './core/componentes/mm-instalar.js';
 import './core/componentes/mm-barra.js';
 import './core/componentes/mm-tarjeta.js';
@@ -159,26 +160,19 @@ function renderAjustes() {
     el('a.btn.btn-primary.done', { href: '#/' }, '✔ Listo')));
 }
 
-// ---------- Pantalla «¡Vamos!» ----------
-function startOverlay() {
-  if (new URLSearchParams(location.search).has('captura')) return;
-  const go = el('button.btn.btn-primary.btn-huge', { id: 'go', type: 'button' }, '¡Vamos!');
-  const overlay = el('div.start-overlay', { id: 'start' },
-    el('div.start-card', {}, el('div.start-car', { 'aria-hidden': 'true' }, '🌍'), el('h2', {}, nombreMundo()), go));
-  document.body.append(overlay);
-  go.addEventListener('click', () => {
-    unlockAudio(); unlockSpeech(); pantallaCompleta(); sfx.success();
-    overlay.classList.add('hide');
-    setTimeout(() => overlay.remove(), 400);
-    speak(perfil.nombre ? `¡Hola, ${perfil.nombre}! ¿A qué jugamos?` : '¡Hola! ¿Cómo te llamas?');
-  }, { once: true });
-  go.focus();
-}
-
 window.addEventListener('hashchange', route);
 atraparAtras();
 route();
-startOverlay();
+// Pantalla «¡Vamos!»: solo al abrir Mi Mundo, no al volver de un juego
+const EMPEZADO = 'mi-mundo:empezado';
+entrar({
+  directa: sessionStorage.getItem(EMPEZADO) === '1',
+  icono: '🌍',
+  titulo: nombreMundo(),
+  sonido: () => sfx.success(),
+  alEmpezar: () => sessionStorage.setItem(EMPEZADO, '1'),
+  saludar: (directa) => speak(!perfil.nombre ? '¡Hola! ¿Cómo te llamas?' : directa ? '¿A qué jugamos?' : `¡Hola, ${perfil.nombre}! ¿A qué jugamos?`),
+});
 vigilarTiempo();
 
 if ('serviceWorker' in navigator && location.protocol !== 'file:') {
