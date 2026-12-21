@@ -10,6 +10,7 @@ const TAM = { ap: [1280, 800], ve: [800, 1280], mo: [500, 1000], mi: [375, 667] 
 const premios = Object.fromEntries(Array.from({ length: 24 }, (_, i) => [i * 3, 1 + (i % 3)]));
 const NUM = { stars: premios, record: 23, recordAt: 24, calm: true, demo: false };
 const LET = { stars: { A: 3, B: 1, M: 2, Ñ: 1, a: 2, e: 1, ñ: 1 }, calm: true, demo: false };
+const PAL = { stars: { mano: 3, pato: 1, mamá: 2, gato: 1 }, calm: true, demo: false, mias: [{ id: 'mia-1', w: 'abuela', s: 'a-bue-la', e: '👵' }, { id: 'mia-2', w: 'tía Ana', s: 'tí-a A-na', e: '👩' }] };
 const base = { 'mi-mundo:v1': { nombre: 'Lucía' }, 'mi-garage:v1': { calm: true }, 'mi-pasaporte:v1': { calm: true } };
 /** [nombre, app, rutas, almacén] */
 const GRUPOS = [
@@ -22,6 +23,10 @@ const GRUPOS = [
   ...[['may', 1], ['min', 1], ['may', 2], ['min', 3]].map(([forma, level]) => [`letras-${forma}${level}`, 'mis-letras/', level === 1
     ? ['', 'trace', 'trace/A', 'trace/Ñ', 'trace/W', 'trace/i', 'trace/g', 'trace/m', 'listen', 'initial', 'train', 'memory', 'name', 'album', 'lab', 'ajustes']
     : ['', 'trace/R', 'trace/ñ', 'listen', 'initial', 'train', 'memory'], { 'mis-letras:v1': { ...LET, forma, level } }]),
+  ...[['may', 1, 'p1'], ['min', 1, 'p5'], ['may', 2, 'p4'], ['min', 3, 'p7'], ['may', 4, 'p6'], ['min', 2, 'familia'], ['may', 1, 'todas']].map(([forma, level, grupo]) => [`palabras-${grupo}`, 'mis-palabras/', [
+    ...(grupo === 'p1' ? ['', 'album', 'ajustes', 'write/helicóptero', 'write/sol', 'write/pingüino', 'write/mano'] : []), ...(grupo === 'familia' ? ['write/mia-2', 'write/mi-nombre'] : []),
+    'write', `write/${{ p1: 'luna', p5: 'queso', p4: 'tren', p7: 'mariposa', p6: 'avión', familia: 'mia-1', todas: 'pato' }[grupo]}`, 'syllables', 'spell', 'missing', 'listen', 'memory',
+  ], { 'mis-palabras:v1': { ...PAL, forma, level, grupo } }]),
 ];
 
 const args = process.argv.slice(2);

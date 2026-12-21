@@ -1,0 +1,101 @@
+/* Mis Palabras: solo lo propio y su paleta terracota.
+   Lo común está en ../core/plantilla.css, ../core/simbolos.css y ../core/letras.css, que se cargan antes. */
+:root {
+  --bg: #fbf6f1;
+  --ink: #33291f;
+  --muted: #75665a;
+  --line: #ecdfd3;
+  --primary: #b0562a;
+  --primary-soft: #f8e8dd;
+  --primary-border: #e6c3ae;
+  --carril: #fdf5ee;
+  --guia: #cf9d80;
+  --flecha: #b0683f;
+}
+
+/* ---------- El dibujo de una palabra (emoji o foto): llena el hueco que le dejen ---------- */
+.dibujo { container-type: size; display: grid; place-items: center; width: 100%; height: 100%; min-width: 0; min-height: 0; overflow: hidden; }
+.dibujo .letra-emoji { font-size: 78cqmin; line-height: 1.1; }
+.dibujo .foto { width: 90cqmin; height: 90cqmin; object-fit: cover; border-radius: 16%; display: block; }
+.palabra .falta { --c: #dccfc2 !important; }
+.palabra .apagada { --c: #a89a8d !important; }
+.palabra .hueco.toca { --c: var(--primary) !important; }
+
+/* ---------- Escribe la palabra ---------- */
+.trace-word:empty { display: none; }
+.dibujo-btn { width: 100%; height: 100%; min-height: 0; padding: 0; border: 0; background: none; cursor: pointer; }
+.trace-side .letra-inline { display: inline-block; vertical-align: middle; }
+.trace-side .letra-inline .palabra { height: 1.25em; width: auto; max-width: none; margin: 0; vertical-align: middle; }
+/* «Mírame» va solo: siempre con su texto, aunque el panel sea estrecho */
+.trace-actions .btn-mini:only-child { flex: 0 1 auto; padding: 8px 18px; font-size: 19px; }
+.trace-actions .btn-mini:only-child .btn-txt { display: inline; }
+.fin-palabra { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: clamp(10px, 2.4cqh, 22px); justify-items: center; }
+.fin-palabra .palabra-stage { max-width: 1000px; grid-template-rows: minmax(0, 1fr) 34cqh; padding-bottom: 3cqh; }
+.fin-acciones { min-height: clamp(56px, 10cqh, 88px); display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px 14px; }
+/* Móvil: «Siguiente» arriba y los otros dos, uno al lado del otro */
+@container (max-width: 520px) { .fin-acciones .btn:not(.btn-next) { min-height: 52px; padding: 8px 16px; font-size: 18px; } }
+.mini-dibujo { display: inline-block; width: 1.5em; height: 1.5em; vertical-align: middle; }
+
+/* Elegir palabra y álbum: dibujo y, debajo, la palabra */
+.palabra-item { grid-template-rows: minmax(0, 1fr) 24%; padding: 5% 5% 7%; border-radius: 14%; }
+.palabra-item.sola { grid-template-rows: minmax(0, 1fr); }
+.palabra-item .palabra { width: 100%; height: 100%; }
+.palabra-item.has-star { --c-soft: var(--primary-soft); --c: var(--primary-border); }
+.tabs-pasos { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.tabs-temas { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+[data-color="navy"].tab { background: var(--navy); }
+@container (max-width: 900px) { .tabs-pasos .tab-label, .tabs-temas .tab-label { display: none; } }
+
+/* ---------- Junta las sílabas y Ordena las letras ---------- */
+.stage > .dibujo { width: 86%; height: 86%; }
+.palabra-stage > .dibujo { width: 100%; height: 100%; }
+.letter { display: grid; place-items: center; padding: 12%; }
+.letter .glifo, .cell .glifo { width: 100%; height: 100%; max-width: none; min-width: 0; min-height: 0; }
+.cell { padding: 4% 3%; min-width: 0; grid-template: minmax(0, 1fr) / minmax(0, 1fr); }
+.cell.modelo .glifo { opacity: .42; }
+.game-syllables .cell { height: calc(var(--cw) * .8); }
+
+/* ---------- Escucha y toca, Parejas ---------- */
+.logo-option .palabra, .card-front .palabra { width: 100%; height: 100%; max-width: none; }
+[data-forma="cuadrada"] .logo-option { padding: 5% 8%; }
+[data-forma="cuadrada"] .card-front { padding: 6%; }
+
+/* ---------- ¿Qué falta? ---------- */
+.falta-stage { grid-template-rows: minmax(0, 1fr) 30cqh !important; padding-bottom: 3cqh; }
+.falta-stage .escrita { display: grid; place-items: center; height: 100%; min-height: 0; }
+.game-missing .option-num .palabra { width: 82%; height: 62%; }
+.game-missing .num-options[data-silabas="1"] .option-num { width: calc(var(--t) * 1.35); }
+
+/* ---------- Mis palabras: ventana de una palabra ---------- */
+.palabra-card { width: min(94vw, 560px); gap: 12px; }
+.modal-dibujo { width: min(60vw, 30vh); height: min(60vw, 30vh); }
+.modal-palabra { width: 100%; height: clamp(56px, 13vh, 110px); }
+.modal-palabra .palabra { width: 100%; height: 100%; }
+.silabas { display: flex; justify-content: center; gap: 10px; width: 100%; }
+.silaba { flex: 0 1 110px; min-width: 0; height: clamp(52px, 9vh, 72px); padding: 8px; background: var(--primary-soft); border: 3px solid var(--primary-border); border-radius: 16px; cursor: pointer; }
+.silaba .palabra { width: 100%; height: 100%; }
+
+/* ---------- Laboratorio ---------- */
+.lab-title { margin: 6px 0 10px; font-size: 24px; }
+.lab-dibujo { height: 110px; }
+.lab-palabra { height: 60px; margin: 6px 0; }
+.lab-palabra .palabra { width: 100%; height: 100%; }
+.lab-silabas { display: flex; justify-content: center; gap: 12px; height: 34px; }
+.lab-silabas .palabra { height: 100%; }
+
+/* ---------- Ajustes: palabras de la familia ---------- */
+.ajuste-modulo { display: grid; gap: 10px; }
+.mia .setting-label { flex: 1 1 150px; min-width: 0; overflow-wrap: anywhere; }
+.mia-dibujo { flex: none; width: 60px; height: 60px; }
+.mia-dibujo.grande { width: 120px; height: 120px; background: var(--bg); border-radius: 18px; }
+.mia-nueva { justify-self: start; }
+.mia-form { display: grid; justify-content: stretch; gap: 14px; }
+.mia-form .setting-label { display: grid; gap: 6px; }
+.mia-form input[type="text"] { min-height: 52px; width: 100%; font: inherit; font-size: 22px; font-weight: 800; padding: 6px 14px; border: 2px solid var(--line); border-radius: 14px; background: #fff; color: var(--ink); }
+.mia-muestra { height: 64px; }
+.mia-muestra .palabra { height: 100%; width: 100%; }
+.mia-muestra:empty { display: none; }
+.mia-elige { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; }
+.mia-fuentes { flex: 1 1 240px; display: grid; gap: 8px; min-width: 0; }
+.mia-emojis button { width: 52px; height: 52px; font: 30px/1 var(--emoji); background: var(--card); border: 3px solid var(--line); border-radius: 14px; cursor: pointer; }
+.mia-emojis button[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); }

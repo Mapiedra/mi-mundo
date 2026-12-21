@@ -1,10 +1,12 @@
 // Prueba los trazos con un dedo simulado: todas las cifras, letras y tildes se deben poder
 // completar con un pulso algo tembloroso, y no se deben completar atajando.
+// En Mis Palabras, además, todas las sílabas que se escriben, en ABC y abc.
 // Uso: node --experimental-websocket scripts/pruebas/trazos.mjs
 import { abrirEdge } from './edge.mjs';
 
 const edge = await abrirEdge();
-const prueba = (origen) => `
+const prueba = (origen, soloSeguir = false) => `
+  const soloSeguir = ${soloSeguir};
   const { createTracer, TOLERANCE } = await import('/mi-mundo/core/componentes/trazo.js');
   ${origen}
   const caja = document.createElement('div');
@@ -30,6 +32,7 @@ const prueba = (origen) => `
         if (t.state.cur < i + 1 && !t.done) fallos.push(nombre + ' (' + nivel + ' ' + ancho + '): el trazo ' + (i + 1) + ' se queda en ' + Math.round(100 * t.state.p / (s.pts.length - 1)) + ' %');
       });
       if (t.done) ok++; else fallos.push(nombre + ' sin terminar');
+      if (soloSeguir) continue; // sílabas: sus letras ya se prueban una a una
       // 2. Atajo: en línea recta del principio al final de cada trazo que no sea recto
       t.strokes.forEach((s, i) => {
         const a = s.pts[0], b = s.pts[s.pts.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
@@ -60,11 +63,14 @@ const casos = {
   'mis-numeros': `const m = await import('/mi-mundo/mis-numeros/comun.js'); const figuras = [0,1,2,3,4,5,6,7,8,9,37,100].map((n) => [String(n), m.figura(n)]);`,
   'mis-letras': `const { GLIFOS } = await import('/mi-mundo/core/datos/letras.js'); const m = await import('/mi-mundo/mis-letras/datos/alfabeto.js'); const figuras = Object.keys(GLIFOS).map((c) => [c, m.figura(c)]);`,
 };
+// Las sílabas, repartidas en cuatro páginas para que tarde menos
+for (const k of [0, 1, 2, 3]) casos[`mis-palabras ${k + 1}/4`] = `const { PALABRAS } = await import('/mi-mundo/mis-palabras/datos/palabras.js'); const { figuraTexto } = await import('/mi-mundo/core/componentes/letras.js');
+  const figuras = [...new Set(PALABRAS.flatMap((p) => p.silabas).flatMap((s) => [s, s.toUpperCase()]))].filter((_, i) => i % 4 === ${k}).map((s) => [s, figuraTexto(s)]);`;
 let mal = 0;
 await Promise.all(Object.entries(casos).map(async ([app, origen]) => {
   const p = await edge.pagina();
-  await p.ir(`${app}/?captura`, 100);
-  const r = await p.ev(prueba(origen));
+  await p.ir(`${app.split(' ')[0]}/?captura`, 100);
+  const r = await p.ev(prueba(origen, app.startsWith('mis-palabras')));
   console.log(`${app}: ${r.figuras} dibujos, ${r.ok} completados, ${r.atajos} atajos probados, ${r.fallos.length} fallos`);
   r.fallos.forEach((f) => console.log('  ✗', f));
   mal += r.fallos.length + p.errores.length;
