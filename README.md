@@ -8,10 +8,10 @@ se instala desde el navegador, funciona sin conexión y no pasa por ninguna tien
 | Juego | Carpeta | Dirección |
 |---|---|---|
 | Centro «Mi Mundo» | `/` | https://mapiedra.github.io/mi-mundo/ |
+| 🔤 Letras · Mis Letras | `mis-letras/` | https://mapiedra.github.io/mi-mundo/mis-letras/ |
+| ✍️ Números · Mis Números | `mis-numeros/` | https://mapiedra.github.io/mi-mundo/mis-numeros/ |
 | 🚗 Coches · Mi Garaje de Marcas | `mi-garage/` | https://mapiedra.github.io/mi-mundo/mi-garage/ |
 | 🌍 Banderas · Mi Pasaporte | `mi-pasaporte/` | https://mapiedra.github.io/mi-mundo/mi-pasaporte/ |
-| ✍️ Números · Mis Números | `mis-numeros/` | https://mapiedra.github.io/mi-mundo/mis-numeros/ |
-| 🔤 Letras · Mis Letras | `mis-letras/` | https://mapiedra.github.io/mi-mundo/mis-letras/ |
 
 La primera vez, el centro pregunta el nombre del niño y pasa a llamarse «El mundo de Miguel». Cada juego
 se puede usar e instalar por separado, o todos juntos desde el centro.
