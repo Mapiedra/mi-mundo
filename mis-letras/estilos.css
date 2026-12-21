@@ -84,7 +84,5 @@
 @container acts (width < 360px) {
   .trace-side .trace-actions .btn-next { font-size: 17px; padding: 6px; white-space: nowrap; gap: 4px; }
 }
-/* Enlaces con aspecto de botón principal («Escríbela», «Casa»): texto claro sobre verde */
-a.btn.btn-primary { color: var(--primary-ink); }
 /* Ventanas centradas también en móviles estrechos */
 .modal { padding: 12px 3vw; }

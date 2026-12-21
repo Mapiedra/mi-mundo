@@ -55,7 +55,8 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 img { -webkit-user-drag: none; }
-button, a.btn, select { font: inherit; color: inherit; }
+button, a.btn, select { font: inherit; }
+button, .btn, select { color: inherit; } /* .btn y no a.btn: así .btn-primary puede poner su texto claro también en enlaces */
 h1, h2 { margin: 0; font-weight: 900; }
 .muted { color: var(--muted); font-weight: 600; }
 
