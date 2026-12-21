@@ -135,7 +135,7 @@ const pautaDe = (f) => (f.pauta || []).map((y, i, l) => svg('path', {
  * @param {Figura} f @param {string} [cls]
  */
 export function dibujo(f, cls = 'glifo') {
-  return svg('svg', { class: cls, viewBox: `0 ${f.y0 || 0} ${f.ancho} ${f.alto}`, role: 'img', 'aria-label': f.etiqueta, style: `--c:${f.color}` },
+  return svg('svg', { class: cls, viewBox: `0 ${f.y0 || 0} ${f.ancho} ${f.alto}`, role: 'img', 'aria-label': f.etiqueta, style: `--c:${f.color};--alto:${f.alto}${f.grosor && f.grosor !== 1 ? `;--grosor:${Math.round(17 * f.grosor)}` : ''}` },
     f.partes.flatMap(({ glifo, dx }) => glifo.strokes.map((d) => svg('path', { d, transform: dx ? `translate(${dx},0)` : null }))));
 }
 

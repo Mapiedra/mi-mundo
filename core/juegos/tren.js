@@ -13,7 +13,7 @@ import { pack, el, shuffle, progressBar, tryAgain, nudge, settings, speak, sfx }
  * @property {(nodo: HTMLElement, e: any) => void} pintar   color del vagón
  * @property {(e: any, texto?: string) => Promise<any>} celebrar
  * @property {(items: any[], otraVez: () => void) => void} fin
- * @property {{ cual: string, viene: string, falta: string, ese: (n: string) => string, empieza: (n: string) => string,
+ * @property {{ cual: string, viene: string, falta: string, otro?: string, ese: (n: string) => string, empieza: (n: string) => string,
  *              ahora: (n: string) => string, busca: (n: string) => string }} textos
  */
 
@@ -86,7 +86,7 @@ export function montarTren(view, { scope, setRepeat }, o) {
             fails++;
             if (fails >= 2) tiles[opts.indexOf(target)].classList.add('hint');
             await speak(o.textos.ese(o.nombre(e)));
-            if (!solved && scope.alive) await tryAgain('Busca otro');
+            if (!solved && scope.alive) await tryAgain(o.textos.otro || 'Busca otro');
           }
         };
       } else {
