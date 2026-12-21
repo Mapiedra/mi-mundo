@@ -6,7 +6,7 @@
 // Archivos del motor que usan todas las apps (rutas relativas a la carpeta de la app).
 const MM_CORE = [
   '../core/plantilla.css', '../core/motor.js', '../core/paquete.js',
-  '../core/lib/almacen.js', '../core/lib/voz.js', '../core/lib/sonidos.js', '../core/lib/dom.js',
+  '../core/lib/almacen.js', '../core/lib/voz.js', '../core/lib/sonidos.js', '../core/lib/dom.js', '../core/lib/entrada.js',
   '../core/lib/ronda.js', '../core/lib/ajuste.js', '../core/lib/perfil.js', '../core/lib/premios.js',
   '../core/lib/parental.js', '../core/lib/color.js',
   '../core/componentes/mm-barra.js', '../core/componentes/mm-progreso.js', '../core/componentes/mm-opcion.js',

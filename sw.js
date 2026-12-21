@@ -7,13 +7,13 @@ const BASE_MANIFEST = new URL('manifest.webmanifest', self.registration.scope).h
 
 self.mmServiceWorker({
   id: 'mi-mundo',
-  version: 'v3',
+  version: 'v4',
   sinMotor: true,
   excluir: ['mi-garage/', 'mi-pasaporte/', 'mis-numeros/', 'mis-letras/'], // cada juego tiene su propio service worker
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'mundo.js', 'favicon.ico',
     'core/plantilla.css', 'core/lib/dom.js', 'core/lib/almacen.js', 'core/lib/voz.js', 'core/lib/sonidos.js',
-    'core/lib/perfil.js', 'core/lib/parental.js', 'core/componentes/mm-instalar.js', 'core/componentes/mm-barra.js',
+    'core/lib/perfil.js', 'core/lib/entrada.js', 'core/lib/parental.js', 'core/componentes/mm-instalar.js', 'core/componentes/mm-barra.js',
     'core/componentes/mm-tarjeta.js',
     'assets/icons/icon.svg', 'assets/icons/icon-96.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
     'assets/icons/maskable-192.png', 'assets/icons/maskable-512.png', 'assets/icons/apple-touch-icon.png',

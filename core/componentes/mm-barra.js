@@ -4,6 +4,7 @@
 // El engranaje hay que mantenerlo pulsado 2 segundos y, si el adulto lo ha configurado, pide PIN o suma.
 import { el } from '../lib/dom.js';
 import { puertaAdultos } from '../lib/parental.js';
+import { vieneDeMiMundo } from '../lib/perfil.js';
 
 export class MmBarra extends HTMLElement {
   connectedCallback() {
@@ -28,7 +29,7 @@ export class MmBarra extends HTMLElement {
   /** En el inicio no hay casa; si se llegó desde el centro, aparece 🌍 para volver. @param {boolean} enInicio */
   inicio(enInicio) {
     // En el propio centro (atributo «centro») nunca hay botón para volver a él
-    const desdeMundo = !this.hasAttribute('centro') && sessionStorage.getItem('desde-mi-mundo') === '1';
+    const desdeMundo = !this.hasAttribute('centro') && vieneDeMiMundo();
     this.casaBtn.hidden = enInicio;
     this.mundoBtn.hidden = !(enInicio && desdeMundo);
   }
