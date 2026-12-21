@@ -16,6 +16,8 @@ const MM_CORE = [
   '../core/juegos/puzle.js', '../core/juegos/parejas.js', '../core/juegos/escribir.js', '../core/juegos/album.js',
   // Trazar con el dedo y juegos de símbolos (números y letras)
   '../core/simbolos.css', '../core/componentes/trazo.js', '../core/juegos/pizarra.js', '../core/juegos/tren.js',
+  // Letras y palabras dibujadas
+  '../core/letras.css', '../core/datos/letras.js', '../core/componentes/letras.js',
 ];
 
 /**

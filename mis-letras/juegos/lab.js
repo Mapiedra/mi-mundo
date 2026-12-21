@@ -3,7 +3,7 @@
 // y el inicio de cada trazo. Solo para revisarlas; no tiene tarjeta en el inicio.
 import { el } from '../../core/lib/dom.js';
 import { labView } from '../../core/componentes/trazo.js';
-import { ABECEDARIO, GLIFOS } from '../datos/letras.js';
+import { ABECEDARIO, GLIFOS } from '../../core/datos/letras.js';
 import { figura } from '../datos/alfabeto.js';
 
 /** @param {HTMLElement} view */

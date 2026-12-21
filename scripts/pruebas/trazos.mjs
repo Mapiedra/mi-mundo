@@ -58,7 +58,7 @@ const prueba = (origen) => `
 
 const casos = {
   'mis-numeros': `const m = await import('/mi-mundo/mis-numeros/comun.js'); const figuras = [0,1,2,3,4,5,6,7,8,9,37,100].map((n) => [String(n), m.figura(n)]);`,
-  'mis-letras': `const { GLIFOS } = await import('/mi-mundo/mis-letras/datos/letras.js'); const m = await import('/mi-mundo/mis-letras/datos/alfabeto.js'); const figuras = Object.keys(GLIFOS).map((c) => [c, m.figura(c)]);`,
+  'mis-letras': `const { GLIFOS } = await import('/mi-mundo/core/datos/letras.js'); const m = await import('/mi-mundo/mis-letras/datos/alfabeto.js'); const figuras = Object.keys(GLIFOS).map((c) => [c, m.figura(c)]);`,
 };
 let mal = 0;
 await Promise.all(Object.entries(casos).map(async ([app, origen]) => {

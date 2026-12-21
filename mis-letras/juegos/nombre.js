@@ -2,11 +2,8 @@
 // Juego 6 · Escribe tu nombre.  Se repasa letra a letra y arriba se va completando.
 // El nombre es el del perfil de Mi Mundo (lo pone un adulto en Ajustes). Las estrellas van a la
 // letra sin tilde: la «í» de Lucía cuenta para la «i».
-import { el, speak, sfx, addStar, praise, nombreLetra, pizarra, letra, palabra, figura, nombreParaEscribir, sinTilde } from '../comun.js';
+import { el, speak, sfx, addStar, praise, nombreLetra, pizarra, letra, palabra, figura, nombreParaEscribir, sinTilde, decirLetra } from '../comun.js';
 import { perfil } from '../../core/lib/perfil.js';
-
-/** @param {string} c */
-const decirLetra = (c) => (sinTilde(c) === c ? nombreLetra(c) : `${nombreLetra(sinTilde(c))} ${/ü/i.test(c) ? 'con dos puntos' : 'con tilde'}`);
 
 /** @param {HTMLElement} view @param {import('../comun.js').Ctx} ctx */
 export function mount(view, { scope, setRepeat }) {

@@ -7,7 +7,7 @@ self.mmServiceWorker({
   version: 'v2',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'estilos.css', 'comun.js', 'favicon.ico',
-    'datos/letras.js', 'datos/palabras.js', 'datos/alfabeto.js',
+    'datos/palabras.js', 'datos/alfabeto.js',
     'juegos/trazar.js', 'juegos/inicial.js', 'juegos/tren.js', 'juegos/nombre.js', 'juegos/album.js', 'juegos/lab.js',
     'assets/icons/icon.svg', 'assets/icons/icon-96.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
     'assets/icons/maskable-192.png', 'assets/icons/maskable-512.png', 'assets/icons/apple-touch-icon.png',

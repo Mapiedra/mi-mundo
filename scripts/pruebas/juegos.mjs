@@ -13,6 +13,7 @@ if (dir) await mkdir(dir, { recursive: true });
 const JUGADOR = `
   const A = await import('/mi-mundo/mis-letras/datos/alfabeto.js');
   const P = await import('/mi-mundo/mis-letras/datos/palabras.js');
+  const { suenanIgual } = await import('/mi-mundo/core/componentes/letras.js');
   const { nombreLetra } = await import('/mi-mundo/core/lib/voz.js');
   const q = (s) => document.querySelector(s), qq = (s) => [...document.querySelectorAll(s)];
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -57,7 +58,7 @@ const JUGADOR = `
       const L = Object.keys(P.PALABRAS).find((k) => P.PALABRAS[k].some((p) => p.w === w));
       mal(L === w.normalize('NFD')[0].toUpperCase(), w + ' no empieza por ' + L);
       mal(A.grupo().letras.includes(L), L + ' no es del grupo');
-      ids.forEach((x) => mal(!P.suenanIgual(L, x.toUpperCase()), w + ': suenan igual ' + ids));
+      ids.forEach((x) => mal(!suenanIgual(L, x.toUpperCase()), w + ': suenan igual ' + ids));
       return A.esMay() ? L : L.toLowerCase();
     }),
     async train() {

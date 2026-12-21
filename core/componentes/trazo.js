@@ -19,7 +19,7 @@ import { sfx } from '../lib/sonidos.js';
 /**
  * Lo que se traza: uno o varios glifos colocados en una caja.
  * @typedef {Object} Figura
- * @property {{ glifo: Glifo, dx: number }[]} partes
+ * @property {{ glifo: Glifo, dx: number, color?: string }[]} partes   color: el de esa parte, si no es el de la figura
  * @property {number} ancho
  * @property {number} alto
  * @property {number} [y0]        borde de arriba de la caja (por defecto 0)
@@ -34,6 +34,7 @@ import { sfx } from '../lib/sonidos.js';
  * @property {number} k         a qué parte de la figura pertenece
  * @property {Glifo} glifo
  * @property {number} dx
+ * @property {string} [color]
  * @property {number} si        posición dentro del glifo
  * @property {number} count     trazos del glifo
  * @property {string} path
@@ -101,8 +102,8 @@ function girosDe(pts) {
 
 /** Lista de trazos de una figura, en orden, con sus puntos ya desplazados. @param {Figura} figura @returns {Trazo[]} */
 export function strokesOf(figura) {
-  return figura.partes.flatMap(({ glifo, dx }, k) => samplesFor(glifo.strokes).map((s, si) => ({
-    k, glifo, dx, si, count: glifo.strokes.length, path: s.d, L: s.L, giros: s.giros, punto: s.punto,
+  return figura.partes.flatMap(({ glifo, dx, color }, k) => samplesFor(glifo.strokes).map((s, si) => ({
+    k, glifo, dx, color, si, count: glifo.strokes.length, path: s.d, L: s.L, giros: s.giros, punto: s.punto,
     pts: s.pts.map(([x, y]) => [x + dx, y]),
   })));
 }
@@ -163,7 +164,7 @@ export function createTracer({ figura, tolerance = TOLERANCE.wide, guides = 'all
 
   // Capa 2: relleno de progreso (uno por trazo; los puntos se pintan enteros).
   const fills = strokes.map((s) => svg('path', {
-    class: 't-fill', d: s.path, transform: mover(s), visibility: 'hidden',
+    class: 't-fill', d: s.path, transform: mover(s), visibility: 'hidden', style: s.color ? `--c:${s.color}` : null,
     ...(s.punto ? {} : { pathLength: 1000, 'stroke-dasharray': '1000 1100', 'stroke-dashoffset': 1000 }),
   }));
   const fillG = svg('g', { class: 't-fills' }, fills);

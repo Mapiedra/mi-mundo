@@ -37,9 +37,3 @@ export const PALABRAS = {
 
 /** Letras cuya palabra no empieza por ellas: no salen en «¿Por qué letra empieza?». */
 export const DENTRO = ['Ñ', 'X'];
-
-/** Letras que suenan (o pueden sonar) igual al empezar una palabra: nunca se ofrecen juntas. */
-const SUENAN = ['BV', 'CKQ', 'CSZ', 'GJ', 'IY', 'UW', 'BVW', 'HAEIOU'];
-/** @param {string} a @param {string} b */
-export const suenanIgual = (a, b) => a !== b && SUENAN.some((g) => g.includes(a) && g.includes(b)
-  && (g !== 'HAEIOU' || a === 'H' || b === 'H'));

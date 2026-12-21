@@ -1,12 +1,12 @@
 // Mis Letras: genera la miniatura para compartir (Open Graph 1200x630) y los favicons.
-// Las letras son las mismas que se repasan en la app (datos/letras.js).
+// Las letras son las mismas que se repasan en la app (core/datos/letras.js).
 // Uso: node mis-letras/scripts/make-social.mjs
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
 const p = (rel) => fileURLToPath(new URL(`../${rel}`, import.meta.url));
-const { GLIFOS } = await import(`data:text/javascript,${encodeURIComponent(await (await import('node:fs/promises')).readFile(p('datos/letras.js'), 'utf8'))}`);
+const { GLIFOS } = await import(`data:text/javascript,${encodeURIComponent(await (await import('node:fs/promises')).readFile(p('../core/datos/letras.js'), 'utf8'))}`);
 
 // ---------- Miniatura 1200x630 ----------
 const W = 1200, H = 630;
