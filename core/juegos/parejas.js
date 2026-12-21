@@ -1,6 +1,7 @@
 // @ts-check
 // Tipo «parejas»: cartas boca abajo; al girarlas se oye el nombre.
-// opciones: decir («Busca los iguales»)
+// opciones: decir («Busca los iguales»), titulo («Busca las parejas»),
+//           segunda(e) → otra imagen para la segunda carta (p. ej. la minúscula de cada letra)
 import { pack, el, shuffle, roundQueue, progressBar, nudge, roundEnd, fitGrid, settings, addStar, speak, sayItem, sfx } from './comun.js';
 
 /** @param {HTMLElement} view @param {import('./comun.js').Ctx} ctx */
@@ -8,9 +9,10 @@ export function mount(view, { scope, setRepeat, opciones }) {
   /** @type {(() => void) | null} */
   let layoutOff = null;
   function start() {
-    const pairs = settings.get('pairs');
-    const picked = roundQueue(pairs, pack.pool());
-    const deck = shuffle([...picked, ...picked]);
+    const pool = pack.pool();
+    const pairs = Math.min(settings.get('pairs'), pool.length);
+    const picked = roundQueue(pairs, pool);
+    const deck = shuffle([...picked.map((b) => ({ b, cara: pack.img(b) })), ...picked.map((b) => ({ b, cara: opciones.segunda?.(b) || pack.img(b) }))]);
     const progress = progressBar(pairs);
     /** @type {any[]} */
     const won = [];
@@ -19,11 +21,11 @@ export function mount(view, { scope, setRepeat, opciones }) {
     let busy = false;
 
     const grid = el('div.memory-grid');
-    deck.forEach((b) => {
+    deck.forEach(({ b, cara }) => {
       const c = el('button.card-m', { type: 'button', 'aria-label': 'Carta' },
         el('div.card-inner', {},
           el('div.card-face.card-back', { 'aria-hidden': 'true' }, pack.decl.progreso.icono),
-          el('div.card-face.card-front', {}, pack.img(b))));
+          el('div.card-face.card-front', {}, cara)));
       c.addEventListener('click', () => flip(c, b));
       grid.append(c);
     });
@@ -65,7 +67,7 @@ export function mount(view, { scope, setRepeat, opciones }) {
     }
 
     const area = el('div.fit-area', {}, grid);
-    view.replaceChildren(progress.node, el('div.play', {}, el('div.layout.stack', {}, el('p.prompt', {}, 'Busca las parejas'), area)));
+    view.replaceChildren(progress.node, el('div.play', {}, el('div.layout.stack', {}, el('p.prompt', {}, opciones.titulo || 'Busca las parejas'), area)));
     layoutOff?.();
     layoutOff = fitGrid(scope, grid, deck.length, { gap: (w, h) => (Math.min(w, h) < 420 ? 8 : 14), max: 300, ratio: pack.ratio });
     const say = () => speak(opciones.decir || 'Busca los iguales');

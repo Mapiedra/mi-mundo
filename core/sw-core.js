@@ -8,12 +8,14 @@ const MM_CORE = [
   '../core/plantilla.css', '../core/motor.js', '../core/paquete.js',
   '../core/lib/almacen.js', '../core/lib/voz.js', '../core/lib/sonidos.js', '../core/lib/dom.js',
   '../core/lib/ronda.js', '../core/lib/ajuste.js', '../core/lib/perfil.js', '../core/lib/premios.js',
-  '../core/lib/parental.js',
+  '../core/lib/parental.js', '../core/lib/color.js',
   '../core/componentes/mm-barra.js', '../core/componentes/mm-progreso.js', '../core/componentes/mm-opcion.js',
   '../core/componentes/mm-casilla.js', '../core/componentes/mm-selector.js', '../core/componentes/mm-fin-ronda.js',
   '../core/componentes/mm-instalar.js', '../core/componentes/mm-tarjeta.js',
   '../core/juegos/comun.js', '../core/juegos/elegir.js', '../core/juegos/escuchar.js', '../core/juegos/categoria.js',
   '../core/juegos/puzle.js', '../core/juegos/parejas.js', '../core/juegos/escribir.js', '../core/juegos/album.js',
+  // Trazar con el dedo y juegos de símbolos (números y letras)
+  '../core/simbolos.css', '../core/componentes/trazo.js', '../core/juegos/pizarra.js', '../core/juegos/tren.js',
 ];
 
 /**

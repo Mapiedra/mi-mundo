@@ -28,6 +28,20 @@ export function el(tag, props = {}, ...children) {
   return node;
 }
 
+/**
+ * Nodo SVG: svg('circle', { cx: 1, r: 2 })
+ * @param {string} tag
+ * @param {Record<string, any>} [attrs]
+ * @param {...any} children
+ * @returns {SVGElement}
+ */
+export function svg(tag, attrs = {}, ...children) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [k, v] of Object.entries(attrs)) if (v != null) node.setAttribute(k, String(v));
+  for (const c of children.flat()) if (c != null) node.append(c instanceof Node ? c : document.createTextNode(String(c)));
+  return node;
+}
+
 /** @template T @param {T[]} arr @returns {T[]} */
 export function shuffle(arr) {
   const a = [...arr];

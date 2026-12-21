@@ -12,7 +12,7 @@ export { el, shuffle, sample, nudge } from '../lib/dom.js';
 export { roundQueue, createScope } from '../lib/ronda.js';
 export { onResize, bestGrid, fitGrid } from '../lib/ajuste.js';
 export { settings, addStar, totalStars } from '../lib/almacen.js';
-export { speak, sayItem, sayLetter } from '../lib/voz.js';
+export { speak, sayItem, sayLetter, nombreLetra } from '../lib/voz.js';
 export { sfx } from '../lib/sonidos.js';
 export { celebrate, tryAgain } from '../lib/premios.js';
 
@@ -23,6 +23,8 @@ export { celebrate, tryAgain } from '../lib/premios.js';
  * @property {(fn: (() => void) | null) => void} setRepeat
  * @property {import('../tipos.d.js').JuegoDecl} juego   la declaración del juego
  * @property {Record<string, any>} opciones              juego.opciones (o {})
+ * @property {number} [param]                            el número de #/juego/número
+ * @property {string} [arg]                              lo mismo como texto (#/trace/ñ)
  */
 
 /** Barra de progreso del paquete (coche, avión…). @param {number} total */

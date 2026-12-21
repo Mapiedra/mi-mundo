@@ -4,9 +4,10 @@
 import { addStar, settings } from '../core/lib/almacen.js';
 import { speak } from '../core/lib/voz.js';
 import { sfx } from '../core/lib/sonidos.js';
-import { coletilla } from '../core/lib/perfil.js';
+import { praise } from '../core/lib/premios.js';
 import { el } from '../core/lib/dom.js';
-import { numWords, paint } from './datos/numeros.js';
+import { numWords, paint, digitColor } from './datos/numeros.js';
+import { GLYPHS, layoutNumber, numberWidth, BOX_H } from './datos/cifras.js';
 
 export { el, shuffle, sample, nudge } from '../core/lib/dom.js';
 export { createScope } from '../core/lib/ronda.js';
@@ -15,16 +16,15 @@ export { settings, addStar, totalStars, starsOf } from '../core/lib/almacen.js';
 export { speak, stopSpeaking } from '../core/lib/voz.js';
 export { sfx } from '../core/lib/sonidos.js';
 export { tryAgain } from '../core/lib/premios.js';
+export { pizarra } from '../core/juegos/pizarra.js';
 export { progressBar } from '../core/juegos/comun.js';
 export * from './datos/numeros.js';
 
-/** Nodo SVG: svg('circle', { cx: 1, r: 2 }) */
-export function svg(tag, attrs = {}, ...children) {
-  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-  for (const [k, v] of Object.entries(attrs)) if (v != null) node.setAttribute(k, v);
-  for (const c of children.flat()) if (c != null) node.append(c instanceof Node ? c : document.createTextNode(String(c)));
-  return node;
-}
+/** Un número para la pizarra: sus cifras, una al lado de otra. @returns {import('../core/componentes/trazo.js').Figura} */
+export const figura = (n) => ({
+  partes: layoutNumber(n).map(({ d, dx }) => ({ glifo: GLYPHS[d], dx })),
+  ancho: numberWidth(n), alto: BOX_H, color: digitColor(n), etiqueta: `Número ${n}`,
+});
 
 /** Cifra grande con el color del número. */
 export function numeral(n, cls = 'numeral') {
@@ -47,13 +47,6 @@ export async function countAloud(n, scope, onStep) {
 }
 
 // ---------- Aciertos y fin de ronda ----------
-const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Bravo!', '¡Fenomenal!', '¡Lo has conseguido!', '¡Perfecto!'];
-/** Frase de ánimo; una de cada tres veces, con el nombre del niño («¡Muy bien, Miguel!»). */
-export function praise() {
-  const p = PRAISE[Math.floor(Math.random() * PRAISE.length)];
-  return Math.random() < 0.34 && coletilla() ? p.replace(/!$/, `${coletilla()}!`) : p;
-}
-
 /** Acierto: sonido, estrella para el número y frase de ánimo. */
 export async function celebrate(n, { phrase = true, text } = {}) {
   sfx.success();

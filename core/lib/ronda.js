@@ -1,6 +1,7 @@
 // @ts-check
 // Rondas de preguntas y «ámbito» de cada pantalla.
 import { shuffle } from './dom.js';
+import { starsOf } from './almacen.js';
 
 /** @type {any} */
 let lastAsked = null;
@@ -16,6 +17,24 @@ export function roundQueue(n, pool) {
   q = q.slice(0, n);
   lastAsked = q[q.length - 1];
   return q;
+}
+
+/** @type {any} */
+let ultimo = null;
+/**
+ * Elementos para practicar en una ronda: primero los que tienen menos premios, sin repetir
+ * el último de la ronda anterior.
+ * @template T @param {number} count @param {T[]} list @param {(e: T) => string | number} [idDe] @returns {T[]}
+ */
+export function menosPremiados(count, list, idDe = (e) => /** @type {any} */ (e)) {
+  const ranked = shuffle(list).sort((a, b) => starsOf(idDe(a)) - starsOf(idDe(b)));
+  if (ranked[0] === ultimo && ranked.length > 1) ranked.push(/** @type {T} */ (ranked.shift()));
+  let out = ranked.slice(0, count);
+  while (out.length < count) out = out.concat(shuffle(list)).slice(0, count);
+  out = shuffle(out);
+  if (out[0] === ultimo && out.length > 1) out.push(/** @type {T} */ (out.shift()));
+  ultimo = out[out.length - 1];
+  return out;
 }
 
 /**

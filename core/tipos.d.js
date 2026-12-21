@@ -28,6 +28,11 @@ export {};
  */
 
 /**
+ * Opción de `variante` (como un nivel, pero con id de texto).
+ * @typedef {{ id: string, label: string, icon: string, hint?: string }} OpcionVariante
+ */
+
+/**
  * Zona: un filtro de la colección que el niño elige en el inicio (continente, grupo…).
  * @typedef {Object} Zona
  * @property {string} id
@@ -85,6 +90,8 @@ export {};
  * @typedef {Object} Coleccion
  * @property {() => Promise<any[]>} cargar     carga los elementos (p. ej. con import())
  * @property {(e: any) => string} [imagen]      ruta de la imagen de un elemento (si la colección tiene imágenes)
+ * @property {(e: any) => Node} [dibujo]        colección sin imágenes: cómo se dibuja un elemento (p. ej. una letra)
+ * @property {number} [parecidosDesde]          nivel desde el que las opciones incorrectas se parecen (`similar`); por defecto 4
  * @property {(e: any) => string} [alt]         texto alternativo de la imagen
  * @property {string} cosa                      «marca», «país»…
  * @property {Premio} premio
@@ -109,6 +116,8 @@ export {};
  * @property {{ titulo?: string, decir?: (n: Nivel) => string }} [textoNiveles]   título y voz del selector de niveles (por defecto: Qué nivel)
  * @property {{ titulo: string, lista: Zona[], porDefecto: string, clave?: string, decir?: (z: Zona) => string }} [zonas]
  *           clave: dónde se guarda la zona elegida (por defecto «region»); decir: qué dice la voz al elegirla
+ * @property {{ titulo: string, clave: string, lista: OpcionVariante[] }} [variante]   tercer selector del inicio (p. ej. ABC / abc);
+ *           clave: dónde se guarda lo elegido (la primera de la lista si no hay nada)
  * @property {JuegoDecl[]} juegos
  * @property {Record<string, any>} [ajustesPorDefecto]    valores propios guardados (p. ej. region)
  * @property {AjustesPaquete} [ajustes]

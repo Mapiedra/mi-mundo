@@ -72,8 +72,10 @@ const LETTERS = {
   K: 'ka', L: 'ele', M: 'eme', N: 'ene', Ñ: 'eñe', O: 'o', P: 'pe', Q: 'cu', R: 'erre', S: 'ese',
   T: 'te', U: 'u', V: 'uve', W: 'uve doble', X: 'equis', Y: 'i griega', Z: 'zeta',
 };
+/** Nombre de una letra, mayúscula o minúscula: «m» → «eme». @param {string} letra */
+export const nombreLetra = (letra) => LETTERS[letra.toUpperCase()] || letra;
 export function sayLetter(letter) {
-  return speak(LETTERS[letter] || letter, { rate: 0.9 });
+  return speak(nombreLetra(letter), { rate: 0.9 });
 }
 
 /** Primer gesto del usuario: "despierta" la voz (necesario en iOS/Safari). */

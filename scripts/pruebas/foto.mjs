@@ -1,0 +1,68 @@
+// Capturas repetibles de todas las apps en varios tamaños (mismo azar, sin voz ni animaciones).
+// Uso: node --experimental-websocket scripts/pruebas/foto.mjs <carpeta> [grupos: numeros1,garaje…]
+//      node --experimental-websocket scripts/pruebas/foto.mjs --comparar <antes> <despues>
+// Con --comparar dice qué capturas cambian y cuántos píxeles.
+import { mkdir, writeFile, readdir } from 'node:fs/promises';
+import { join } from 'node:path';
+import { abrirEdge } from './edge.mjs';
+
+const TAM = { ap: [1280, 800], ve: [800, 1280], mo: [500, 1000], mi: [375, 667] };
+const premios = Object.fromEntries(Array.from({ length: 24 }, (_, i) => [i * 3, 1 + (i % 3)]));
+const NUM = { stars: premios, record: 23, recordAt: 24, calm: true, demo: false };
+const LET = { stars: { A: 3, B: 1, M: 2, Ñ: 1, a: 2, e: 1, ñ: 1 }, calm: true, demo: false };
+const base = { 'mi-mundo:v1': { nombre: 'Lucía' }, 'mi-garage:v1': { calm: true }, 'mi-pasaporte:v1': { calm: true } };
+/** [nombre, app, rutas, almacén] */
+const GRUPOS = [
+  ['mundo', '', ['', 'ajustes'], {}],
+  ['garaje', 'mi-garage/', ['', 'quiz', 'listen', 'puzzle', 'memory', 'spell', 'garage', 'ajustes'], {}],
+  ['pasaporte', 'mi-pasaporte/', ['', 'quiz', 'listen', 'puzzle', 'memory', 'where', 'continent', 'passport', 'ajustes'], {}],
+  ...[1, 2, 3].map((level) => [`numeros${level}`, 'mis-numeros/', level === 1
+    ? ['', 'trace', 'trace/0', 'trace/7', 'trace/37', 'trace/100', 'listen', 'count', 'make', 'train', 'memory', 'album', 'record', 'lab', 'ajustes']
+    : ['trace/4', 'trace/58', 'listen', 'train'], { 'mis-numeros:v1': { ...NUM, level } }]),
+  ...[['may', 1], ['min', 1], ['may', 2], ['min', 3]].map(([forma, level]) => [`letras-${forma}${level}`, 'mis-letras/', level === 1
+    ? ['', 'trace', 'trace/A', 'trace/Ñ', 'trace/W', 'trace/i', 'trace/g', 'trace/m', 'listen', 'initial', 'train', 'memory', 'name', 'album', 'lab', 'ajustes']
+    : ['', 'trace/R', 'trace/ñ', 'listen', 'initial', 'train', 'memory'], { 'mis-letras:v1': { ...LET, forma, level } }]),
+];
+
+const args = process.argv.slice(2);
+if (args[0] === '--comparar') await comparar(args[1], args[2]); else await fotos(args[0], args[1]);
+
+async function fotos(dir, filtro) {
+  await mkdir(dir, { recursive: true });
+  const edge = await abrirEdge();
+  let n = 0;
+  const tareas = [];
+  for (const [nombre, app, rutas, extra] of GRUPOS) {
+    if (filtro && !filtro.split(',').some((f) => nombre.startsWith(f))) continue;
+    for (const [t, [ancho, alto]] of Object.entries(TAM)) tareas.push(async () => {
+      const p = await edge.pagina({ ancho, alto, almacen: { ...base, ...extra } });
+      for (const r of rutas) {
+        await p.ir(`${app}?captura#/${r}`);
+        await writeFile(join(dir, `${nombre}_${r.replace(/\//g, '-') || 'inicio'}_${t}.png`), await p.foto());
+        n++;
+        // Nada debe desbordar (salvo las pantallas con desplazamiento propio)
+        const s = await p.ev(`const d = document.documentElement; const v = document.querySelector('main'); return v.classList.contains('scroll-y') ? '' : [d.scrollWidth > d.clientWidth + 1 && 'ancho', d.scrollHeight > d.clientHeight + 1 && 'alto', v.scrollHeight > v.clientHeight + 2 && 'vista', v.scrollWidth > v.clientWidth + 2 && 'vista-ancho'].filter(Boolean).join(' ')`);
+        if (s) console.log(`DESBORDA (${s}) ${nombre} #/${r} ${ancho}x${alto}`);
+      }
+      if (p.errores.length) console.log(`ERRORES ${nombre} ${t}:`, [...new Set(p.errores)].join(' | '));
+      await p.cerrar();
+    });
+  }
+  // Seis páginas a la vez
+  await Promise.all(Array.from({ length: 6 }, async () => { while (tareas.length) await tareas.shift()(); }));
+  await edge.cerrar();
+  console.log(n, 'capturas en', dir);
+}
+
+async function comparar(a, b) {
+  const { default: sharp } = await import('sharp');
+  let iguales = 0;
+  for (const f of (await readdir(b)).filter((x) => x.endsWith('.png'))) {
+    let A, B;
+    try { [A, B] = await Promise.all([a, b].map((d) => sharp(join(d, f)).removeAlpha().raw().toBuffer())); } catch { console.log('falta', f); continue; }
+    let dif = 0;
+    for (let i = 0; i < A.length; i += 3) if (Math.abs(A[i] - B[i]) + Math.abs(A[i + 1] - B[i + 1]) + Math.abs(A[i + 2] - B[i + 2]) > 24) dif++;
+    if (dif) console.log(`${f}: ${dif} px (${((dif * 300) / A.length).toFixed(2)} %)`); else iguales++;
+  }
+  console.log(iguales, 'capturas iguales');
+}

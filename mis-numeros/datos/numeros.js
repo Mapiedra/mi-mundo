@@ -1,6 +1,8 @@
 // Qué números entran en juego (bloque y nivel), sus palabras en español y sus colores.
-import { settings, starsOf } from '../../core/lib/almacen.js';
+import { settings } from '../../core/lib/almacen.js';
 import { shuffle } from '../../core/lib/dom.js';
+import { PALETA, pintar } from '../../core/lib/color.js';
+import { menosPremiados } from '../../core/lib/ronda.js';
 
 export const BLOCKS = [
   ...Array.from({ length: 10 }, (_, i) => {
@@ -52,42 +54,18 @@ export function numWords(n) {
 }
 
 // ---------- Colores: cada número toma el color de su cifra de las unidades ----------
-const DIGIT_COLORS = ['#e76f51', '#e39a2d', '#c9a227', '#6fa83a', '#2a9d8f', '#3d85c6', '#7e6bd6', '#c45ea5', '#d6534f', '#8d6e63'];
 const PRIMARY = '#6a4fa3';
 
 export function digitColor(n) {
-  return settings.get('colors') ? DIGIT_COLORS[n % 10] : PRIMARY;
+  return settings.get('colors') ? PALETA[n % 10] : PRIMARY;
 }
 
-/** Versión clarita de un color (para fondos). */
-export function soft(hex, k = 0.82) {
-  const v = parseInt(hex.slice(1), 16);
-  const mix = (c) => Math.round(c + (255 - c) * k);
-  const r = mix(v >> 16), g = mix((v >> 8) & 255), b = mix(v & 255);
-  return `rgb(${r}, ${g}, ${b})`;
-}
-
-/** Aplica --c y --c-soft a un nodo para pintarlo con el color del número. */
-export function paint(node, n) {
-  const c = digitColor(n);
-  node.style.setProperty('--c', c);
-  node.style.setProperty('--c-soft', soft(c));
-  return node;
-}
+/** Pinta un nodo (--c y --c-soft) con el color del número. */
+export const paint = (node, n) => pintar(node, digitColor(n));
 
 // ---------- Elegir números ----------
-let lastPicked = null;
 /** Números para una ronda: primero los que tienen menos estrellas, sin repetir el último. */
-export function pickRound(count, list = pool()) {
-  let ranked = shuffle(list).sort((a, b) => starsOf(a) - starsOf(b));
-  if (ranked[0] === lastPicked && ranked.length > 1) ranked.push(ranked.shift());
-  let out = ranked.slice(0, count);
-  while (out.length < count) out = out.concat(shuffle(list)).slice(0, count);
-  out = shuffle(out);
-  if (out[0] === lastPicked && out.length > 1) out.push(out.shift());
-  lastPicked = out[out.length - 1];
-  return out;
-}
+export const pickRound = (count, list = pool()) => menosPremiados(count, list);
 
 /** Números que se confunden con n: vecinos, cifras al revés, 6↔9, misma decena. */
 function confusable(n) {

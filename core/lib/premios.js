@@ -7,6 +7,12 @@ import { coletilla } from './perfil.js';
 
 const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Bravo!', '¡Fenomenal!', '¡Lo has conseguido!', '¡Perfecto!'];
 
+/** Frase de ánimo; una de cada tres veces, con el nombre del niño («¡Muy bien, Miguel!»). */
+export function praise() {
+  const p = PRAISE[Math.floor(Math.random() * PRAISE.length)];
+  return Math.random() < 0.34 && coletilla() ? p.replace(/!$/, `${coletilla()}!`) : p;
+}
+
 /**
  * Acierto: sonido, premio para el elemento y frase de ánimo (a veces con el nombre del niño).
  * @param {any} item
@@ -15,9 +21,7 @@ const PRAISE = ['¡Muy bien!', '¡Genial!', '¡Bravo!', '¡Fenomenal!', '¡Lo ha
 export async function celebrate(item, { phrase = true, text } = {}) {
   sfx.success();
   addStar(item.id);
-  let p = PRAISE[Math.floor(Math.random() * PRAISE.length)];
-  // Una de cada tres veces, con su nombre: «¡Muy bien, Miguel!»
-  if (Math.random() < 0.34 && coletilla()) p = p.replace(/!$/, `${coletilla()}!`);
+  const p = praise();
   await (text ? speak(`${p} ${text}`) : phrase ? sayItem(item, `${p} Es`) : sayItem(item));
 }
 

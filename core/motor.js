@@ -71,9 +71,11 @@ export async function arrancar(decl) {
     // Ventanas que se quedaran abiertas de la pantalla anterior
     document.querySelectorAll('body > .modal:not(.gate)').forEach((m) => m.remove());
 
-    // #/juego o #/juego/número (p. ej. #/trace/7 en Mis Números)
+    // #/juego, #/juego/número (#/trace/7 en Mis Números) o #/juego/texto (#/trace/ñ en Mis Letras)
     const [id, arg] = location.hash.replace(/^#\/?/, '').split('/');
     const param = arg != null && arg !== '' ? Number(arg) : undefined;
+    let texto = arg;
+    try { texto = arg && decodeURIComponent(arg); } catch { /* dirección mal escrita */ }
     const juego = decl.juegos.find((j) => idDe(j) === id);
     const scope = createScope();
     current = { scope };
@@ -87,7 +89,7 @@ export async function arrancar(decl) {
         ? await import(new URL(/** @type {string} */ (juego.modulo), location.href).href)
         : await TIPOS[juego.tipo]();
       if (gen !== generacion) return; // se cambió de pantalla mientras cargaba
-      const cleanup = mod.mount(view, { scope, setRepeat: barra.repetir.bind(barra), juego, opciones: juego.opciones || {}, param });
+      const cleanup = mod.mount(view, { scope, setRepeat: barra.repetir.bind(barra), juego, opciones: juego.opciones || {}, param, arg: texto });
       current = { scope, cleanup };
     } else if (id === 'ajustes') {
       barra.titulo('Ajustes');
@@ -111,6 +113,8 @@ export async function arrancar(decl) {
     const visibles = decl.juegos.filter((j) => !j.oculto);
     const tn = decl.textoNiveles;
     const z = pack.zona(), l = pack.niveles.length ? pack.nivel() : null;
+    const v = decl.variante;
+    const vActual = v && (v.lista.find((o) => o.id === settings.get(v.clave)) || v.lista[0]);
     /** @param {string} titulo @param {any[]} lista @param {any} actual @param {(o: any) => void} alElegir */
     const chooser = (titulo, lista, actual, alElegir) => el('button.chooser', {
       type: 'button', onclick: () => abrirSelector(titulo, lista, actual.id, alElegir),
@@ -120,6 +124,7 @@ export async function arrancar(decl) {
       el('div.home-head', {},
         z && decl.zonas ? chooser(decl.zonas.titulo, decl.zonas.lista, z, (o) => { settings.set(decl.zonas?.clave || 'region', o.id); speak(decl.zonas?.decir?.(o) ?? o.label); renderHome(); }) : null,
         l ? chooser(tn?.titulo || '¿Qué nivel?', pack.niveles.map((n) => ({ ...n, hint: nivelPista(n) })), l, (o) => { settings.set('level', o.id); speak(tn?.decir?.(o) ?? `Nivel ${o.label}`); renderHome(); }) : null,
+        v ? chooser(v.titulo, v.lista, vActual, (o) => { settings.set(v.clave, o.id); speak(o.label); renderHome(); }) : null,
         el('p.home-stars', {}, (stars ? `${icono} ${pack.premios(stars)}` : extra ? '' : '¡Elige un juego!') + (extra ? `  ${extra}` : '')),
         el('mm-instalar.home-install')),
       el('div.home-area', {},

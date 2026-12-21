@@ -85,7 +85,7 @@ export const pack = {
         if (c && c !== target && !out.includes(c) && c.name !== target.name) out.push(c);
       }
     };
-    if (L >= 4 && target.similar) add(target.similar.map((/** @type {string} */ id) => byId[id]));
+    if (L >= (decl.coleccion.parecidosDesde ?? 4) && target.similar) add(target.similar.map((/** @type {string} */ id) => byId[id]));
     if (L >= 3 && target.sub) add(list.filter((c) => c.sub === target.sub));
     add(list);
     if (out.length < n) {
@@ -98,8 +98,9 @@ export const pack = {
   // ---------- imágenes y frases ----------
   /** @param {any} e */
   imgUrl(e) { return decl.coleccion.imagen ? decl.coleccion.imagen(e) : ''; },
-  /** @param {any} e @param {string} [cls] */
+  /** La imagen del elemento, o su dibujo si la colección no tiene imágenes. @param {any} e @param {string} [cls] */
   img(e, cls = 'item-img') {
+    if (decl.coleccion.dibujo) return decl.coleccion.dibujo(e);
     const alt = decl.coleccion.alt ? decl.coleccion.alt(e) : e.name;
     return el(`img.${cls}`, { src: this.imgUrl(e), alt, draggable: false });
   },

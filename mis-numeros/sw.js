@@ -4,10 +4,10 @@ importScripts('../core/sw-core.js');
 
 self.mmServiceWorker({
   id: 'mis-numeros',
-  version: 'v4',
+  version: 'v5',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'estilos.css', 'comun.js', 'favicon.ico',
-    'datos/numeros.js', 'datos/cifras.js', 'datos/cosas.js', 'componentes/trazo.js', 'componentes/cantidad.js',
+    'datos/numeros.js', 'datos/cifras.js', 'datos/cosas.js', 'componentes/cantidad.js',
     'juegos/trazar.js', 'juegos/record.js', 'juegos/escuchar.js', 'juegos/contar.js', 'juegos/poner.js',
     'juegos/tren.js', 'juegos/parejas.js', 'juegos/album.js', 'juegos/lab.js',
     'assets/icons/icon.svg', 'assets/icons/icon-96.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',

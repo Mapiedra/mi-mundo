@@ -1,0 +1,228 @@
+/* Estilos comunes de las apps de símbolos (Mis Números y Mis Letras): inicio de 7 tarjetas,
+   baldosas, pizarra de trazar, tren, álbum y laboratorio. Se carga después de plantilla.css y
+   antes de los estilos de cada app. Colores propios que puede dar cada app en :root:
+   --carril (interior de la silueta), --guia (línea de puntos) y --flecha. */
+/* 7 juegos.  Vertical: 2 columnas × 4 filas y «Escribe el número» ocupa toda la primera fila. */
+.game-grid {
+  height: 100%; display: grid; gap: clamp(10px, 2cqmin, 20px);
+  grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr));
+}
+.game-card.main { grid-column: span 2; }
+.game-card.main { border: 3px solid var(--primary-border); }
+.game-icon {
+  flex: none; display: grid; place-items: center; background: rgba(255,255,255,.75); font-family: var(--emoji);
+  width: clamp(48px, 11cqh, 110px); height: clamp(48px, 11cqh, 110px); border-radius: 24%;
+  font-size: clamp(30px, 7cqh, 70px); line-height: 1;
+}
+.game-title { font-size: clamp(19px, min(4.4cqh, 4.4cqw), 36px); font-weight: 900; line-height: 1.1; }
+.game-hint { font-size: clamp(14px, min(2.5cqh, 2.4cqw), 20px); color: var(--muted); font-weight: 700; line-height: 1.2; }
+.game-card.main .game-title { font-size: clamp(22px, min(5.4cqh, 5.4cqw), 44px); }
+/* Apaisado (tablet en horizontal): 4 columnas × 2 filas y el juego principal ocupa las dos filas. */
+@container (aspect-ratio > 1.25) {
+  .game-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .game-card.main { grid-column: auto; grid-row: span 2; }
+  .game-card.main .game-icon { width: clamp(60px, 30cqh, 190px); height: clamp(60px, 30cqh, 190px); font-size: clamp(40px, 20cqh, 124px); }
+  .game-title { font-size: clamp(19px, min(6.4cqh, 2.8cqw), 36px); }
+  .game-card.main .game-title { font-size: clamp(22px, min(8cqh, 3.4cqw), 46px); }
+  .game-hint { font-size: clamp(13px, min(3.6cqh, 1.7cqw), 21px); }
+}
+/* Móvil en vertical: una columna, tarjetas horizontales */
+@container (max-width: 520px) {
+  .game-grid { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(7, minmax(0, 1fr)); }
+  .game-card.main { grid-column: auto; }
+  .game-icon { grid-row: span 2; width: clamp(44px, 10cqh, 76px); height: clamp(44px, 10cqh, 76px); font-size: clamp(28px, 6.4cqh, 46px); }
+  .game-title, .game-card.main .game-title { font-size: clamp(19px, 3.8cqh, 28px); align-self: end; }
+  .game-hint { font-size: clamp(13px, 2.3cqh, 17px); align-self: start; }
+}
+
+/* ---------- Cifras ---------- */
+.numeral { color: var(--c, var(--primary)); font-weight: 900; line-height: 1; font-variant-numeric: lining-nums; letter-spacing: -.02em; }
+.numeral-inline { color: var(--c, var(--primary)); font-weight: 900; font-size: 1.25em; }
+.stage {
+  display: grid; place-items: center; min-width: 0; min-height: 0; overflow: hidden;
+  background: var(--card); border-radius: var(--radius); box-shadow: var(--shadow); border: 2px solid var(--line);
+}
+
+/* Baldosas con un número (Escucha y toca): el tamaño lo calcula fitGrid */
+.tile-grid { display: grid; justify-content: center; align-content: center; }
+.num-tile {
+  width: 100%; height: 100%; padding: 0; min-width: 0; overflow: hidden;
+  display: grid; place-items: center;
+  background: var(--card); border: 3px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); cursor: pointer;
+  transition: background var(--dur), border-color var(--dur), opacity var(--dur);
+}
+.tile-grid .num-tile .numeral { font-size: calc(var(--cell, 160px) * .5); }
+.num-tile.correct { background: var(--ok-soft); border-color: var(--ok); }
+.num-tile.dim { opacity: .3; }
+.num-tile.hint { background: var(--try-soft); border-color: var(--try); animation: glow 1.4s var(--ease) infinite alternate; }
+@keyframes glow { to { box-shadow: 0 0 0 8px rgba(201, 130, 47, .25), var(--shadow); } }
+html.calm .num-tile.hint { animation: none; }
+
+/* Opciones en fila (¿Cuántos hay?, El tren) */
+.options.num-options { display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: clamp(8px, 2cqmin, 18px); }
+.option-num { --t: clamp(64px, min(19cqh, 18cqw), 160px); width: var(--t); height: var(--t); flex: none; }
+.option-num .numeral { font-size: calc(var(--t) * .46); }
+.num-options[data-n="4"] .option-num { --t: clamp(60px, min(17cqh, 17cqw), 150px); }
+
+/* ---------- Pizarra de trazado ---------- */
+/* Vertical: pizarra arriba y panel debajo.  Apaisado: pizarra a la izquierda y panel a la derecha. */
+.trace-layout { display: grid; gap: clamp(10px, 2cqmin, 20px); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) minmax(0, .5fr); }
+@container (aspect-ratio > 1.1) {
+  .trace-layout { grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); }
+  .trace-layout[data-digits="2"] { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+  .trace-layout[data-digits="3"] { grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr); }
+  .trace-layout[data-digits="4"] { grid-template-columns: minmax(0, 3.2fr) minmax(0, 1fr); }
+}
+/* Números de 2 o 3 cifras en vertical: más sitio para la pizarra */
+@container (aspect-ratio <= 1.1) {
+  .trace-layout[data-digits="2"], .trace-layout[data-digits="3"] { grid-template-rows: minmax(0, 1fr) minmax(0, .62fr); }
+  .trace-layout[data-digits="4"] { grid-template-rows: minmax(0, 1fr) minmax(0, .8fr); }
+}
+.board-trace {
+  min-width: 0; min-height: 0; display: grid; place-items: stretch; overflow: hidden;
+  background: var(--card); border: 3px solid var(--line); border-radius: 28px; box-shadow: var(--shadow);
+  padding: clamp(4px, 1.5cqmin, 16px);
+}
+.tracer { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; touch-action: none; overflow: visible; }
+.t-edge, .t-lane, .t-fill, .t-center, .t-ink, .t-demo-trail { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.t-edge { stroke: var(--primary-border); stroke-width: calc(var(--g, 1) * 32px); }
+.t-lane { stroke: var(--carril, #f3effa); stroke-width: calc(var(--g, 1) * 26px); }
+.t-digit { transition: opacity var(--dur); }
+.t-digit.dim { opacity: .38; }
+.t-fill { stroke: var(--c); stroke-width: calc(var(--g, 1) * 22px); }
+.t-center { stroke: var(--guia, #a597cc); stroke-width: 1.8; stroke-dasharray: .1 5.5; }
+.t-arrows path { fill: none; stroke: var(--flecha, #7c69b3); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.t-ink { stroke: var(--c); stroke-width: 5; opacity: .5; }
+.t-ink.off { stroke: #a3a7ae; opacity: .45; }
+.t-ink.fade { animation: inkfade 1.4s ease forwards; }
+@keyframes inkfade { to { opacity: 0; } }
+.t-dot { fill: #3aa860; stroke: #fff; stroke-width: 2.5; }
+.t-dot-num { fill: #fff; font: 900 11px var(--font); pointer-events: none; }
+.t-pulse { fill: none; stroke: #3aa860; stroke-width: 2.5; transform-box: fill-box; transform-origin: center; animation: dotpulse 1.5s ease-out infinite; }
+@keyframes dotpulse { from { transform: scale(1); opacity: .9; } to { transform: scale(2.3); opacity: 0; } }
+.t-start.bump .t-dot { transform-box: fill-box; transform-origin: center; animation: bump .5s var(--ease); }
+@keyframes bump { 40% { transform: scale(1.6); } }
+.t-flag { font-size: 13px; font-family: var(--emoji); pointer-events: none; }
+.t-demo { fill: #f0b429; stroke: #fff; stroke-width: 2.5; pointer-events: none; }
+.t-demo-trail { stroke: #f0b429; stroke-width: 9; opacity: .5; pointer-events: none; }
+.tracer.done { animation: hooray .7s var(--ease); }
+@keyframes hooray { 30% { transform: scale(1.06) rotate(-2deg); } 60% { transform: scale(.98) rotate(1deg); } }
+html.calm .t-pulse, html.calm .tracer.done, html.calm .t-start.bump .t-dot { animation: none; }
+html.calm .t-pulse { opacity: 0; }
+
+.trace-side { min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(4px, 1.6cqh, 16px); text-align: center; }
+.trace-side .prompt { font-size: clamp(22px, min(6cqh, 5cqw), 44px); }
+.trace-word { margin: 0; flex: none; font-size: clamp(20px, min(5cqh, 4cqw), 38px); color: var(--muted); font-weight: 900; }
+.trace-qty { flex: 1 1 0; min-height: 0; width: 100%; display: grid; }
+.trace-qty:empty { flex-grow: 0; }
+.trace-actions { flex: none; display: flex; gap: clamp(8px, 1.6cqh, 12px); flex-wrap: wrap; justify-content: center; }
+.btn-next { font-size: clamp(22px, 4cqh, 30px); min-height: clamp(56px, 10cqh, 88px); padding: 10px 36px; }
+@container (aspect-ratio <= 1.1) {
+  .trace-side { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: auto auto minmax(0, 1fr); column-gap: 12px; align-items: center; }
+  .trace-side .prompt { grid-column: 1; grid-row: 1; font-size: clamp(20px, min(4.4cqh, 6cqw), 40px); }
+  .trace-word { grid-column: 1; grid-row: 2; font-size: clamp(18px, min(3.6cqh, 5cqw), 32px); }
+  .trace-actions { grid-column: 1; grid-row: 3; align-self: start; }
+  .trace-qty { grid-column: 2; grid-row: 1 / span 3; height: 100%; }
+  .trace-side .btn { min-height: 52px; font-size: 19px; padding: 8px 18px; }
+  .trace-side > .trace-actions { align-self: start; }
+  /* Sin cantidad (modo récord, números grandes): todo en una columna centrada */
+  .trace-side:has(> .trace-qty:empty) { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto; align-content: center; }
+  .trace-side:has(> .trace-qty:empty) > .trace-qty { display: none; }
+  .trace-side:has(> .trace-qty:empty) > .trace-actions { grid-row: auto; max-width: 420px; justify-self: center; width: 100%; }
+}
+/* Panel estrecho (móvil): «Otra vez» y «Elegir» solo con el icono, uno al lado del otro. */
+.trace-actions { container: acts / inline-size; align-self: stretch; }
+@container acts (width < 360px) {
+  .trace-actions .btn-next { flex: 1 0 100%; padding: 8px 12px; }
+  .trace-actions .btn-mini { flex: 1 1 0; min-width: 0; padding: 6px; font-size: 24px; }
+  .trace-actions .btn-txt { display: none; }
+}
+
+/* ¿Cuántos hay?  Vertical: pregunta, cosas y opciones.  Apaisado: cosas a la izquierda. */
+.ask-layout {
+  display: grid; gap: clamp(8px, 2cqh, 18px);
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-areas: "prompt" "stage" "options";
+}
+.ask-layout .prompt { grid-area: prompt; }
+.ask-layout .stage { grid-area: stage; }
+.ask-layout .options { grid-area: options; }
+@container (aspect-ratio > 1.2) {
+  .ask-layout {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto auto minmax(0, 1fr);
+    grid-template-areas: "stage ." "stage prompt" "stage options" "stage .";
+    column-gap: clamp(16px, 3cqw, 40px);
+  }
+  .ask-layout .option-num { --t: clamp(64px, min(24cqh, 15cqw), 170px); }
+  .ask-layout .num-options[data-n="4"] { display: grid; grid-template-columns: repeat(2, auto); justify-content: center; }
+}
+
+/* ---------- El tren ---------- */
+.train-layout { --w: min(calc((100cqw - 70px) / 5.4), 26cqh, 180px); display: flex; flex-direction: column; align-items: center; gap: clamp(8px, 2.4cqh, 24px); }
+.track { flex: 1 1 0; min-height: 0; width: 100%; display: grid; place-items: center; overflow: hidden; border-bottom: 6px solid var(--line); }
+.train { display: flex; align-items: flex-end; gap: calc(var(--w) * .12); padding-bottom: calc(var(--w) * .12); transition: transform .9s ease-in; }
+.train.go { transform: translateX(-120cqw); }
+html.calm .train.go { transform: none; }
+.loco { font-size: calc(var(--w) * .95); line-height: 1; font-family: var(--emoji); }
+.wagon {
+  position: relative; width: var(--w); height: calc(var(--w) * .86); display: grid; place-items: center;
+  background: var(--c-soft, #fff); border: 4px solid var(--c, var(--line)); border-radius: 16%;
+}
+.wagon::before, .wagon::after {
+  content: ''; position: absolute; bottom: calc(var(--w) * -.14); width: calc(var(--w) * .22); height: calc(var(--w) * .22);
+  border-radius: 50%; background: #5e5872; border: 3px solid var(--bg);
+}
+.wagon::before { left: 14%; }
+.wagon::after { right: 14%; }
+.wagon .numeral { font-size: calc(var(--w) * .44); }
+.wagon.empty { background: rgba(255, 255, 255, .6); border-style: dashed; border-color: var(--primary-border); }
+.wagon-q { font-size: calc(var(--w) * .44); font-weight: 900; color: var(--primary-border); }
+.train-below { flex: none; width: 100%; display: flex; justify-content: center; }
+.yard { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--w) * .2); padding: 6px; }
+.wagon-btn { padding: 0 0 calc(var(--w) * .14); border: 0; background: none; cursor: pointer; }
+.wagon-btn.used { visibility: hidden; }
+.wagon-btn.hint .wagon { box-shadow: 0 0 0 6px rgba(201, 130, 47, .35); }
+
+/* ---------- Álbum y elegir qué escribir ---------- */
+.album-head { flex: none; text-align: center; margin: 0 0 10px; font-size: 22px; }
+.pick-head { flex: none; display: flex; align-items: center; justify-content: center; gap: 8px 16px; flex-wrap: wrap; margin-bottom: 10px; }
+.pick-head .album-head { margin: 0; font-weight: 800; }
+.pick-random { min-height: 48px; padding: 6px 20px; font-size: 19px; }
+
+.album-grid { display: grid; justify-content: center; align-content: center; }
+.album-item {
+  position: relative; width: 100%; height: 100%; min-width: 0; padding: 0; display: grid; place-items: center;
+  background: var(--card); border: 2px solid var(--line); border-radius: 20%; box-shadow: var(--shadow); cursor: pointer;
+}
+.album-item .numeral { font-size: calc(var(--cell, 120px) * .42); }
+.album-item.has-star { background: var(--c-soft); border-color: var(--c); }
+.album-star { position: absolute; top: 5%; right: 6%; font-size: clamp(11px, calc(var(--cell, 120px) * .13), 18px); font-family: var(--emoji); font-weight: 900; }
+
+/* ---------- Ventana de un elemento ---------- */
+.num-card { width: min(94vw, 560px); gap: 10px; }
+.modal-num { width: clamp(90px, 22vh, 170px); height: clamp(90px, 22vh, 170px); display: grid; place-items: center; background: var(--c-soft); border: 4px solid var(--c); border-radius: 26%; }
+.modal-num .numeral { font-size: clamp(50px, 11vh, 96px); }
+.modal-qty { width: 100%; height: clamp(90px, 28vh, 260px); display: grid; }
+@media (max-height: 560px) {
+  .num-card { width: min(96vw, 760px); grid-template-columns: auto 1fr; align-items: center; }
+  .num-card .modal-num { grid-row: span 2; }
+  .num-card .modal-qty, .num-card .stars, .num-card .end-actions { grid-column: 1 / -1; }
+  .num-card .modal-qty { height: 34vh; }
+  .num-card .stars { display: none; }
+  .num-card .btn { min-height: 48px; font-size: 18px; }
+}
+
+/* ---------- Laboratorio de trazos (#/lab) ---------- */
+.lab { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 16px; padding-bottom: 20px; }
+.lab figure { margin: 0; background: var(--card); border: 2px solid var(--line); border-radius: 18px; padding: 8px; text-align: center; }
+.lab-glyph { height: 260px; }
+.lab figcaption { font-size: 14px; color: var(--muted); }
+
+/* ---------- Dibujos fijos (letras hechas con sus trazos) ---------- */
+.glifo { display: block; overflow: visible; }
+.glifo path { fill: none; stroke: var(--c, var(--primary)); stroke-width: var(--grosor, 17); stroke-linecap: round; stroke-linejoin: round; }
+/* Pauta de escritura, detrás de la silueta */
+.t-pauta { stroke: var(--line); stroke-width: 1.2; fill: none; }
+.t-pauta.base { stroke: var(--guia, #a597cc); opacity: .6; }
