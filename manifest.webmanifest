@@ -100,24 +100,12 @@
   ],
   "shortcuts": [
     {
-      "name": "Coches",
-      "short_name": "Coches",
-      "url": "./mi-garage/",
+      "name": "Letras",
+      "short_name": "Letras",
+      "url": "./mis-letras/",
       "icons": [
         {
-          "src": "mi-garage/assets/icons/icon-96.png",
-          "sizes": "96x96",
-          "type": "image/png"
-        }
-      ]
-    },
-    {
-      "name": "Banderas",
-      "short_name": "Banderas",
-      "url": "./mi-pasaporte/",
-      "icons": [
-        {
-          "src": "mi-pasaporte/assets/icons/icon-96.png",
+          "src": "mis-letras/assets/icons/icon-96.png",
           "sizes": "96x96",
           "type": "image/png"
         }
@@ -136,12 +124,24 @@
       ]
     },
     {
-      "name": "Letras",
-      "short_name": "Letras",
-      "url": "./mis-letras/",
+      "name": "Coches",
+      "short_name": "Coches",
+      "url": "./mi-garage/",
       "icons": [
         {
-          "src": "mis-letras/assets/icons/icon-96.png",
+          "src": "mi-garage/assets/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Banderas",
+      "short_name": "Banderas",
+      "url": "./mi-pasaporte/",
+      "icons": [
+        {
+          "src": "mi-pasaporte/assets/icons/icon-96.png",
           "sizes": "96x96",
           "type": "image/png"
         }
