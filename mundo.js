@@ -17,6 +17,7 @@ const JUEGOS = [
   { id: 'mi-garage', titulo: 'Coches', icono: '🚗', color: 'blue', pista: 'Marcas de coches', clave: 'mi-garage:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mi-pasaporte', titulo: 'Banderas', icono: '🌍', color: 'teal', pista: 'Países del mundo', clave: 'mi-pasaporte:v1', premio: ['sello', 'sellos', '🛂'] },
   { id: 'mis-numeros', titulo: 'Números', icono: '✍️', color: 'purple', pista: 'Escribe y cuenta', clave: 'mis-numeros:v1', premio: ['estrella', 'estrellas', '⭐'] },
+  { id: 'mis-letras', titulo: 'Letras', icono: '🔤', color: 'green', pista: 'Escribe el abecedario', clave: 'mis-letras:v1', premio: ['estrella', 'estrellas', '⭐'] },
 ];
 
 configurarAlmacen('mi-mundo:ajustes', {});

@@ -11,6 +11,7 @@ se instala desde el navegador, funciona sin conexión y no pasa por ninguna tien
 | 🚗 Coches · Mi Garaje de Marcas | `mi-garage/` | https://mapiedra.github.io/mi-mundo/mi-garage/ |
 | 🌍 Banderas · Mi Pasaporte | `mi-pasaporte/` | https://mapiedra.github.io/mi-mundo/mi-pasaporte/ |
 | ✍️ Números · Mis Números | `mis-numeros/` | https://mapiedra.github.io/mi-mundo/mis-numeros/ |
+| 🔤 Letras · Mis Letras | `mis-letras/` | https://mapiedra.github.io/mi-mundo/mis-letras/ |
 
 La primera vez, el centro pregunta el nombre del niño y pasa a llamarse «El mundo de Miguel». Cada juego
 se puede usar e instalar por separado, o todos juntos desde el centro.
@@ -26,12 +27,14 @@ core/                    ← el motor, común a todos los juegos
   paquete.js             convierte la declaración (paquete.js de cada juego) en lo que usan los juegos
   tipos.d.js             tipos JSDoc: Paquete, JuegoDecl, Coleccion, Nivel, Zona…
   juegos/                tipos de juego genéricos: elegir, escuchar, categoria, puzle, parejas, escribir, album
+                         y piezas para los propios: pizarra (trazar con el dedo) y tren
   componentes/           Web Components: mm-barra, mm-progreso, mm-opcion, mm-casilla, mm-selector,
-                         mm-fin-ronda, mm-instalar, mm-tarjeta
+                         mm-fin-ronda, mm-instalar, mm-tarjeta; trazo.js (seguir el dedo por un dibujo)
   lib/                   voz, sonidos, almacén, perfil (nombre del niño), control parental, ajuste a pantalla…
   plantilla.css          estética común (cada juego solo cambia su paleta y la forma de sus imágenes)
+  simbolos.css           lo común de Números y Letras: pizarra, baldosas, tren y laboratorio
   sw-core.js             lógica común de los service workers
-mi-garage/  mi-pasaporte/  mis-numeros/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
+mi-garage/  mi-pasaporte/  mis-numeros/  mis-letras/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
 scripts/                 generadores de iconos y miniaturas; scripts/pruebas/ para capturas de comparación
 ```
 
@@ -60,7 +63,7 @@ El módulo exporta `mount(view, ctx)` y usa las mismas piezas del motor (`core/j
 «¿Dónde está?» (con el globo `<mm-globo>`) y el álbum «Mi pasaporte».
 
 **Mis Números** es el caso contrario: no tiene imágenes y todos sus juegos son propios (trazar con el dedo,
-contar, el tren…), con sus piezas en `mis-numeros/comun.js` y el trazo en `componentes/trazo.js`. Del motor
+contar, el tren…), con sus piezas en `mis-numeros/comun.js` y el trazo del motor (`core/componentes/trazo.js`). Del motor
 usa la carcasa, el inicio (los bloques de números hacen de zonas y la ayuda de niveles), los ajustes
 (declara sus propias secciones), el control parental, la instalación y el modo sin conexión. Además declara:
 - `#/juego/número` (por ejemplo `#/trace/7`): el número llega al juego como `ctx.param`.
@@ -69,10 +72,17 @@ usa la carcasa, el inicio (los bloques de números hacen de zonas y la ayuda de 
 - `ajustes.secciones`, `ajustes.comunes`, `ajustes.borrar`, `textoNiveles`, `zonas.clave` y `progreso.extra`
   (ver `core/tipos.d.js`).
 
+**Mis Letras** mezcla los dos: «Escucha y toca» y «Parejas» son genéricos y el resto, propios. Además declara:
+- `variante`: el tercer botón del inicio (ABC / abc).
+- `coleccion.dibujo`: cada elemento se dibuja (con los mismos trazos que se repasan) en vez de cargar una imagen.
+- `coleccion.parecidosDesde`: nivel desde el que las opciones incorrectas son las que se parecen.
+- `opciones.segunda` en «Parejas»: la segunda carta es otra (la minúscula de cada mayúscula).
+- `#/juego/texto` (por ejemplo `#/trace/ñ`): el texto llega al juego como `ctx.arg`.
+
 ### Añadir un juego nuevo
-1. Crear la carpeta (por ejemplo `mis-letras/`) con `index.html` (copiar el de `mi-garage/`), `paquete.js`, sus datos e imágenes,
+1. Crear la carpeta (por ejemplo `mis-colores/`) con `index.html` (copiar el de `mi-garage/`), `paquete.js`, sus datos e imágenes,
    `manifest.webmanifest`, `sw.js` (dos líneas, como el de Mi Garaje) e iconos (`scripts/make-icons.mjs`).
-2. Si necesita algo propio, un juego propio y, si conviene, un componente propio (como el trazo de Mis Números).
+2. Si necesita algo propio, un juego propio y, si conviene, un componente propio (como el globo de Mi Pasaporte).
 3. Añadirlo a la lista `JUEGOS` de `mundo.js` y a `excluir` en `sw.js` (centro).
 4. En `.github/workflows/pages.yml`, añadir la carpeta a la copia.
 
@@ -94,11 +104,15 @@ npx -p typescript tsc -p jsconfig.json   # comprobar los tipos (sin compilar nad
 ```
 - Al cambiar archivos, sube `version` en el `sw.js` de cada app afectada (y del centro) para que los
   dispositivos instalados se actualicen.
-- `scripts/pruebas/capturas.sh` y `comparar.cjs` hacen capturas con Edge y las comparan con las de referencia.
+- Pruebas con Edge, con el servidor en marcha (`node --experimental-websocket scripts/pruebas/…`):
+  - `foto.mjs <carpeta>`: capturas repetibles de todas las apps; `foto.mjs --comparar <antes> <después>` dice qué cambia.
+  - `trazos.mjs`: un dedo simulado repasa todas las cifras, letras y tildes, y comprueba que no se puede atajar.
+  - `juegos.mjs`: partidas completas de Mis Letras en todos los niveles y formas.
+  - `sin-conexion.mjs`: instala cada app con lo que se publica, apaga el servidor y comprueba que sigue abriendo.
 - Cada `push` a `main` se publica en GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Créditos
 - Logotipos: [car-logos-dataset](https://github.com/filippofilip95/car-logos-dataset) (marcas registradas de sus dueños; uso educativo sin ánimo de lucro).
 - Países: [mledoze/countries](https://github.com/mledoze/countries) (ODbL). Banderas: [flag-icons](https://github.com/lipis/flag-icons) (MIT) y Wikimedia Commons.
-- Cifras de Mis Números: dibujadas a mano como se enseñan en España (1 con pico, 4 abierto, 7 sin raya).
+- Cifras de Mis Números: dibujadas a mano como se enseñan en España (1 con pico, 4 abierto, 7 sin raya). Letras de Mis Letras: dibujadas a mano, de imprenta.
 - Mapas: [Natural Earth](https://www.naturalearthdata.com/) (dominio público) y [es-atlas](https://github.com/martgnz/es-atlas) (datos © IGN, CC BY 4.0).

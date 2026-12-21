@@ -38,7 +38,7 @@ opciones, voz…).
 - Las cifras están dibujadas a mano en `datos/cifras.js`, tal como se enseñan en el cole en España (**1 con pico,
   4 abierto, 7 sin raya**): cada cifra es una lista de trazos en orden de escritura y cada trazo va en el
   sentido en que se escribe. Los números de varias cifras se trazan de izquierda a derecha.
-- `componentes/trazo.js` dibuja la silueta en SVG y sigue el dedo con Pointer Events. El progreso avanza solo hacia
+- `../core/componentes/trazo.js` (compartido con Mis Letras) dibuja la silueta en SVG y sigue el dedo con Pointer Events. El progreso avanza solo hacia
   delante y siguiendo el camino (no se puede atajar), con una tolerancia generosa. Salirse no penaliza: lo
   pintado se queda. Tras dos intentos sin avanzar llegan la pista hablada y la demostración. Solo cuenta un
   dedo (la palma o un segundo dedo se ignoran).
@@ -47,9 +47,9 @@ opciones, voz…).
 ## Cómo está hecho
 - `paquete.js`: la declaración para el motor (bloques, niveles de ayuda, juegos y ajustes propios).
 - `juegos/`: los juegos (todos propios); `comun.js`: sus piezas comunes (cifras con color, voz con números…).
-- `componentes/trazo.js` (seguir el dedo) y `componentes/cantidad.js` (cantidades con emojis).
+- `componentes/cantidad.js`: cantidades con emojis. El trazo, la pizarra y el tren están en `../core/`.
 - `datos/`: números y palabras, cifras dibujadas a mano y cosas para contar (emojis del sistema).
-- `estilos.css`: solo lo propio; lo común está en `../core/plantilla.css`.
+- `estilos.css`: solo lo propio; lo común está en `../core/plantilla.css` y `../core/simbolos.css`.
 - `scripts/make-icons.mjs` y `make-social.mjs`: iconos y miniatura (ejecutar desde la raíz de Mi Mundo).
 
 Desarrollo, publicación y créditos: ver el [README de Mi Mundo](../README.md).
