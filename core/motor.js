@@ -191,7 +191,7 @@ export async function arrancar(decl) {
     const textoBorrar = borrar?.texto || pack.premio.varios;
 
     view.replaceChildren(el('div.settings-wrap', {},
-      ...(decl.ajustes?.secciones || []).flatMap((sec) => [el('h2', {}, sec.titulo), ...sec.lista.map(ajustePropio)]),
+      ...(decl.ajustes?.secciones || []).flatMap((sec) => [el('h2', {}, sec.titulo), sec.texto ? el('p.muted', {}, sec.texto) : null, ...sec.lista.map(ajustePropio)]),
       comunes.length ? el('h2', {}, 'Juegos') : null,
       ...comunes.map((c) => COMUNES[c]()),
       el('h2', {}, 'Voz y sonido'),
@@ -222,6 +222,11 @@ export async function arrancar(decl) {
 
   /** Un ajuste declarado por el paquete (botones o interruptor). @param {import('./tipos.d.js').AjusteDecl} a */
   function ajustePropio(a) {
+    if (a.tipo === 'modulo') {
+      const caja = el('div.ajuste-modulo');
+      import(new URL(/** @type {string} */ (a.modulo), location.href).href).then((m) => m.montar(caja));
+      return caja;
+    }
     if (a.tipo === 'si-no') return toggle(a.etiqueta, !!settings.get(a.clave), (v) => settings.set(a.clave, v));
     return segmented(a.etiqueta, a.clave, a.valores || [], (v) => a.nombres?.[String(v)] ?? String(v));
   }

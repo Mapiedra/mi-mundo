@@ -100,14 +100,15 @@ const HUECO = 36;
 /**
  * Una palabra entera dibujada con los mismos trazos.
  * @param {string} texto
- * @param {(i: number) => string} [clase]  clase de cada letra (p. ej. «hecha», «ahora»)
+ * @param {(i: number) => string} [clase]  clase de cada letra (p. ej. «hecha», «ahora»); «hueco» deja solo la raya
  */
 export function palabra(texto, clase = () => '') {
   let x = 0;
   const letras = [...texto].map((c, i) => {
     if (c === ' ') { x += HUECO; return null; }
     const g = GLIFOS[c];
-    const grupo = svg('g', { class: clase(i), transform: `translate(${x},0)`, style: `--c:${colorDe(c)};--grosor:${esMayuscula(c) ? 17 : 15}` }, g.strokes.map((d) => svg('path', { d })));
+    const cls = clase(i), trazos = cls.includes('hueco') ? [`M12,130 H${g.ancho - 12}`] : g.strokes;
+    const grupo = svg('g', { class: cls, transform: `translate(${x},0)`, style: `--c:${colorDe(c)};--grosor:${esMayuscula(c) ? 17 : 15}` }, trazos.map((d) => svg('path', { d })));
     x += g.ancho;
     return { grupo, y0: g.y0 || 0, y1: (g.y0 || 0) + (g.alto || 140) };
   }).filter((l) => l != null);

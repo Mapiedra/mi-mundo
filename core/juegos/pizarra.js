@@ -8,10 +8,10 @@ import { settings } from '../lib/almacen.js';
 import { speak } from '../lib/voz.js';
 import { createTracer, TOLERANCE } from '../componentes/trazo.js';
 
-/** Lo que hace cada nivel de ayuda (1 Con ayuda · 2 Un poco · 3 Yo solo). @type {Record<number, 'all'|'start'|'none'>} */
-const GUIDES = { 1: 'all', 2: 'start', 3: 'none' };
+/** Lo que hace cada nivel de ayuda (1 Con ayuda · 2 Un poco · 3 Yo solo · 4 De memoria). @type {Record<number, 'all'|'start'|'none'|'memoria'>} */
+const GUIDES = { 1: 'all', 2: 'start', 3: 'none', 4: 'memoria' };
 /** @type {Record<number, string>} */
-const TOL_BY_LEVEL = { 1: 'wide', 2: 'normal', 3: 'tight' };
+const TOL_BY_LEVEL = { 1: 'wide', 2: 'normal', 3: 'tight', 4: 'wide' };
 
 /**
  * @param {{ figura: import('../componentes/trazo.js').Figura,
@@ -51,7 +51,7 @@ export function pizarra({ figura, scope, setRepeat, prompt, palabra, decir, onDo
     el('div.board-trace', {}, tracer.node),
     el('div.trace-side', {}, el('p.prompt', {}, ...prompt), el('p.trace-word', {}, palabra), extra, actions)));
 
-  setRepeat(async () => { await decir(); if (scope.alive && !tracer.done) tracer.demo(); });
+  setRepeat(async () => { await decir(); if (scope.alive && !tracer.done && L !== 4) tracer.demo(); });
 
   /** Dice qué hay que escribir y, con ayuda, lo enseña. Se llama con la pizarra ya en pantalla. */
   async function empezar() {

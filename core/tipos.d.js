@@ -17,6 +17,7 @@ export {};
  * @property {number} [level] nivel (1 si falta)
  * @property {string} [sub]  zona o grupo dentro de la colección (para distractores y categorías)
  * @property {string[]} [similar]  ids de elementos que se parecen (nivel experto)
+ * @property {boolean} [sinEs]     al acertar se dice «¡Muy bien! pato» en vez de «¡Muy bien! Es pato»
  */
 
 /**
@@ -73,9 +74,10 @@ export {};
 /**
  * Un ajuste propio del paquete (sección de Ajustes para adultos).
  * @typedef {Object} AjusteDecl
- * @property {'opciones'|'si-no'} tipo   botones para elegir un valor, o interruptor
- * @property {string} clave              clave guardada (la leen los juegos con settings.get)
- * @property {string} etiqueta
+ * @property {'opciones'|'si-no'|'modulo'} tipo   botones para elegir un valor, interruptor, o un módulo propio
+ * @property {string} [clave]            clave guardada (la leen los juegos con settings.get)
+ * @property {string} [etiqueta]
+ * @property {string} [modulo]           solo «modulo»: ruta relativa al paquete; exporta montar(caja)
  * @property {any[]} [valores]           solo «opciones»
  * @property {Record<string, string>} [nombres]   texto de cada valor (si no, el valor tal cual)
  */
@@ -83,6 +85,7 @@ export {};
 /**
  * @typedef {Object} SeccionAjustes
  * @property {string} titulo
+ * @property {string} [texto]   explicación bajo el título
  * @property {AjusteDecl[]} lista
  */
 
@@ -96,6 +99,7 @@ export {};
  * @property {string} cosa                      «marca», «país»…
  * @property {Premio} premio
  * @property {number} [minimo]                  mínimo de elementos en juego (por defecto 6)
+ * @property {boolean} [completar]              si en la zona no hay bastantes opciones incorrectas, se cogen de toda la colección
  */
 
 /**

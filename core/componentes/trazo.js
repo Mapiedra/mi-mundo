@@ -142,15 +142,16 @@ export function dibujo(f, cls = 'glifo') {
 
 /**
  * Crea el trazador.
- * guides: 'all' (línea de puntos y flechas) · 'start' (flechas al principio) · 'none'
- * @param {{ figura: Figura, tolerance?: number, guides?: 'all'|'start'|'none', scope?: import('../lib/ronda.js').Ambito,
+ * guides: 'all' (línea de puntos y flechas) · 'start' (flechas al principio) · 'none' ·
+ *         'memoria' (sin silueta, solo la pauta y el punto de inicio; si hace falta, aparece la de esa letra)
+ * @param {{ figura: Figura, tolerance?: number, guides?: 'all'|'start'|'none'|'memoria', scope?: import('../lib/ronda.js').Ambito,
  *           onStroke?: (i: number, total: number) => void, onDone?: () => void, onMiss?: (n: number) => void,
  *           onHint?: (tip: string) => void, onProgress?: (frac: number) => void }} o
  */
 export function createTracer({ figura, tolerance = TOLERANCE.wide, guides = 'all', scope, onStroke, onDone, onMiss, onHint, onProgress }) {
   const strokes = strokesOf(figura);
   const root = /** @type {SVGSVGElement} */ (svg('svg', {
-    class: 'tracer', viewBox: cajaDe(figura),
+    class: guides === 'memoria' ? 'tracer memoria' : 'tracer', viewBox: cajaDe(figura),
     role: 'img', 'aria-label': `${figura.etiqueta} para repasar con el dedo`,
     style: estiloDe(figura),
   }));
@@ -264,7 +265,7 @@ export function createTracer({ figura, tolerance = TOLERANCE.wide, guides = 'all
     const end = s.pts[last];
     // Sin banderita en trazos que se cierran (0, 8): taparía el punto de inicio.
     const closed = dist(end, s.pts[0]) < 20;
-    endFlag.setAttribute('visibility', guides === 'none' || closed ? 'hidden' : 'visible');
+    endFlag.setAttribute('visibility', guides === 'none' || guides === 'memoria' || closed ? 'hidden' : 'visible');
     endFlag.setAttribute('x', String(end[0] + 2));
     endFlag.setAttribute('y', String(end[1] + 1));
   }
@@ -344,8 +345,14 @@ export function createTracer({ figura, tolerance = TOLERANCE.wide, guides = 'all
     ink?.setAttribute('d', `M${inkPts.map((q) => `${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(' L')}`);
   }
 
+  /** De memoria: enseña la silueta de la letra que toca. */
+  function descubrir() {
+    if (guides === 'memoria' && !done) laneGroups[S().k].classList.add('vista');
+  }
+
   function miss() {
     misses++;
+    descubrir();
     onMiss?.(misses);
     if (misses >= 2) {
       misses = 0;
@@ -400,7 +407,10 @@ export function createTracer({ figura, tolerance = TOLERANCE.wide, guides = 'all
     ink?.classList.add('fade');
     if (done) return;
     const progressed = gestureStart && (cur !== gestureStart.cur || p > gestureStart.p + 3);
-    if (progressed) misses = 0; else miss();
+    if (progressed) {
+      misses = 0;
+      if (p > 0) descubrir(); // se dejó el trazo a medias: puede que no sepa seguir
+    } else miss();
   };
   root.addEventListener('pointerup', end);
   root.addEventListener('pointercancel', end);
@@ -418,6 +428,7 @@ export function createTracer({ figura, tolerance = TOLERANCE.wide, guides = 'all
   function demo() {
     if (done) return Promise.resolve();
     stopDemo();
+    descubrir();
     const s = S();
     const from = p, last = s.pts.length - 1;
     const len = last - from;

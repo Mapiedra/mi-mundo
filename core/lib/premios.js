@@ -22,7 +22,7 @@ export async function celebrate(item, { phrase = true, text } = {}) {
   sfx.success();
   addStar(item.id);
   const p = praise();
-  await (text ? speak(`${p} ${text}`) : phrase ? sayItem(item, `${p} Es`) : sayItem(item));
+  await (text ? speak(`${p} ${text}`) : phrase ? sayItem(item, item.sinEs ? p : `${p} Es`) : sayItem(item));
 }
 
 /** @param {string} [text] */

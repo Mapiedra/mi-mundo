@@ -1,7 +1,7 @@
 // @ts-check
 // Tipo «parejas»: cartas boca abajo; al girarlas se oye el nombre.
 // opciones: decir («Busca los iguales»), titulo («Busca las parejas»),
-//           segunda(e) → otra imagen para la segunda carta (p. ej. la minúscula de cada letra)
+//           primera(e) y segunda(e) → otra imagen para cada carta de la pareja (p. ej. la palabra escrita y su dibujo)
 import { pack, el, shuffle, roundQueue, progressBar, nudge, roundEnd, fitGrid, settings, addStar, speak, sayItem, sfx } from './comun.js';
 
 /** @param {HTMLElement} view @param {import('./comun.js').Ctx} ctx */
@@ -12,7 +12,7 @@ export function mount(view, { scope, setRepeat, opciones }) {
     const pool = pack.pool();
     const pairs = Math.min(settings.get('pairs'), pool.length);
     const picked = roundQueue(pairs, pool);
-    const deck = shuffle([...picked.map((b) => ({ b, cara: pack.img(b) })), ...picked.map((b) => ({ b, cara: opciones.segunda?.(b) || pack.img(b) }))]);
+    const deck = shuffle([...picked.map((b) => ({ b, cara: opciones.primera?.(b) || pack.img(b) })), ...picked.map((b) => ({ b, cara: opciones.segunda?.(b) || pack.img(b) }))]);
     const progress = progressBar(pairs);
     /** @type {any[]} */
     const won = [];

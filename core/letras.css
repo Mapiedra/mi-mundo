@@ -21,6 +21,7 @@
 .palabra .apagada { --c: #7d8a80 !important; }
 .palabra .falta { --c: #d5e0d2 !important; }
 .palabra .ahora { opacity: .45; }
+.palabra .hueco { --c: #c3b9ab !important; --grosor: 9 !important; }
 
 .letra-emoji { font-family: var(--emoji); line-height: 1; }
 

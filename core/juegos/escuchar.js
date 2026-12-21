@@ -1,6 +1,8 @@
 // @ts-check
 // Tipo «escuchar»: la voz dice un nombre y hay que tocar su imagen.
-// opciones: decir («Toca»), esEste («Ese es»), buscaOtro («Busca otro»), ronda (10)
+// opciones: decir («Toca»), esEste («Ese es»), buscaOtro («Busca otro»), ronda (10),
+//           imagen(e) → lo que se toca, si no es la imagen del elemento (p. ej. la palabra escrita),
+//           ratio y max: forma y tamaño de las casillas
 import { pack, el, shuffle, roundQueue, progressBar, celebrate, tryAgain, nudge, roundEnd, fitGrid, settings, sayItem } from './comun.js';
 
 /** @param {HTMLElement} view @param {import('./comun.js').Ctx} ctx */
@@ -28,7 +30,7 @@ export function mount(view, { scope, setRepeat, opciones }) {
       const tiles = [];
       const nodes = opts.map((b) => {
         const c = /** @type {any} */ (document.createElement('mm-casilla')).configurar({
-          img: pack.img(b, 'item-img l'), label: b.name, onclick: (/** @type {HTMLButtonElement} */ t) => choose(b, t),
+          img: opciones.imagen?.(b) || pack.img(b, 'item-img l'), label: b.name, onclick: (/** @type {HTMLButtonElement} */ t) => choose(b, t),
         });
         tiles.push(c.boton);
         return c;
@@ -66,7 +68,7 @@ export function mount(view, { scope, setRepeat, opciones }) {
           area)),
       );
       layoutOff?.();
-      layoutOff = fitGrid(scope, grid, nodes.length, { gap: (w) => (w < 500 ? 12 : 22), max: pack.forma === 'rect' ? 360 : 320, ratio: pack.ratio });
+      layoutOff = fitGrid(scope, grid, nodes.length, { gap: (w) => (w < 500 ? 12 : 22), max: opciones.max || (pack.forma === 'rect' ? 360 : 320), ratio: opciones.ratio || pack.ratio });
       progress.set(i);
       setRepeat(say);
       say();

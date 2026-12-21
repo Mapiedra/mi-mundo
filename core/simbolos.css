@@ -90,6 +90,7 @@ html.calm .num-tile.hint { animation: none; }
 .t-lane { stroke: var(--carril, #f3effa); stroke-width: calc(var(--g, 1) * 26px); }
 .t-digit { transition: opacity var(--dur); }
 .t-digit.dim { opacity: .38; }
+.tracer.memoria .t-digit:not(.vista) { opacity: 0; }
 .t-fill { stroke: var(--c); stroke-width: calc(var(--g, 1) * 22px); }
 .t-center { stroke: var(--guia, #a597cc); stroke-width: 1.8; stroke-dasharray: .1 5.5; }
 .t-arrows path { fill: none; stroke: var(--flecha, #7c69b3); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }

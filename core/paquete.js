@@ -27,6 +27,8 @@ export async function iniciarPaquete(d) {
 }
 
 export const pack = {
+  /** Vuelve a cargar la colección (p. ej. al añadir palabras en Ajustes). */
+  recargar: () => iniciarPaquete(decl),
   get decl() { return decl; },
   get all() { return all; },
   get byId() { return byId; },
@@ -92,6 +94,7 @@ export const pack = {
       const z = this.zona();
       add(all.filter((c) => (!z || z.test(c)) && (c.level || 1) <= Math.max(L, 2)));
     }
+    if (decl.coleccion.completar) add(all);
     return out;
   },
 
