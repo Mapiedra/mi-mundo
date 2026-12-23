@@ -72,6 +72,31 @@ export {};
  */
 
 /**
+ * Una opción de una pregunta hecha (ver `Pregunta`).
+ * @typedef {Object} OpcionPregunta
+ * @property {string} id
+ * @property {boolean} bien     es la respuesta (solo una)
+ * @property {string} texto     lo que se lee en el botón, o su etiqueta para lectores de pantalla
+ * @property {string} decir     lo que dice la voz al escucharla o al fallar con ella
+ * @property {Node} [dibujo]    en escuchar, lo que se toca
+ * @property {Node | null} [icono]   en elegir, dibujo pequeño junto al texto
+ */
+
+/**
+ * Pregunta ya hecha para «escuchar» y «elegir» (`opciones.preguntas`), cuando no basta con un elemento
+ * de la colección: escenas, frases…
+ * @typedef {Object} Pregunta
+ * @property {any} e              elemento que gana el premio
+ * @property {string} decir       la pregunta, con voz
+ * @property {OpcionPregunta[]} opciones   ya barajadas
+ * @property {string} [acierto]   frase tras el ánimo («¡Muy bien! La pelota está dentro de la caja»)
+ * @property {string} [texto]     en elegir, la pregunta escrita
+ * @property {Node} [dibujo]      en elegir, lo que se mira
+ * @property {Node} [cabecera]    en escuchar, algo encima del botón de escuchar
+ * @property {boolean} [brilla]   la respuesta brilla desde el principio
+ */
+
+/**
  * Un ajuste propio del paquete (sección de Ajustes para adultos).
  * @typedef {Object} AjusteDecl
  * @property {'opciones'|'si-no'|'modulo'} tipo   botones para elegir un valor, interruptor, o un módulo propio

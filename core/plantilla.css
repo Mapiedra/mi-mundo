@@ -261,6 +261,11 @@ html.calm .start-car { animation: none; }
 .logo-option.correct { outline: 6px solid var(--ok); outline-offset: 3px; }
 .logo-option.correct { background: var(--ok-soft); border-color: var(--ok); }
 .logo-option.dim { opacity: .3; }
+/* La respuesta, cuando se da como ayuda */
+.logo-option.hint, .option.hint { border-color: var(--try); animation: pista 1.4s var(--ease) infinite alternate; }
+.logo-option.hint.correct, .option.hint.correct { border-color: var(--ok); animation: none; }
+@keyframes pista { to { box-shadow: 0 0 0 8px rgba(201, 130, 47, .3), var(--shadow); } }
+html.calm .logo-option.hint, html.calm .option.hint { animation: none; box-shadow: 0 0 0 6px rgba(201, 130, 47, .3), var(--shadow); }
 .listen-big { flex: none; display: flex; justify-content: center; }
 .listen-big .btn { font-size: clamp(20px, 4cqh, 28px); min-height: clamp(50px, 11cqh, 80px); }
 
@@ -660,3 +665,8 @@ mm-globo { display: block; }
 .btn-huge:disabled { opacity: .45; cursor: default; }
 .mundo-grid .game-icon { width: clamp(64px, 24cqh, 170px); height: clamp(64px, 24cqh, 170px); font-size: clamp(40px, 16cqh, 110px); }
 .mundo-grid .game-title { font-size: clamp(24px, min(8cqh, 5cqw), 48px); }
+/* Móvil: una tarjeta por fila, así que el icono y el título se miden por la altura de la fila */
+@container (max-width: 520px) {
+  .mundo-grid .game-icon { width: clamp(44px, 11cqh, 76px); height: clamp(44px, 11cqh, 76px); font-size: clamp(28px, 7cqh, 46px); }
+  .mundo-grid .game-title { font-size: clamp(19px, 4cqh, 28px); }
+}
