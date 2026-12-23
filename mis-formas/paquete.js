@@ -37,6 +37,7 @@ export default {
   textoNiveles: { titulo: '¿Cuánta ayuda?', decir: (n) => n.label },
   juegos: [
     { id: 'trace', tipo: 'propio', modulo: './juegos/trazar.js', titulo: 'Dibuja la forma', icono: '✍️', color: 'blue', pista: 'Repásala con el dedo', principal: true },
+    { id: 'fit', tipo: 'propio', modulo: './juegos/encajar.js', titulo: 'Encaja la forma', icono: '🧩', color: 'amber', pista: 'Lleva cada pieza a su hueco', principal: true },
     // Sin tarjeta: para revisar los dibujos.
     { id: 'lab', tipo: 'propio', modulo: './juegos/lab.js', titulo: 'Laboratorio de formas', icono: '🔬', color: 'navy', pista: 'Todos los dibujos', oculto: true },
   ],
