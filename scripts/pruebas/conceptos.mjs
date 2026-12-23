@@ -69,13 +69,14 @@ const JUGADOR = `
   const q = (s) => document.querySelector(s), qq = (s) => [...document.querySelectorAll(s)];
   const espera = (ms) => new Promise((r) => setTimeout(r, ms));
   const hasta = async (f, que, ms = 9000) => { const t = Date.now(); for (;;) { const v = f(); if (v) return v; if (Date.now() - t > ms) throw new Error('no llega: ' + que); await espera(20); } };
+  const { VARIANTES } = await import('/mi-mundo/mis-conceptos/datos/escenas/todas.js');
   const { POR_ID, LISTOS } = await import('/mi-mundo/mis-conceptos/comun.js');
   const { settings } = await import('/mi-mundo/core/lib/almacen.js');
   const nivel = settings.get('level');
   const fallos = [], mal = (c, t) => { if (!c) fallos.push(t); };
   const fin = () => q('.round-end'), ultimo = (re) => window.__dicho.filter((d) => re.test(d)).pop();
   const cabe = (que) => { const d = document.documentElement, v = q('main'); mal(d.scrollWidth <= d.clientWidth + 1 && d.scrollHeight <= d.clientHeight + 1 && v.scrollHeight <= v.clientHeight + 2 && v.scrollWidth <= v.clientWidth + 2, 'desborda ' + que);
-    for (const n of qq('main .option, main .logo-option, main .btn, main .stage, main .pieza, main .prompt, main .option .picto, main .album-concepto .picto')) { const r = n.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)) { mal(false, que + ': se sale ' + n.className); break; } }
+    for (const n of qq('main .option, main .logo-option, main .btn, main .stage, main .pieza, main .prompt, main .option .picto, main .album-concepto .picto, main .bandeja, main .bandeja .picto, main .bandeja-nombre')) { const r = n.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)) { mal(false, que + ': se sale ' + n.className); break; } }
     for (const n of qq('main .option-text, main .prompt')) mal(n.scrollWidth <= n.clientWidth + 2 || getComputedStyle(n).display === 'inline', que + ': texto cortado ' + n.textContent); };
   /** Arrastre de verdad, con eventos de puntero, hasta el centro de otro elemento. */
   async function arrastrar(a, x, y) {
@@ -95,8 +96,25 @@ const JUGADOR = `
     await espera(60);
     bs[k].click(); await hasta(() => !bs[k].isConnected, 'siguiente ' + i);
   }
+  /** Clasificar en dos bandejas: lo que hace «Ponlo en su sitio» cuando no hay sitios. */
+  async function clasificar() {
+    for (let i = 0; i < 6; i++) {
+      const plan = await hasta(() => q('.clasificar-layout'), 'pregunta ' + i); await espera(40); cabe('la pregunta');
+      const d = q('.lamina'), c = d.querySelector('.escena').dataset.c, bs = qq('.bandeja'), bien = bs.find((b) => b.dataset.c === c), otra = bs.find((b) => b !== bien);
+      mal((nivel === 4) === !bien.querySelector('.picto'), 'pictogramas'); mal(bien.classList.contains('hint') === (nivel === 1), 'brillo al empezar');
+      const r0 = d.getBoundingClientRect(); mal(r0.width >= 150, 'dibujo pequeño ' + r0.width);
+      await arrastrar(d, 2, 2); await espera(30); mal(!q('.lamina.puesta'), 'soltar fuera cuenta');
+      await arrastrar(d, ...centro(otra)); await espera(250); mal(!q('.lamina.puesta') && !q('.bandeja.correct'), 'la mala vale');
+      otra.click(); await hasta(() => bien.classList.contains('hint'), 'ayuda al segundo fallo'); await espera(60);
+      if (i % 2) await arrastrar(d, ...centro(bien)); else bien.click();
+      mal(bien.matches('.correct') && bien.querySelector('.escena'), 'no acierta'); await espera(20); cabe('al acertar');
+      await hasta(() => !plan.isConnected, 'siguiente ' + i);
+    }
+  }
   const JUEGOS = {
     async put() {
+      await hasta(() => q('.poner-layout, .clasificar-layout'), 'el juego');
+      if (q('.clasificar-layout')) return clasificar();
       for (let i = 0; i < 6; i++) {
         await hasta(() => q('.pieza') && !q('.escenario.llena') && !q('.escenario.correct') && q('.poner-layout'), 'pregunta ' + i);
         await espera(40); cabe('la pregunta');
@@ -110,12 +128,14 @@ const JUGADOR = `
         // Soltar lejos no cuenta como fallo; en el sitio equivocado, se dice y vuelve
         await arrastrar(pieza, 2, 2); await espera(30); mal(!q('.escenario.llena'), 'soltar fuera cuenta');
         for (const vez of [1, 2]) {
+          await espera(90); // tras soltar, el «click» del propio arrastre no cuenta
           if (nivel === 4) pieza.click();
           if (vez === 1) await arrastrar(pieza, ...centro(otro)); else otro.click();
           mal(q('.escenario.llena') && q('.escenario .cosa'), 'no se ve donde ha quedado'); await hasta(() => !q('.escenario.llena'), 'vuelve ' + vez);
         }
         mal(bien.classList.contains('hint'), 'no ayuda al segundo fallo');
         await hasta(() => !q('.pieza.puesta'), 'vuelve la pieza');
+        await espera(90);
         if (i % 2) await arrastrar(pieza, ...centro(bien)); else { if (nivel === 4) pieza.click(); bien.click(); }
         mal(q('.escenario.correct'), 'no acierta: ' + frase);
         await hasta(() => !plan.isConnected, 'siguiente ' + i);
@@ -129,7 +149,7 @@ const JUGADOR = `
         qq('.pasos .btn')[1].click();
       }
     },
-    async listen() { for (let i = 0; i < 6; i++) await elegir('.logo-option', (bs) => { const d = ultimo(/^Toca /).slice(5).replace(' que está ', ' está '); return bs.findIndex((b) => b.getAttribute('aria-label').toLowerCase() === d.toLowerCase()); }, i); },
+    async listen() { for (let i = 0; i < 6; i++) await elegir('.logo-option', (bs) => { const d = ultimo(/^Toca /).slice(5), si = VARIANTES.flatMap((v) => [v.par, ...LISTOS.filter((c) => c.par === v.par && c.id !== v.par).map((c) => c.id)].filter((c) => v.que(c) === d).map((c) => v.frase(c))); return bs.findIndex((b) => si.includes(b.getAttribute('aria-label'))); }, i); },
     async choose() { for (let i = 0; i < 6; i++) await elegir('.option', (bs) => { mal((nivel === 4) === !q('.option .picto'), 'pictogramas'); return bs.findIndex((b) => b.querySelector('.option-text').textContent === POR_ID[q('.stage .escena').dataset.c].name); }, i); },
     async opposite() { for (let i = 0; i < 6; i++) await elegir('.logo-option', (bs) => { const n = ultimo(/^¿Qué es lo contrario/).replace(/.* contrario de (.*)\\?/, '$1'), c = LISTOS.find((x) => x.name === n); return bs.findIndex((b) => b.querySelector('.escena').dataset.c === c.contrario); }, i); },
     async memory() {
@@ -139,11 +159,12 @@ const JUGADOR = `
     },
     async album() {
       cabe('el álbum');
+      for (const n of qq('.album-concepto')) { const t = n.querySelector('.name'), r = document.createRange(); r.selectNodeContents(t); const w = r.getBoundingClientRect(), c = n.getBoundingClientRect(); mal(w.left >= c.left - 1 && w.right <= c.right + 1, 'no cabe el nombre ' + t.textContent); }
       const bs = qq('.album-concepto'); mal(bs.length === LISTOS.filter((c) => c.fam === settings.get('familia')).length, bs.length + ' conceptos');
       bs[0].click(); await espera(60);
       const r = q('.modal-card').getBoundingClientRect(); mal(r.top >= 0 && r.bottom <= innerHeight && r.left >= 0 && r.right <= innerWidth, 'la ventana se sale');
       mal(qq('.modal .escena').length === 2, 'la ventana no enseña los dos');
-      q('.modal .btn-primary').click(); await hasta(() => q('.poner-layout'), 'jugar con la pareja');
+      q('.modal .btn-primary').click(); await hasta(() => q('.poner-layout, .clasificar-layout'), 'jugar con la pareja');
       mal(!q('.modal') && location.hash === '#/put/' + LISTOS.find((c) => c.fam === settings.get('familia')).id, location.hash);
     },
   };`;
@@ -172,8 +193,9 @@ const TAMS = Object.keys(T);
 let k = 0;
 for (const familia of familias) for (const juego of ['put', 'look', 'listen', 'choose', 'opposite', 'memory', 'album']) {
   if (!toca(juego)) continue;
-  // Con una sola familia, cada juego en cada nivel; el tamaño va rotando para verlos todos
-  for (const level of ['look', 'memory', 'album'].includes(juego) ? [1, 3, 4] : [1, 2, 3, 4]) {
+  // «Dónde está», cada juego en cada nivel; las demás, cada juego en un nivel distinto. El tamaño va rotando
+  const niveles = ['look', 'memory', 'album'].includes(juego) ? [1, 3, 4] : [1, 2, 3, 4], una = niveles[(familias.indexOf(familia) + k) % niveles.length];
+  for (const level of familia === 'donde' ? niveles : juego === 'put' ? [una, niveles[(una + 1) % 4]] : [una]) {
     const t = TAMS[k++ % 3];
     tareas.push(async () => {
       const nombre = `${familia}-${juego}${level}-${t}`;
@@ -189,7 +211,7 @@ for (const familia of familias) for (const juego of ['put', 'look', 'listen', 'c
     });
   }
 }
-await Promise.all(Array.from({ length: 6 }, async () => { while (tareas.length) await /** @type {any} */ (tareas.shift())(); }));
+await Promise.all(Array.from({ length: 8 }, async () => { while (tareas.length) await /** @type {any} */ (tareas.shift())(); }));
 await edge.cerrar();
 console.log(`${partidas} partidas, ${mal} fallos`);
 process.exit(mal ? 1 : 0);

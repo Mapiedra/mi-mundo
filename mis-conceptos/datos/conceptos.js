@@ -45,8 +45,10 @@ const CONFUNDEN = [
   ...['abajo', 'delante', 'detras', 'entre', 'al-lado', 'izquierda', 'derecha', 'lejos'].map((x) => ['fuera', x]),
   ...['al-lado', 'entre', 'lejos', 'detras'].flatMap((x) => [['izquierda', x], ['derecha', x]]), ['al-lado', 'detras'],
   ['grande', 'alto', 'ancho', 'grueso', 'largo', 'pesado'], ['pequeno', 'bajo', 'estrecho', 'fino', 'corto', 'ligero'],
+  // un lápiz largo también es fino, y una torre alta, estrecha
+  ...['fino', 'estrecho'].flatMap((x) => [['largo', x], ['alto', x]]), ...['grueso', 'ancho'].flatMap((x) => [['corto', x], ['bajo', x]]),
   ['lleno', 'mucho', 'mas', 'todos', 'entero'], ['vacio', 'poco', 'menos', 'ninguno', 'mitad'],
-  ['limpio', 'nuevo', 'ordenado', 'seco'], ['sucio', 'viejo', 'desordenado', 'mojado'], ['caliente', 'encendido'], ['frio', 'apagado', 'mojado'],
+  ['limpio', 'nuevo', 'ordenado', 'seco'], ['sucio', 'viejo', 'desordenado', 'mojado'], ['caliente', 'encendido'], ['frio', 'apagado', 'mojado'], ['caliente', 'mojado'],
   ['primero', 'antes'], ['ultimo', 'despues'], ['triste', 'cansado', 'asustado'], ['tranquilo', 'contento', 'cansado'],
 ];
 

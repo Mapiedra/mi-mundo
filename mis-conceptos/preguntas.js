@@ -14,6 +14,8 @@ import { VARIANTES } from './datos/escenas/todas.js';
 /** Estrellas que hacen falta en los dos conceptos para pasar a la pareja siguiente. */
 const APRENDIDO = 3;
 export const RONDA = 6;
+/** Lo que suele ser verdad aunque no se nombre (casi todo está limpio, seco, cerrado…): solo se ofrece con su contrario. */
+const SUELEN = new Set(['limpio', 'seco', 'nuevo', 'ordenado', 'cerrado', 'duro', 'apagado', 'igual', 'diferente', 'entero', 'mas', 'menos', 'poco', 'lento', 'silencio', 'dia', 'blando', 'rapido', 'ruido']);
 
 /** @param {string} par */
 export const variantesDe = (par) => VARIANTES.filter((v) => v.par === par);
@@ -64,7 +66,7 @@ export function ronda({ fam, nivel, pedida, n = RONDA, vale = () => true }) {
 export const otroDe = (c) => /** @type {Concepto} */ (deLaPareja(POR_ID[c].par).find((x) => x.id !== c)).id;
 /** Conceptos de otras parejas de la familia que seguro que no son verdad cuando lo es `c`. @param {string} c @param {number} n @returns {string[]} */
 export function otrosConceptos(c, n) {
-  const sirve = (/** @type {Concepto} */ x) => !POR_ID[c].confunde.includes(x.id);
+  const sirve = (/** @type {Concepto} */ x) => !SUELEN.has(x.id) && !POR_ID[c].confunde.includes(x.id);
   return shuffle(parejasDe(POR_ID[c].fam)).filter((p) => p !== POR_ID[c].par)
     .map((p) => shuffle(deLaPareja(p)).find(sirve)?.id).filter((x) => x !== undefined).slice(0, n);
 }

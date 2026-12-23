@@ -67,6 +67,30 @@ html.calm .sitio.hint { animation: none; }
   .pieza { --t: clamp(84px, min(34cqh, 15cqw), 230px); }
 }
 
+/* Clasificar: el dibujo arriba (o a la izquierda) y las dos bandejas debajo (o a la derecha) */
+.clasificar-layout { display: grid; gap: clamp(8px, 2cqh, 20px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1.25fr) minmax(0, 1fr); }
+.lamina { padding: 0; cursor: grab; }
+.lamina.en-mano { opacity: .92; }
+.lamina.puesta { visibility: hidden; }
+.bandejas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2.5cqw, 24px); min-height: 0; }
+.bandeja {
+  min-width: 0; min-height: 0; padding: clamp(6px, 1.4cqh, 14px); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; justify-items: center;
+  background: var(--card); border: 3px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); cursor: pointer;
+}
+.bandeja-hueco { width: 100%; min-height: 0; display: grid; place-items: center; overflow: hidden; border: 3px dashed var(--primary-border); border-radius: 18px; background: var(--primary-soft); }
+.bandeja-nombre { max-width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: clamp(17px, min(4.2cqh, 4.6cqw), 32px); font-weight: 900; }
+.bandeja-nombre .picto { width: clamp(40px, 10cqh, 92px); height: clamp(40px, 10cqh, 92px); flex: none; }
+.bandeja.hint { border-color: var(--try); animation: pista 1.4s var(--ease) infinite alternate; }
+.bandeja.correct { border-color: var(--ok); background: var(--ok-soft); animation: none; }
+html.calm .bandeja.hint { animation: none; box-shadow: 0 0 0 6px rgba(201, 130, 47, .3); }
+@container (aspect-ratio > 1.2) {
+  .clasificar-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: clamp(16px, 3cqw, 40px); }
+  .clasificar-layout .prompt { grid-column: 1 / -1; }
+  .bandejas { align-content: center; grid-template-rows: minmax(0, 62cqh); }
+  .bandeja-nombre { flex-direction: column; font-size: clamp(17px, min(5cqh, 2.4cqw), 32px); }
+  .bandeja-nombre .picto { width: clamp(44px, 17cqh, 130px); height: clamp(44px, 17cqh, 130px); }
+}
+
 /* ---------- Mira y aprende ---------- */
 .dos-conceptos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2cqw, 18px); }
 .option.concepto { flex-direction: column; justify-content: center; gap: 2px; height: clamp(110px, 21cqh, 230px); padding: 8px; font-size: clamp(19px, min(4cqh, 5cqw), 34px); }
@@ -85,7 +109,7 @@ html.calm .sitio.hint { animation: none; }
 }
 .album-concepto.has-star { background: var(--primary-soft); }
 .album-concepto .picto { width: 100%; height: 100%; min-height: 0; }
-.album-concepto .name { font-size: clamp(12px, calc(var(--cell, 200px) * .085), 24px); font-weight: 900; line-height: 1.2; }
+.album-concepto .name { font-size: clamp(9.5px, calc(var(--cell, 200px) * .068), 24px); font-weight: 900; line-height: 1.2; }
 .modal-card.pareja-card { width: min(94vw, 860px); }
 .pareja { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
 .pareja-uno { min-width: 0; display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; }

@@ -2,6 +2,7 @@
 // Juego principal · Ponlo en su sitio.  «Pon la pelota dentro de la caja»: se lleva el objeto con el dedo, o se
 // toca el sitio. Si va a otro sitio, se ve y se oye dónde ha quedado y vuelve: así también se aprende el contrario.
 import { el, shuffle, speak, sfx, celebrate, tryAgain, progressBar, roundEnd, escena, caja, ahora, ronda, orden, conOtraCosa, RONDA, POR_ID } from '../comun.js';
+import { mount as clasificar } from './clasificar.js';
 import { arrastrable } from '../componentes/arrastre.js';
 import { ANCHO, ALTO } from '../componentes/escena.js';
 
@@ -12,7 +13,9 @@ import { ANCHO, ALTO } from '../componentes/escena.js';
 const IMAN = 0.3;
 
 /** @param {HTMLElement} view @param {import('../comun.js').Ctx} ctx */
-export function mount(view, { scope, setRepeat, arg }) {
+export function mount(view, ctx) {
+  const { scope, setRepeat, arg } = ctx;
+  if (!ronda({ ...ahora(arg), n: 1 })[0].v.sitios) return clasificar(view, ctx);
   function start() {
     const a = ahora(arg);
     const lista = ronda(a);
