@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Dibujo propio: una caja abierta con una pelota asomando -->
+  <rect width="512" height="512" rx="112" fill="#a8395f"/>
+  <g stroke="#1a1a1a" stroke-width="12" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M118 262 162 196H350L394 262Z" fill="#7d5418"/>
+    <path d="M118 262 162 196 98 150 48 212Z" fill="#e9bf67"/>
+    <path d="M394 262 350 196 414 150 464 212Z" fill="#e9bf67"/>
+    <circle cx="256" cy="186" r="98" fill="#fff"/>
+    <path d="M256 88C206 116 190 160 196 262L256 284 316 262C322 160 306 116 256 88Z" fill="#f2c230"/>
+    <path d="M256 88C206 116 190 160 196 264L160 206C150 160 190 96 256 88Z" fill="#3f8fe0"/>
+    <path d="M256 88C306 116 322 160 316 264L352 206C362 160 322 96 256 88Z" fill="#e8412f"/>
+    <path d="M118 262H394V424H118Z" fill="#d3a03f"/>
+    <path d="M226 262H286V318H226Z" fill="#f4e0b4"/>
+  </g>
+</svg>
