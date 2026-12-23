@@ -26,16 +26,16 @@ export function onResize(node, fn) {
 /**
  * Mejor rejilla para meter `count` casillas (alto = ancho × ratio) en w×h sin desbordar.
  * @param {number} count @param {number} w @param {number} h
- * @param {{ gap?: number, ratio?: number, max?: number }} [opts]
+ * @param {{ gap?: number, ratio?: number, max?: number, pareja?: boolean }} [opts]   pareja: a igual tamaño, sin huecos (4 en 2×2, no en 3 + 1)
  * @returns {{ cols: number, rows: number, size: number }}
  */
-export function bestGrid(count, w, h, { gap = 12, ratio = 1, max = Infinity } = {}) {
+export function bestGrid(count, w, h, { gap = 12, ratio = 1, max = Infinity, pareja = false } = {}) {
   let best = { cols: 1, rows: count, size: 0 };
   // De más columnas a menos: si dos rejillas dan el mismo tamaño, gana la más ancha.
   for (let cols = count; cols >= 1; cols--) {
     const rows = Math.ceil(count / cols);
     const size = Math.min((w - gap * (cols - 1)) / cols, (h - gap * (rows - 1)) / rows / ratio, max);
-    if (size > best.size + 0.5) best = { cols, rows, size };
+    if (size > best.size + 0.5 || (pareja && size > best.size - 0.5 && cols * rows < best.cols * best.rows)) best = { cols, rows, size };
   }
   best.size = Math.max(0, Math.floor(best.size));
   return best;
@@ -48,12 +48,12 @@ export function bestGrid(count, w, h, { gap = 12, ratio = 1, max = Infinity } = 
  * @param {HTMLElement} grid
  * @param {number} count
  * @param {{ container?: HTMLElement, gap?: number | ((w: number, h: number) => number), ratio?: number,
- *           min?: number, max?: number, onFit?: (r: { cols: number, size: number, scroll: boolean, w: number, h: number }) => void }} [opts]
+ *           min?: number, max?: number, pareja?: boolean, onFit?: (r: { cols: number, size: number, scroll: boolean, w: number, h: number }) => void }} [opts]
  */
-export function fitGrid(scope, grid, count, { container = /** @type {HTMLElement} */ (grid.parentElement), gap = 12, ratio = 1, min = 0, max = Infinity, onFit } = {}) {
+export function fitGrid(scope, grid, count, { container = /** @type {HTMLElement} */ (grid.parentElement), gap = 12, ratio = 1, min = 0, max = Infinity, pareja, onFit } = {}) {
   const off = onResize(container, (w, h) => {
     const g = typeof gap === 'function' ? gap(w, h) : gap;
-    let { cols, size } = bestGrid(count, w, h, { gap: g, ratio, max });
+    let { cols, size } = bestGrid(count, w, h, { gap: g, ratio, max, pareja });
     const scroll = size < min;
     if (scroll) {
       cols = Math.max(1, Math.floor((w + g) / (min + g)));

@@ -1,0 +1,125 @@
+/* Mis Conceptos: solo lo propio y su paleta frambuesa.
+   Lo común está en ../core/plantilla.css y ../core/simbolos.css, que se cargan antes. */
+:root {
+  --bg: #fcf6f8;
+  --ink: #33222a;
+  --muted: #76626b;
+  --line: #eedde3;
+  --primary: #a8395f;
+  --primary-soft: #f9e3ea;
+  --primary-border: #ebbccb;
+}
+
+/* ---------- Escenas y pictogramas: llenan el hueco que les dejen ---------- */
+.escena { display: block; width: 100%; height: 100%; }
+.stage, .logo-option { overflow: hidden; }
+.stage > .escena { grid-area: 1 / 1; }
+.stage > .escena.se-va { pointer-events: none; }
+.picto { display: block; object-fit: contain; }
+.card-front .picto, .mini-item .picto { width: 100%; height: 100%; object-fit: contain; padding: 4%; }
+.option .cont-icon { flex: none; line-height: 0; }
+.option .cont-icon .picto { width: clamp(40px, 8.5cqh, 82px); height: clamp(40px, 8.5cqh, 82px); }
+@container (aspect-ratio > 1.2) { .option .cont-icon .picto { width: clamp(38px, 12cqh, 88px); height: clamp(38px, 12cqh, 88px); } }
+.option:has(.picto) { justify-content: flex-start; gap: clamp(8px, 2cqw, 20px); padding-left: clamp(8px, 2cqw, 20px); }
+
+/* Inicio en móvil: los dos selectores en una fila, con el icono encima */
+@media (max-width: 640px) {
+  .home-head { gap: 6px 10px; margin-bottom: 8px; }
+  .home-head .chooser {
+    flex: 1 1 40%; min-width: 0; min-height: 56px; padding: 6px 4px; gap: 2px;
+    display: grid; justify-items: center; align-content: center; font-size: 16px; line-height: 1.1; border-radius: 18px; text-align: center;
+  }
+  .home-head .chooser-icon { font-size: 20px; }
+  .home-head .chooser-caret { display: none; }
+}
+
+/* ---------- Lo contrario ---------- */
+.contrario-de { flex: none; display: flex; align-items: center; justify-content: center; gap: 12px; font-size: clamp(20px, min(5cqh, 5.4cqw), 34px); font-weight: 900; }
+.contrario-de .picto { width: clamp(52px, 14cqh, 110px); height: clamp(52px, 14cqh, 110px); }
+
+/* ---------- Ponlo en su sitio ---------- */
+.escenario { position: relative; }
+.escenario.correct { outline: 6px solid var(--ok); outline-offset: -3px; }
+.sitio {
+  position: absolute; transform: translate(-50%, -50%); min-width: 60px; min-height: 60px; padding: 0;
+  border: 4px dashed transparent; border-radius: 22px; background: none; cursor: pointer;
+}
+.sitio.visible { border-color: rgba(51, 34, 42, .45); background: rgba(255, 255, 255, .35); }
+.sitio.hint { border-color: var(--try); background: rgba(251, 238, 221, .6); animation: pista 1.4s var(--ease) infinite alternate; }
+.llena .sitio { visibility: hidden; }
+.piezas { display: flex; justify-content: center; gap: clamp(16px, 5cqmin, 48px); }
+.pieza {
+  --t: clamp(84px, min(24cqh, 34cqw), 210px);
+  width: var(--t); height: var(--t); flex: none; padding: 10px; background: var(--card); border: 3px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); cursor: grab;
+}
+.pieza img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.pieza[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-border); }
+.pieza.hint { border-color: var(--try); }
+.arrastrable { touch-action: none; user-select: none; -webkit-user-select: none; }
+.arrastrable.en-mano { position: relative; z-index: 20; cursor: grabbing; background: none; border-color: transparent; box-shadow: none; }
+.arrastrable.vuelve { position: relative; z-index: 20; transition: transform .45s var(--ease); }
+html.calm .arrastrable.vuelve { transition: none; }
+.pieza.puesta { visibility: hidden; }
+html.calm .sitio.hint { animation: none; }
+@container (aspect-ratio > 1.2) {
+  .poner-layout, .mirar-layout { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .pieza { --t: clamp(84px, min(34cqh, 15cqw), 230px); }
+}
+
+/* Clasificar: el dibujo arriba (o a la izquierda) y las dos bandejas debajo (o a la derecha) */
+.clasificar-layout { display: grid; gap: clamp(8px, 2cqh, 20px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1.25fr) minmax(0, 1fr); }
+.lamina { padding: 0; cursor: grab; }
+.lamina.en-mano { opacity: .92; }
+.lamina.puesta { visibility: hidden; }
+.bandejas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2.5cqw, 24px); min-height: 0; }
+.bandeja {
+  min-width: 0; min-height: 0; padding: clamp(6px, 1.4cqh, 14px); display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 6px; justify-items: center;
+  background: var(--card); border: 3px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); cursor: pointer;
+}
+.bandeja-hueco { width: 100%; min-height: 0; display: grid; place-items: center; overflow: hidden; border: 3px dashed var(--primary-border); border-radius: 18px; background: var(--primary-soft); }
+.bandeja-nombre { max-width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: clamp(17px, min(4.2cqh, 4.6cqw), 32px); font-weight: 900; }
+.bandeja-nombre .picto { width: clamp(40px, 10cqh, 92px); height: clamp(40px, 10cqh, 92px); flex: none; }
+.bandeja.hint { border-color: var(--try); animation: pista 1.4s var(--ease) infinite alternate; }
+.bandeja.correct { border-color: var(--ok); background: var(--ok-soft); animation: none; }
+html.calm .bandeja.hint { animation: none; box-shadow: 0 0 0 6px rgba(201, 130, 47, .3); }
+@container (aspect-ratio > 1.2) {
+  .clasificar-layout { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); column-gap: clamp(16px, 3cqw, 40px); }
+  .clasificar-layout .prompt { grid-column: 1 / -1; }
+  .bandejas { align-content: center; grid-template-rows: minmax(0, 62cqh); }
+  .bandeja-nombre { flex-direction: column; font-size: clamp(17px, min(5cqh, 2.4cqw), 32px); }
+  .bandeja-nombre .picto { width: clamp(44px, 17cqh, 130px); height: clamp(44px, 17cqh, 130px); }
+}
+
+/* ---------- Mira y aprende ---------- */
+.dos-conceptos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 2cqw, 18px); }
+.option.concepto { flex-direction: column; justify-content: center; gap: 2px; height: clamp(110px, 21cqh, 230px); padding: 8px; font-size: clamp(19px, min(4cqh, 5cqw), 34px); }
+.option.concepto .picto { height: 70%; width: auto; min-height: 0; }
+.option.concepto[aria-pressed="true"] { border-color: var(--primary); background: var(--primary-soft); }
+.pasos { display: flex; justify-content: center; gap: 12px; margin-top: clamp(4px, 1.6cqh, 16px); }
+@container (aspect-ratio > 1.2) { .option.concepto { height: clamp(110px, 40cqh, 280px); font-size: clamp(18px, min(5cqh, 2.6cqw), 32px); } }
+
+/* ---------- Mis conceptos ---------- */
+@container (max-width: 1100px) { .tabs-familias .tab-label { display: none; } }
+.tabs-familias [data-color="navy"].tab { background: var(--navy); }
+.album-par { display: grid; grid-template-columns: 1fr 1fr; gap: 3%; padding: 3%; background: var(--card); border: 2px solid var(--line); border-radius: calc(var(--cell, 200px) * .09); box-shadow: var(--shadow); min-width: 0; min-height: 0; }
+.album-concepto {
+  position: relative; min-width: 0; min-height: 0; padding: 4%; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center;
+  border: 0; background: none; border-radius: calc(var(--cell, 200px) * .07); cursor: pointer;
+}
+.album-concepto.has-star { background: var(--primary-soft); }
+.album-concepto .picto { width: 100%; height: 100%; min-height: 0; }
+.album-concepto .name { font-size: clamp(9.5px, calc(var(--cell, 200px) * .068), 24px); font-weight: 900; line-height: 1.2; }
+.modal-card.pareja-card { width: min(94vw, 860px); }
+.pareja { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; width: 100%; }
+.pareja-uno { min-width: 0; display: grid; justify-items: center; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; }
+.pareja-uno .escena { height: auto; aspect-ratio: 4 / 3; border: 2px solid var(--line); border-radius: 18px; }
+.pareja-nombre { display: flex; align-items: center; gap: 6px; font-size: clamp(18px, 4vw, 30px); font-weight: 900; }
+.pareja-nombre .picto { width: clamp(36px, 9vh, 72px); height: clamp(36px, 9vh, 72px); }
+@media (max-height: 560px) { .pareja-uno .escena { width: auto; height: 38vh; } }
+
+/* ---------- Laboratorio ---------- */
+.lab { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.lab .escena { height: auto; aspect-ratio: 4 / 3; border-radius: 12px; }
+.lab-title { display: flex; align-items: center; gap: 10px; margin: 6px 0 12px; }
+.lab-title .picto { width: 72px; height: 72px; }

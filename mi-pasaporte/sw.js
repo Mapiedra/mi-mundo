@@ -4,7 +4,7 @@ importScripts('../core/sw-core.js');
 
 self.mmServiceWorker({
   id: 'mi-pasaporte',
-  version: 'v10',
+  version: 'v11',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'datos/countries.js', 'datos/zonas.js',
     'juegos/donde.js', 'juegos/pasaporte.js', 'componentes/mm-globo.js', 'data/world.json', 'favicon.ico',

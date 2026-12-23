@@ -1,14 +1,29 @@
 // @ts-check
 // Tipo «elegir»: se ve la imagen y hay que elegir su nombre entre varios.
 // opciones: pregunta (por defecto «¿Qué {cosa} es?»), ronda (10)
-import { pack, el, shuffle, roundQueue, progressBar, celebrate, tryAgain, nudge, roundEnd, settings, speak, sayItem, texto } from './comun.js';
+//           preguntas(n, ctx) → las n preguntas ya hechas (ver Pregunta en tipos.d.js), si no salen de la colección
+import { pack, el, shuffle, roundQueue, progressBar, celebrate, tryAgain, nudge, roundEnd, settings, speak, texto } from './comun.js';
 
 /** @param {HTMLElement} view @param {import('./comun.js').Ctx} ctx */
-export function mount(view, { scope, setRepeat, opciones }) {
+export function mount(view, ctx) {
+  const { scope, setRepeat, opciones } = ctx;
   const ROUND = opciones.ronda || 10;
   const question = () => texto(opciones.pregunta || '¿Qué {cosa} es?');
+
+  /** La pregunta de siempre: un elemento de la colección entre otros. @param {any} target @returns {import('../tipos.d.js').Pregunta} */
+  function deColeccion(target) {
+    return {
+      e: target, texto: question(), decir: question(), dibujo: pack.img(target),
+      opciones: shuffle([target, ...pack.distractors(target, settings.get('options') - 1)]).map((b) => ({
+        id: b.id, bien: b === target, texto: b.name, decir: b.say,
+      })),
+    };
+  }
+
   function start() {
-    const queue = roundQueue(ROUND, pack.pool());
+    /** @type {import('../tipos.d.js').Pregunta[] | null} */
+    const hechas = opciones.preguntas?.(ROUND, ctx) || null;
+    const queue = hechas ? [] : roundQueue(ROUND, pack.pool());
     /** @type {any[]} */
     const won = [];
     const progress = progressBar(ROUND);
@@ -17,54 +32,60 @@ export function mount(view, { scope, setRepeat, opciones }) {
     function ask() {
       if (!scope.alive) return;
       if (i >= ROUND) return roundEnd(view, { items: won, onAgain: start });
-      const target = queue[i];
-      const n = settings.get('options');
-      const opts = shuffle([target, ...pack.distractors(target, n - 1)]);
+      const p = hechas ? hechas[i] : deColeccion(queue[i]);
+      const n = hechas ? p.opciones.length : settings.get('options');
+      const say = () => speak(p.decir);
       let solved = false;
+      let fallos = 0;
 
       /** @type {HTMLButtonElement[]} */
       const buttons = [];
-      const nodes = opts.map((b) => {
+      const nodes = p.opciones.map((b) => {
         const o = /** @type {any} */ (document.createElement('mm-opcion')).configurar({
-          texto: b.name, onEscuchar: () => sayItem(b), onElegir: (/** @type {HTMLButtonElement} */ btn) => choose(b, btn),
+          texto: b.texto, icono: b.icono, onEscuchar: () => speak(b.decir), onElegir: (/** @type {HTMLButtonElement} */ btn) => choose(b, btn),
         });
         buttons.push(o.boton);
         return o;
       });
+      const pista = () => buttons[p.opciones.findIndex((b) => b.bien)].classList.add('hint');
+      if (p.brilla) pista();
 
-      /** @param {any} b @param {HTMLButtonElement} btn */
+      /** @param {import('../tipos.d.js').OpcionPregunta} b @param {HTMLButtonElement} btn */
       async function choose(b, btn) {
         if (solved || btn.classList.contains('dim')) return;
-        if (b === target) {
+        if (b.bien) {
           solved = true;
           btn.classList.add('correct');
           buttons.forEach((x) => { if (x !== btn) x.classList.add('dim'); x.disabled = true; });
-          won.push(target);
+          won.push(p.e);
           progress.set(i + 1);
-          await celebrate(target);
+          await celebrate(p.e, { text: p.acierto });
           await scope.wait(500);
           i++;
           ask();
         } else {
           btn.classList.add('dim');
           nudge(btn);
-          await sayItem(b);
-          if (!solved && scope.alive) await tryAgain('Ese no es. Prueba otra vez');
+          await speak(b.decir);
+          if (solved || !scope.alive) return;
+          // Las preguntas hechas dan la respuesta al segundo fallo
+          if (hechas && ++fallos >= 2) pista();
+          await tryAgain(hechas ? 'Busca otra' : 'Ese no es. Prueba otra vez');
+          if (hechas && scope.alive && !solved) say();
         }
       }
 
       view.replaceChildren(
         progress.node,
         el('div.play', {}, el('div.layout.quiz-layout', { dataset: { n } },
-          el('p.prompt', {}, question()),
-          el('div.stage-box', {}, el('div.stage.pop-in', {}, pack.img(target))),
+          el('p.prompt', {}, p.texto),
+          el('div.stage-box', {}, el('div.stage.pop-in', {}, p.dibujo)),
           el('div.options', {}, nodes))),
       );
       progress.set(i);
-      speak(question());
+      setRepeat(say);
+      say();
     }
-
-    setRepeat(() => speak(question()));
     ask();
   }
   start();

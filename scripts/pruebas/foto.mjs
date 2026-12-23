@@ -30,6 +30,9 @@ const GRUPOS = [
   ...[[1, 'primeras'], [2, 'nuevas'], [3, 'lados'], [4, 'todas']].map(([level, grupo]) => [`formas${level}`, 'mis-formas/', level === 1
     ? ['', 'trace', 'trace/circulo', 'trace/cuadrado', 'trace/estrella', 'fit', 'lab', 'ajustes'] : ['trace', `trace/${{ 2: 'corazon', 3: 'hexagono', 4: 'rombo' }[level]}`, 'fit'],
   { 'mis-formas:v1': { stars: { circulo: 3, cuadrado: 1, estrella: 2 }, calm: true, demo: false, level, grupo } }]),
+  ...[['donde', 1], ['como', 3], ['cuanto', 2], ['estado', 4], ['pasa', 2], ['cuando', 3], ['siento', 1]].map(([familia, level]) => [`conceptos-${familia}`, 'mis-conceptos/', [
+    ...(familia === 'donde' ? ['', 'ajustes'] : []), 'put', 'look', 'listen', 'choose', 'opposite', 'memory', 'album',
+  ], { 'mis-conceptos:v1': { stars: { dentro: 3, arriba: 1, grande: 2 }, calm: true, familia, level } }]),
 ];
 
 const args = process.argv.slice(2);

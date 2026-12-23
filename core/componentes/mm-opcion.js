@@ -3,7 +3,7 @@
 import { el } from '../lib/dom.js';
 
 export class MmOpcion extends HTMLElement {
-  /** @param {{ texto: string, onElegir: (b: HTMLButtonElement) => void, onEscuchar: () => void, clase?: string, icono?: string, color?: string, altavoz?: boolean }} o */
+  /** @param {{ texto: string, onElegir: (b: HTMLButtonElement) => void, onEscuchar: () => void, clase?: string, icono?: string | Node | null, color?: string, altavoz?: boolean }} o */
   configurar({ texto, onElegir, onEscuchar, clase = '', icono, color, altavoz = true }) {
     const size = texto.length > 20 ? '.xlong' : texto.length > 13 ? '.long' : '';
     /** @type {HTMLButtonElement} */
