@@ -27,6 +27,9 @@ const GRUPOS = [
     ...(grupo === 'p1' ? ['', 'album', 'ajustes', 'write/helicóptero', 'write/sol', 'write/pingüino', 'write/mano'] : []), ...(grupo === 'familia' ? ['write/mia-2', 'write/mi-nombre'] : []),
     'write', `write/${{ p1: 'luna', p5: 'queso', p4: 'tren', p7: 'mariposa', p6: 'avión', familia: 'mia-1', todas: 'pato' }[grupo]}`, 'syllables', 'spell', 'missing', 'listen', 'memory',
   ], { 'mis-palabras:v1': { ...PAL, forma, level, grupo } }]),
+  ...[[1, 'primeras'], [2, 'nuevas'], [3, 'lados'], [4, 'todas']].map(([level, grupo]) => [`formas${level}`, 'mis-formas/', level === 1
+    ? ['', 'trace', 'trace/circulo', 'trace/cuadrado', 'trace/estrella', 'fit', 'lab', 'ajustes'] : ['trace', `trace/${{ 2: 'corazon', 3: 'hexagono', 4: 'rombo' }[level]}`, 'fit'],
+  { 'mis-formas:v1': { stars: { circulo: 3, cuadrado: 1, estrella: 2 }, calm: true, demo: false, level, grupo } }]),
 ];
 
 const args = process.argv.slice(2);

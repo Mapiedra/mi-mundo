@@ -1,0 +1,84 @@
+/* Mis Formas: solo lo propio y su paleta índigo.
+   Lo común está en ../core/plantilla.css y ../core/simbolos.css, que se cargan antes. */
+:root {
+  --bg: #f5f6fb;
+  --ink: #242a42;
+  --muted: #5f6680;
+  --line: #dde1ef;
+  --primary: #3f4f9e;
+  --primary-soft: #e5e8f6;
+  --primary-border: #bdc5e6;
+  --carril: #eff1fa;
+  --guia: #98a3d3;
+  --flecha: #5a69b0;
+}
+
+/* ---------- Formas dibujadas ---------- */
+.forma { display: block; width: 100%; height: 100%; overflow: visible; }
+.forma path { fill: var(--c); stroke: color-mix(in srgb, var(--c) 72%, #1a1f33); stroke-width: 4; stroke-linejoin: round; }
+.forma.hueco path { fill: #d3d8e6; stroke: #a3abc4; stroke-dasharray: 7 6; stroke-linecap: round; }
+
+/* ---------- Inicio: dos tarjetas grandes y seis normales ---------- */
+.game-card.main { grid-column: auto; grid-row: auto; }
+/* Vertical y móvil: las dos grandes arriba, en una fila más alta */
+.game-grid[data-n="8"] { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: minmax(0, 1.5fr) repeat(3, minmax(0, 1fr)); }
+@container (aspect-ratio > 1.25) {
+  .game-card.main { grid-row: auto; }
+  .game-grid[data-n="8"] { grid-template-columns: repeat(2, minmax(0, 1.15fr)) repeat(3, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); }
+  .game-grid[data-n="8"] .game-card.main { grid-row: span 2; }
+  .game-card.main .game-icon { width: clamp(60px, min(30cqh, 15cqw), 190px); height: clamp(60px, min(30cqh, 15cqw), 190px); font-size: clamp(40px, min(20cqh, 10cqw), 124px); }
+  .game-card.main .game-title { font-size: clamp(21px, min(8cqh, 2.9cqw), 42px); }
+  .game-title { font-size: clamp(18px, min(6.4cqh, 2.3cqw), 34px); }
+}
+@container (max-width: 520px) {
+  .game-card { display: flex; text-align: center; padding: 6px; }
+  .game-title, .game-card.main .game-title { align-self: auto; font-size: clamp(16px, 5cqw, 24px); }
+  .game-hint { display: none; }
+}
+
+/* ---------- Dibuja la forma ---------- */
+.album-forma { grid-template-rows: minmax(0, 1fr) auto; justify-items: center; padding: 7% 5% 5%; border-radius: 14%; }
+.album-forma.has-star { background: var(--primary-soft); border-color: var(--primary-border); }
+.album-forma .forma { min-height: 0; }
+.album-forma .name { font-size: clamp(12px, calc(var(--cell, 160px) * .115), 25px); font-weight: 900; line-height: 1.2; }
+.relleno { fill: var(--c); stroke: color-mix(in srgb, var(--c) 72%, #1a1f33); stroke-width: 4; stroke-linejoin: round; animation: rellenar .7s var(--ease); pointer-events: none; }
+@keyframes rellenar { from { opacity: 0; } }
+html.calm .relleno { animation: none; }
+
+/* ---------- Tablero con huecos ---------- */
+.encajar-layout { grid-template-rows: auto minmax(0, 1fr) minmax(0, .42fr); }
+.encajar-layout .piezas-caja { grid-area: options; width: 100%; height: 100%; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.tablero { position: relative; overflow: visible; background: #fbf7ef; border: 4px solid #e2d6bf; border-radius: 28px; }
+/* El escenario de la app es cuadrado; el tablero, apaisado: si no, los huecos saldrían estrechos */
+[data-forma="cuadrada"] .stage-box .tablero { width: min(100cqw, 133.33cqh); height: auto; aspect-ratio: 4 / 3; border-radius: 28px; }
+.tablero.correct { outline: 6px solid var(--ok); outline-offset: -2px; }
+.sitio { position: absolute; transform: translate(-50%, -50%); min-width: 0; padding: 0; border: 0; background: none; cursor: pointer; display: grid; }
+.sitio > .forma { grid-area: 1 / 1; }
+/* La zona que se toca nunca es menor que un dedo */
+.sitio::before { content: ''; position: absolute; left: 50%; top: 50%; width: max(100%, 60px); height: max(100%, 60px); transform: translate(-50%, -50%); }
+.sitio.hint .hueco path { fill: #fbe6c8; stroke: var(--try); stroke-width: 6; animation: hueco-brilla 1.4s var(--ease) infinite alternate; }
+@keyframes hueco-brilla { to { fill: #ffd089; } }
+.sitio.lleno { cursor: default; pointer-events: none; }
+.sitio.nudge { animation: hueco-no .45s var(--ease); }
+@keyframes hueco-no { 25% { margin-left: -8px; } 60% { margin-left: 8px; } }
+html.calm .sitio.hint .hueco path, html.calm .sitio.nudge { animation: none; }
+
+.piezas { display: grid; gap: 12px; justify-content: center; }
+.pieza {
+  width: var(--t); height: var(--t); padding: 11%; display: grid; place-items: center; cursor: grab;
+  background: var(--card); border: 3px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.pieza[hidden] { display: none; }
+.pieza .forma { transform: scale(var(--k, 1)); }
+.pieza[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 4px var(--primary-border); }
+.pieza.puesta { visibility: hidden; }
+.arrastrable { touch-action: none; user-select: none; -webkit-user-select: none; }
+.arrastrable.en-mano { position: relative; z-index: 20; cursor: grabbing; background: none; border-color: transparent; box-shadow: none; }
+.arrastrable.vuelve { position: relative; z-index: 20; transition: transform .45s var(--ease); }
+html.calm .arrastrable.vuelve { transition: none; }
+@container (aspect-ratio > 1.2) {
+  .encajar-layout { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "stage prompt" "stage options"; }
+}
+
+.mini-item .forma { width: 100%; height: 100%; }
+.lab-title { margin: 6px 0 10px; font-size: 24px; }
