@@ -25,6 +25,7 @@ const base = `http://127.0.0.1:${servidor.address().port}/mi-mundo/`;
 
 const APPS = { '': [''], 'mi-garage/': ['', 'quiz'], 'mi-pasaporte/': ['', 'quiz'], 'mis-numeros/': ['', 'trace/7', 'train'], 'mis-letras/': ['', 'trace', 'trace/M', 'listen', 'initial', 'train', 'memory', 'name', 'album'],
   'mis-palabras/': ['', 'write', 'write/pingüino', 'syllables', 'spell', 'missing', 'listen', 'memory', 'album', 'ajustes'],
+  'mis-colores/': ['', 'paint', 'paint/gris', 'listen', 'choose', 'sort', 'find', 'mix', 'album', 'free', 'lab', 'ajustes'],
   'mis-conceptos/': ['', 'put', 'put/abierto', 'look', 'listen', 'choose', 'opposite', 'memory', 'album', 'lab', 'ajustes'] };
 const edge = await abrirEdge();
 let mal = 0;

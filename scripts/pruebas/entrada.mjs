@@ -36,7 +36,7 @@ await a.ir(`${BASE}/`);
 await a.ev(`localStorage.setItem('mi-mundo:v1', JSON.stringify({ nombre: 'Prueba' }))`);
 await a.ir(`${BASE}/?x`); await a.estado('Abrir Mi Mundo');
 await a.tocar('#go'); await a.estado('Pulsar ¡Vamos!');
-for (const juego of ['mi-garage', 'mi-pasaporte', 'mis-numeros', 'mis-letras', 'mis-palabras', 'mis-conceptos']) {
+for (const juego of ['mi-garage', 'mi-pasaporte', 'mis-numeros', 'mis-letras', 'mis-palabras', 'mis-colores', 'mis-conceptos']) {
   await a.tocar(`a[href="${juego}/"]`); await a.estado(`Centro → ${juego}`);
   await a.tocar('.game-card'); await a.estado('  primer toque: un juego');
   await a.tocar('#home');
@@ -44,6 +44,6 @@ for (const juego of ['mi-garage', 'mi-pasaporte', 'mis-numeros', 'mis-letras', '
 }
 a.cerrar();
 const b = await pestana(); // otra pestaña: juego suelto
-for (const juego of ['mi-garage', 'mi-pasaporte', 'mis-numeros', 'mis-letras', 'mis-palabras', 'mis-conceptos']) { await b.ir(`${BASE}/${juego}/`); await b.estado(`Suelto: ${juego}`); }
+for (const juego of ['mi-garage', 'mi-pasaporte', 'mis-numeros', 'mis-letras', 'mis-palabras', 'mis-colores', 'mis-conceptos']) { await b.ir(`${BASE}/${juego}/`); await b.estado(`Suelto: ${juego}`); }
 await b.tocar('#go'); await b.estado('  pulsar ¡Vamos!');
 process.exit(0);
