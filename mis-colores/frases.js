@@ -20,5 +20,15 @@ export const pinta = (l) => `Pinta ${l.map((x) => deColor(x.o, x.c)).join(' y ')
 export const hasPintado = (o, c) => `Has pintado ${deColor(o, c)}`;
 /** «¿De qué color es la pelota?» @param {Cosa} o */
 export const deQueColor = (o) => `¿De qué color es ${laCosa(o)}?`;
+/** «¿A qué cubo va la pelota?» @param {Cosa} o */
+export const aQueCubo = (o) => `¿A qué cubo va ${laCosa(o)}?`;
+/** «La pelota roja, al cubo rojo» @param {Cosa} o @param {string} c */
+export const alCubo = (o, c) => `${mayus(conColor(o, c))}, al cubo ${POR_ID[c].name}`;
+/** @param {string} c */
+export const buscaLo = (c) => `Toca todo lo que es ${POR_ID[c].name}`;
+/** «Rojo y amarillo» @param {string} a @param {string} b */
+export const losDos = (a, b) => `${mayus(POR_ID[a].name)} y ${POR_ID[b].name}`;
+/** «Rojo y amarillo hacen naranja» @param {{ a: string, b: string, sale: string }} m */
+export const hacen = (m) => `${losDos(m.a, m.b)} hacen ${POR_ID[m.sale].name}`;
 /** @param {string} t */
 export const mayus = (t) => t[0].toUpperCase() + t.slice(1);

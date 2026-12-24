@@ -53,3 +53,20 @@ export const PARECIDOS = pares('azul+morado rojo+naranja naranja+amarillo naranj
 export const DALTONICOS = pares('rojo+verde naranja+verde azul+morado rojo+marron rosa+gris verde+gris rojo+gris naranja+gris naranja+amarillo');
 /** @param {string[][]} lista @param {string} a @param {string} b */
 export const estan = (lista, a, b) => lista.some((p) => p.includes(a) && p.includes(b));
+
+/** Qué sale al juntar dos. Es una tabla fija: calculado saldrían tonos sucios. */
+export const MEZCLAS = [
+  { a: 'amarillo', b: 'azul', sale: 'verde', desde: 1 },
+  { a: 'rojo', b: 'amarillo', sale: 'naranja', desde: 1 },
+  { a: 'rojo', b: 'azul', sale: 'morado', desde: 1 },
+  { a: 'rojo', b: 'blanco', sale: 'rosa', desde: 2 },
+  { a: 'negro', b: 'blanco', sale: 'gris', desde: 3 },
+  { a: 'azul', b: 'blanco', sale: 'azul-claro', desde: 5 },
+  { a: 'azul', b: 'negro', sale: 'azul-oscuro', desde: 5 },
+  { a: 'verde', b: 'blanco', sale: 'verde-claro', desde: 5 },
+  { a: 'verde', b: 'negro', sale: 'verde-oscuro', desde: 5 },
+];
+/** Lo que sale de dos colores, si está en la tabla. @param {string} a @param {string} b */
+export const mezclar = (a, b) => MEZCLAS.find((m) => (m.a === a && m.b === b) || (m.a === b && m.b === a))?.sale;
+/** Las mezclas de un paso. @param {number} paso */
+export const mezclasDe = (paso) => MEZCLAS.filter((m) => (paso === 5 ? m.desde === 5 : m.desde <= paso));

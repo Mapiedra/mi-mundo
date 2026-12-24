@@ -2,7 +2,7 @@
 // Qué se pregunta y entre qué se elige. Sin pantalla: se prueba aparte.
 // Fuera del Reto (nivel 4) nunca se ofrecen juntos dos colores que se parecen.
 import { shuffle } from '../core/lib/dom.js';
-import { COLORES, POR_ID, PARECIDOS, DALTONICOS, esDelPaso, estan } from './datos/colores.js';
+import { COLORES, POR_ID, PARECIDOS, DALTONICOS, estan, mezclar, mezclasDe } from './datos/colores.js';
 import { PINTABLES, DE_SU_COLOR } from './datos/cosas.js';
 
 /** @typedef {import('./datos/cosas.js').Cosa} Cosa */
@@ -60,6 +60,75 @@ export function rondaPintar(colores, s) {
     return { piden, botes: shuffle(botes) };
   });
 }
+
+/**
+ * Cada uno a su cubo: los cubos son los mismos toda la ronda y a todos les toca algo.
+ * @param {string} c @param {Ahora} s
+ */
+export function rondaCubos(c, s) {
+  const cubos = opciones(c, s, s.paso === 5 ? cuantos(s) : [2, 2, 3, 4][s.nivel - 1]);
+  const sueltas = shuffle(PINTABLES.filter((o) => o.id !== 'cubo')); // un cubo dentro de un cubo despista
+  /** @type {string[]} */
+  const usadas = [];
+  const cosas = shuffle(Array.from({ length: RONDA }, (_, i) => cubos[i % cubos.length])).map((x, i) => {
+    const suya = i % 2 ? shuffle(DE_SU_COLOR.filter((o) => o.color === x && !usadas.includes(o.id)))[0] : undefined;
+    const o = suya || /** @type {Cosa} */ (sueltas.pop());
+    usadas.push(o.id);
+    return { o, c: x };
+  });
+  return { cubos: shuffle(cubos), cosas };
+}
+
+/** El coche tiene ruedas negras y cristales claros: no sale de otro color cuando se busca lo negro o lo blanco. */
+const ENGANA = ['negro', 'blanco'];
+/**
+ * Busca lo rojo: varias cosas de ese color entre otras. Las otras son siempre de las que se pintan enteras: un tomate
+ * tiene la hoja verde y, buscando lo verde, engañaría.
+ * @param {string} c @param {Ahora} s
+ */
+export function rondaBuscar(c, s) {
+  const total = [4, 6, 8, 8][s.nivel - 1], suyas = [2, 3, 3, 4][s.nivel - 1];
+  const otros = opciones(c, s).slice(1);
+  const propias = shuffle(DE_SU_COLOR.filter((o) => o.color === c)).slice(0, suyas - 2 || 1);
+  const resto = shuffle(PINTABLES).sort((a, b) => (ENGANA.includes(c) ? Number(b.id === 'coche') - Number(a.id === 'coche') : 0));
+  const buenas = [...propias, ...resto.splice(0, suyas - propias.length)].map((o) => ({ o, c, bien: true }));
+  const malas = resto.slice(0, total - suyas).map((o, i) => ({ o, c: otros[i % otros.length], bien: false }));
+  return shuffle([...buenas, ...malas]);
+}
+
+/**
+ * Mezcla colores: qué se junta, qué sale y entre qué se elige.
+ * Nivel 1: los dos botes. 2 y 3: lo que puede salir. Reto: cuatro botes, y solo dos sirven.
+ * @param {number} n @param {Ahora} s @param {string} [pedido]
+ */
+export function rondaMezclas(n, s, pedido) {
+  const todas = mezclasDe(s.paso);
+  const suyas = todas.filter((m) => m.sale === pedido);
+  let l = shuffle(suyas.length ? suyas : todas);
+  while (l.length < n) { const m = shuffle(suyas.length ? suyas : todas); if (m.length > 1 && m[0] === l[l.length - 1]) m.push(/** @type {any} */ (m.shift())); l = l.concat(m); }
+  return l.slice(0, n).map((m) => {
+    if (s.nivel === 1) return { ...m, entre: [m.a, m.b] };
+    if (s.nivel === 4) {
+      const botes = s.paso === 5 ? ['azul', 'verde', 'blanco', 'negro'] : ['rojo', 'azul', 'amarillo', 'blanco', 'negro'];
+      return { ...m, entre: shuffle([m.a, m.b, ...shuffle(botes.filter((x) => x !== m.a && x !== m.b)).slice(0, 2)]) };
+    }
+    return { ...m, entre: shuffle(saldria(m, s)) };
+  });
+}
+/** Lo que podría salir; el primero, lo que sale. @param {{ a: string, b: string, sale: string }} m @param {Ahora} s */
+function saldria(m, s) {
+  const n = s.nivel;
+  if (s.paso === 5) return opciones(m.sale, s, n);
+  const otros = COLORES.filter((x) => x.paso <= Math.max(2, Math.min(s.paso, 3)) && ![m.a, m.b, m.sale].includes(x.id)).map((x) => x.id);
+  let mejor = [m.sale];
+  for (let k = 0; k < 20 && mejor.length < n; k++) {
+    const l = [m.sale];
+    for (const x of shuffle(otros)) if (l.length < n && l.every((y) => caben(x, y, s))) l.push(x);
+    if (l.length > mejor.length) mejor = l;
+  }
+  return mejor;
+}
+export { mezclar };
 
 /** @param {string} id */
 export const colorDe = (id) => POR_ID[id];

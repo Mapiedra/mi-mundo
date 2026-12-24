@@ -43,6 +43,9 @@ export default {
     { id: 'paint', tipo: 'propio', modulo: './juegos/pintar.js', titulo: 'Píntalo', icono: '🖌️', color: 'amber', pista: 'Busca el bote y pinta', principal: true },
     { id: 'listen', tipo: 'escuchar', titulo: 'Escucha y toca', icono: '👂', color: 'blue', pista: 'Oye el color y tócalo', opciones: { ronda: 6, preguntas: preguntasEscuchar, buscaOtro: 'Prueba otra vez' } },
     { id: 'choose', tipo: 'elegir', titulo: '¿De qué color es?', icono: '💬', color: 'green', pista: 'Mira y di su color', opciones: { ronda: 6, preguntas: preguntasElegir } },
+    { id: 'sort', tipo: 'propio', modulo: './juegos/cubos.js', titulo: 'Cada uno a su cubo', icono: '🪣', color: 'purple', pista: 'Llévalo al cubo de su color' },
+    { id: 'find', tipo: 'propio', modulo: './juegos/buscar.js', titulo: 'Busca lo rojo', icono: '🔎', color: 'red', pista: 'Busca todo lo de un color' },
+    { id: 'mix', tipo: 'propio', modulo: './juegos/mezclar.js', titulo: 'Mezcla colores', icono: '🧪', color: 'navy', pista: 'Junta dos y mira qué sale' },
     // Sin tarjeta: para revisar los tonos, los dibujos y las frases.
     { id: 'lab', tipo: 'propio', modulo: './juegos/lab.js', titulo: 'Laboratorio de colores', icono: '🔬', color: 'navy', pista: 'Tonos y dibujos', oculto: true },
   ],

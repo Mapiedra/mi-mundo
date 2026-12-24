@@ -11,7 +11,7 @@ import { conColor, esDe, deQueColor, mayus } from './frases.js';
 export { el, shuffle, nudge, pack, progressBar, roundEnd, fitGrid, settings, totalStars, addStar, speak, sfx, celebrate, tryAgain } from '../core/juegos/comun.js';
 export { starsOf } from '../core/lib/almacen.js';
 export { praise } from '../core/lib/premios.js';
-export { dibujo, pintar } from './componentes/dibujos.js';
+export { dibujo, pintar, tarro } from './componentes/dibujos.js';
 export * from './frases.js';
 export * from './preguntas.js';
 export { COLORES, POR_ID, PASOS, esDelPaso } from './datos/colores.js';

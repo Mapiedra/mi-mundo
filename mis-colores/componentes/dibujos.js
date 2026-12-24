@@ -69,6 +69,22 @@ export function dibujo(id, color, alt = '') {
   return n;
 }
 
+/**
+ * El tarro de mezclar: dos capas que se llenan y, al mezclar, quedan de un solo color.
+ * @returns {{ node: HTMLElement, llenar: (k: 0 | 1, color: string | null) => void, mezclado: (color: string | null) => void }}
+ */
+export function tarro() {
+  const node = el('span.tarro', { 'aria-hidden': 'true' });
+  node.innerHTML = `<svg viewBox="-4 -4 208 208"><path class="capa" d="M30 112H170V160C170 178 158 190 140 190H60C42 190 30 178 30 160Z"/><path class="capa" d="M30 114V62C30 52 36 46 46 46H154C164 46 170 52 170 62V114Z"/><path class="union" d="M30 112H170"/><path class="contorno" d="M46 46H154C164 46 170 52 170 62V160C170 178 158 190 140 190H60C42 190 30 178 30 160V62C30 52 36 46 46 46ZM42 16H158V46H42Z"/></svg>`;
+  const capas = /** @type {SVGElement[]} */ ([...node.querySelectorAll('.capa')]);
+  const poner = (/** @type {SVGElement} */ n, /** @type {string | null} */ c) => { n.style.fill = c ? POR_ID[c].tono : ''; if (c) n.dataset.color = c; else delete n.dataset.color; };
+  return {
+    node,
+    llenar(k, c) { node.classList.remove('mezclado'); poner(capas[k], c); },
+    mezclado(c) { node.classList.toggle('mezclado', !!c); capas.forEach((n) => poner(n, c)); },
+  };
+}
+
 /** Pinta un dibujo, o lo deja sin pintar (null). @param {HTMLElement} n @param {string | null} color */
 export function pintar(n, color) {
   n.classList.toggle('sin-pintar', !color);
