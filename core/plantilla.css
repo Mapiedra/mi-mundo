@@ -665,6 +665,10 @@ mm-globo { display: block; }
 .btn-huge:disabled { opacity: .45; cursor: default; }
 .mundo-grid .game-icon { width: clamp(64px, 24cqh, 170px); height: clamp(64px, 24cqh, 170px); font-size: clamp(40px, 16cqh, 110px); }
 .mundo-grid .game-title { font-size: clamp(24px, min(8cqh, 5cqw), 48px); }
+/* Tablet en vertical con cuatro filas: el icono deja sitio al título */
+@container (min-width: 521px) and (max-aspect-ratio: 1.25) {
+  .mundo-grid:is([data-n="7"], [data-n="8"]) .game-icon { width: clamp(56px, 12cqh, 130px); height: clamp(56px, 12cqh, 130px); font-size: clamp(36px, 8cqh, 86px); }
+}
 /* Móvil: una tarjeta por fila, así que el icono y el título se miden por la altura de la fila */
 @container (max-width: 520px) {
   .mundo-grid .game-icon { width: clamp(44px, 11cqh, 76px); height: clamp(44px, 11cqh, 76px); font-size: clamp(28px, 7cqh, 46px); }

@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Mi Mundo",
   "short_name": "Mi Mundo",
-  "description": "Juegos gratis con voz en español para niños con autismo: coches, banderas del mundo, números, letras, palabras, conceptos y más, en una sola app.",
+  "description": "Juegos gratis con voz en español para niños con autismo: coches, banderas del mundo, números, letras, palabras, conceptos, formas y más, en una sola app.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",
@@ -142,6 +142,18 @@
       "icons": [
         {
           "src": "mis-conceptos/assets/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Formas",
+      "short_name": "Formas",
+      "url": "./mis-formas/",
+      "icons": [
+        {
+          "src": "mis-formas/assets/icons/icon-96.png",
           "sizes": "96x96",
           "type": "image/png"
         }

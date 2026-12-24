@@ -12,6 +12,7 @@ se instala desde el navegador, funciona sin conexión y no pasa por ninguna tien
 | 📝 Palabras · Mis Palabras | `mis-palabras/` | https://mapiedra.github.io/mi-mundo/mis-palabras/ |
 | ✍️ Números · Mis Números | `mis-numeros/` | https://mapiedra.github.io/mi-mundo/mis-numeros/ |
 | 📦 Conceptos · Mis Conceptos | `mis-conceptos/` | https://mapiedra.github.io/mi-mundo/mis-conceptos/ |
+| 🔺 Formas · Mis Formas | `mis-formas/` | https://mapiedra.github.io/mi-mundo/mis-formas/ |
 | 🚗 Coches · Mi Garaje de Marcas | `mi-garage/` | https://mapiedra.github.io/mi-mundo/mi-garage/ |
 | 🌍 Banderas · Mi Pasaporte | `mi-pasaporte/` | https://mapiedra.github.io/mi-mundo/mi-pasaporte/ |
 
@@ -39,7 +40,7 @@ core/                    ← el motor, común a todos los juegos
   simbolos.css           lo común de Números, Letras y Palabras: pizarra, baldosas, tren y laboratorio
   letras.css             letras y palabras dibujadas (Letras y Palabras)
   sw-core.js             lógica común de los service workers
-mi-garage/  mi-pasaporte/  mis-numeros/  mis-letras/  mis-palabras/  mis-conceptos/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
+mi-garage/  mi-pasaporte/  mis-numeros/  mis-letras/  mis-palabras/  mis-conceptos/  mis-formas/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
 scripts/                 generadores de iconos y miniaturas; scripts/pruebas/ para capturas de comparación
 ```
 
@@ -130,6 +131,7 @@ npx -p typescript tsc -p jsconfig.json   # comprobar los tipos (sin compilar nad
   - `juegos.mjs`: partidas completas de Mis Letras en todos los niveles y formas.
   - `palabras.mjs [write,listen…]`: revisa la lista de Mis Palabras y juega partidas completas de sus siete juegos, también con palabras de la familia. Con nombres de juego se puede repartir en varios procesos.
   - `conceptos.mjs [put,listen… · datos · frases]`: revisa los datos, frases y escenas de Mis Conceptos (que ninguna pregunta tenga dos respuestas) y juega partidas completas de sus siete juegos, arrastrando y tocando.
+  - `formas.mjs [reglas,trace,fit,listen,name,find,build,memory,album,cuerpos]`: revisa las preguntas y los dibujos de Mis Formas (una sola respuesta verdadera, planas y cuerpos sin mezclar) y juega partidas completas en los cuatro niveles, arrastrando y tocando.
   - `sin-conexion.mjs`: instala cada app con lo que se publica, apaga el servidor y comprueba que sigue abriendo.
 - Cada `push` a `main` se publica en GitHub Pages (`.github/workflows/pages.yml`).
 

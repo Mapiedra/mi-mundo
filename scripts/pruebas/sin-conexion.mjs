@@ -25,7 +25,8 @@ const base = `http://127.0.0.1:${servidor.address().port}/mi-mundo/`;
 
 const APPS = { '': [''], 'mi-garage/': ['', 'quiz'], 'mi-pasaporte/': ['', 'quiz'], 'mis-numeros/': ['', 'trace/7', 'train'], 'mis-letras/': ['', 'trace', 'trace/M', 'listen', 'initial', 'train', 'memory', 'name', 'album'],
   'mis-palabras/': ['', 'write', 'write/pingüino', 'syllables', 'spell', 'missing', 'listen', 'memory', 'album', 'ajustes'],
-  'mis-conceptos/': ['', 'put', 'put/abierto', 'look', 'listen', 'choose', 'opposite', 'memory', 'album', 'lab', 'ajustes'] };
+  'mis-conceptos/': ['', 'put', 'put/abierto', 'look', 'listen', 'choose', 'opposite', 'memory', 'album', 'lab', 'ajustes'],
+  'mis-formas/': ['', 'trace', 'trace/estrella', 'fit', 'listen', 'name', 'find', 'build', 'build/tren', 'memory', 'album', 'lab', 'ajustes'] };
 const edge = await abrirEdge();
 let mal = 0;
 const paginas = await Promise.all(Object.entries(APPS).map(async ([app, rutas]) => {

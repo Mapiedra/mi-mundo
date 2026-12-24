@@ -98,7 +98,64 @@
       "purpose": "maskable"
     }
   ],
-  "screenshots": [],
+  "screenshots": [
+    {
+      "src": "assets/screenshots/narrow-home.png",
+      "sizes": "1080x2160",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Elige formas, ayuda y juego"
+    },
+    {
+      "src": "assets/screenshots/narrow-trace.png",
+      "sizes": "1080x2160",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Dibuja la forma con el dedo"
+    },
+    {
+      "src": "assets/screenshots/narrow-build.png",
+      "sizes": "1080x2160",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Construye una casa"
+    },
+    {
+      "src": "assets/screenshots/narrow-album.png",
+      "sizes": "1080x2160",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Las quince formas, con sus estrellas"
+    },
+    {
+      "src": "assets/screenshots/wide-fit.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Encaja cada pieza en su hueco"
+    },
+    {
+      "src": "assets/screenshots/wide-home.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Inicio en la tablet en horizontal"
+    },
+    {
+      "src": "assets/screenshots/wide-build.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Construye un tren con formas"
+    },
+    {
+      "src": "assets/screenshots/wide-find.png",
+      "sizes": "1280x800",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Busca cosas con esa forma"
+    }
+  ],
   "shortcuts": [
     {
       "name": "Dibuja la forma",
@@ -116,6 +173,30 @@
       "name": "Encaja la forma",
       "short_name": "Encaja la forma",
       "url": "./#/fit",
+      "icons": [
+        {
+          "src": "assets/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Construye",
+      "short_name": "Construye",
+      "url": "./#/build",
+      "icons": [
+        {
+          "src": "assets/icons/icon-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Mis formas",
+      "short_name": "Mis formas",
+      "url": "./#/album",
       "icons": [
         {
           "src": "assets/icons/icon-96.png",

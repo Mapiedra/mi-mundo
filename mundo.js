@@ -19,6 +19,7 @@ const JUEGOS = [
   { id: 'mis-palabras', titulo: 'Palabras', icono: '📝', color: 'amber', pista: 'Escribe tus primeras palabras', clave: 'mis-palabras:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mis-numeros', titulo: 'Números', icono: '✍️', color: 'purple', pista: 'Escribe y cuenta', clave: 'mis-numeros:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mis-conceptos', titulo: 'Conceptos', icono: '📦', color: 'red', pista: 'Grande, dentro, abierto…', clave: 'mis-conceptos:v1', premio: ['estrella', 'estrellas', '⭐'] },
+  { id: 'mis-formas', titulo: 'Formas', icono: '🔺', color: 'navy', pista: 'Dibuja y encaja formas', clave: 'mis-formas:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mi-garage', titulo: 'Coches', icono: '🚗', color: 'blue', pista: 'Marcas de coches', clave: 'mi-garage:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mi-pasaporte', titulo: 'Banderas', icono: '🌍', color: 'teal', pista: 'Países del mundo', clave: 'mi-pasaporte:v1', premio: ['sello', 'sellos', '🛂'] },
 ];
