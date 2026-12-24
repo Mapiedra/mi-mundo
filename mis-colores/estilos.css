@@ -1,0 +1,169 @@
+/* Mis Colores: solo lo propio, con fondo y avisos neutros.
+   Lo común está en ../core/plantilla.css y ../core/simbolos.css, que se cargan antes. */
+:root {
+  --bg: #f5f5f4;
+  --ink: #23282f;
+  --muted: #5f6670;
+  --line: #d9dcdf;
+  --primary: #4a5563;
+  --primary-soft: #e9ecef;
+  --primary-border: #c5ccd3;
+  /* Aquí un aviso verde o naranja sería un color más: el acierto y la pista van en oscuro */
+  --ok: #23282f;
+  --ok-soft: #ffffff;
+  --try: #23282f;
+  --mesa: #e4e6e9; /* donde se ven los colores: gris claro, para que se vea el blanco */
+}
+
+/* ---------- Dibujos: llenan el hueco que les dejen ---------- */
+.dib { display: block; width: 100%; height: 100%; min-width: 0; min-height: 0; pointer-events: none; }
+.dib svg { display: block; width: 100%; height: 100%; stroke: #1b1f24; stroke-width: 5; stroke-linejoin: round; stroke-linecap: round; fill: none; forced-color-adjust: none; }
+.dib .p { fill: var(--tono); transition: fill var(--dur); }
+.dib .n { fill: #1b1f24; }
+.dib .d { fill: #f4f7fa; stroke-width: 4; }
+.dib .l { fill: none; stroke-width: 4; }
+.dib .grueso { stroke-width: 8; }
+.dib.oscuro .l, .dib.oscuro .borde { stroke: #b9bec5; }
+.dib.sin-pintar .p, .de-memoria .p { fill: var(--mesa); stroke-dasharray: 1 10; }
+.layout:has(.option.correct) .de-memoria .p { fill: var(--tono); stroke-dasharray: none; }
+.de-memoria.oscuro .l, .de-memoria.oscuro .borde { stroke: #1b1f24; }
+.layout:has(.option.correct) .de-memoria.oscuro :is(.l, .borde) { stroke: #b9bec5; }
+.con-nombre { display: grid; grid-template-rows: minmax(0, 1fr) auto; width: 100%; height: 100%; min-height: 0; pointer-events: none; }
+.nombre-color { font-size: clamp(15px, 2.6cqmin, 26px); font-weight: 900; line-height: 1.15; color: var(--ink); text-align: center; }
+
+.stage, .logo-option, .bote, .mini-item { background: var(--mesa); }
+.stage > .dib { width: 88%; height: 88%; }
+[data-forma="cuadrada"] .logo-option { padding: 7%; background: var(--mesa); }
+.mini-item { padding: 4px; }
+.option .dib { width: auto; height: 84%; aspect-ratio: 1; flex: none; }
+.option .cont-icon { height: 100%; display: grid; place-items: center; flex: none; }
+.option:has(.dib) { justify-content: flex-start; gap: clamp(8px, 2cqw, 22px); padding-left: clamp(8px, 2cqw, 22px); background: var(--mesa); }
+
+/* ---------- Avisos sin color ---------- */
+.logo-option, .bote { position: relative; }
+/* Descartado: se tapa. Si se volviera pálido, un rojo parecería rosa */
+.logo-option.dim, .option.dim, .bote.dim { opacity: 1; background: repeating-linear-gradient(45deg, #eceeef 0 10px, #e0e2e5 10px 20px); box-shadow: none; }
+.logo-option.dim > *, .option.dim > *, .bote.dim > * { visibility: hidden; }
+.logo-option.correct, .option.correct, .bote.correct { background: var(--mesa); border-color: var(--ink); outline: 5px solid var(--ink); outline-offset: 2px; }
+.logo-option.correct::after, .option.correct::after, .escenario.correct::after {
+  content: '✔'; position: absolute; right: 8px; top: 8px; width: clamp(34px, 7cqmin, 58px); aspect-ratio: 1; display: grid; place-items: center;
+  border-radius: 50%; background: var(--ink); color: #fff; font-size: clamp(20px, 4.4cqmin, 36px); line-height: 1;
+}
+.option.correct::after { top: 50%; transform: translateY(-50%); }
+.option.correct .listen { visibility: hidden; }
+.logo-option.hint, .option.hint, .bote.hint, .cosa-pintar.hint { border-color: var(--ink); animation: pista-neutra 1.4s var(--ease) infinite alternate; }
+.logo-option.hint.correct, .option.hint.correct, .bote.hint.correct { animation: none; }
+@keyframes pista-neutra { from { box-shadow: 0 0 0 2px rgba(35, 40, 47, .25); } to { box-shadow: 0 0 0 10px rgba(35, 40, 47, .28); } }
+html.calm :is(.logo-option, .option, .bote, .cosa-pintar).hint { animation: none; box-shadow: 0 0 0 7px rgba(35, 40, 47, .28); }
+
+/* ---------- Píntalo ---------- */
+.escenario { position: relative; }
+.escenario.correct { border-color: var(--ink); outline: 5px solid var(--ink); outline-offset: -2px; }
+.escenario[data-n="2"] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2%; padding: 2%; }
+.cosa-pintar { width: 88%; height: 88%; min-width: 0; min-height: 0; padding: 0; border: 4px solid transparent; border-radius: var(--radius); background: none; cursor: pointer; }
+.escenario[data-n="2"] .cosa-pintar { width: 100%; height: auto; aspect-ratio: 1; }
+.cosa-pintar[aria-pressed="true"] { border-color: var(--ink); }
+.botes { --t: clamp(68px, min(20cqh, 21cqw), 180px); display: flex; justify-content: center; gap: clamp(8px, 2cqmin, 20px); width: 100%; }
+.bote { width: var(--t); height: var(--t); flex: none; padding: 6px; border: 4px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); cursor: pointer; }
+.bote[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 4px var(--primary-border); }
+@container (aspect-ratio > 1.2) {
+  .pintar-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .botes { --t: clamp(68px, min(30cqh, 18cqw), 230px); display: grid; grid-template-columns: repeat(2, var(--t)); }
+  .botes[data-n="3"] { --t: clamp(68px, min(30cqh, 12.5cqw), 230px); grid-template-columns: repeat(3, var(--t)); }
+}
+
+/* ---------- Mezcla colores ---------- */
+.tarro { display: block; width: 86%; height: 86%; pointer-events: none; }
+.tarro svg { display: block; width: 100%; height: 100%; stroke: #1b1f24; stroke-width: 5; stroke-linejoin: round; fill: none; forced-color-adjust: none; }
+.tarro .capa { fill: transparent; stroke: none; transition: fill .8s var(--ease); }
+.tarro .union { stroke-width: 3; }
+.tarro.mezclado .union { visibility: hidden; }
+
+/* ---------- Cada uno a su cubo ---------- */
+.cubos-layout { display: grid; gap: clamp(8px, 2cqh, 18px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) minmax(0, 1.15fr); }
+.cubos-layout .stage-box { position: relative; z-index: 5; } /* al arrastrar pasa por encima de los cubos */
+/* Rejillas sin huecos: --n casillas, en --ancho columnas si la caja es apaisada y en --alto si no */
+.cubos-caja, .busca-caja { container-type: size; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.cubos, .busca-rejilla {
+  --col: var(--alto); --g: clamp(8px, 2.4cqmin, 20px); --r: 1;
+  --f: calc(var(--n) / var(--col));
+  --t: min(300px, (100cqw - (var(--col) - 1) * var(--g)) / var(--col), (100cqh - (var(--f) - 1) * var(--g)) / var(--f) / var(--r));
+  display: grid; gap: var(--g); grid-template-columns: repeat(var(--col), var(--t)); grid-auto-rows: calc(var(--t) * var(--r));
+}
+.cubos { --r: 1.05; }
+@container (aspect-ratio > 1.6) { .cubos, .busca-rejilla { --col: var(--ancho); } }
+.pieza { cursor: grab; }
+.pieza.puesta { visibility: hidden; }
+.arrastrable { touch-action: none; user-select: none; -webkit-user-select: none; }
+.arrastrable.en-mano { position: relative; z-index: 20; cursor: grabbing; background: none; border-color: transparent; box-shadow: none; }
+.arrastrable.vuelve { position: relative; z-index: 20; transition: transform .45s var(--ease); }
+html.calm .arrastrable.vuelve { transition: none; }
+.cubo { position: relative; min-width: 0; min-height: 0; padding: 5%; display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 2fr); border: 4px solid var(--line); border-radius: var(--radius); background: var(--mesa); box-shadow: var(--shadow); cursor: pointer; }
+.cubo-hueco { display: flex; justify-content: center; gap: 3%; min-height: 0; pointer-events: none; }
+.cubo-hueco .dib { width: 31%; }
+.cubo-dib { min-height: 0; min-width: 0; pointer-events: none; }
+.cubo.correct { border-color: var(--ink); outline: 4px solid var(--ink); outline-offset: 0; }
+.cubo.hint { border-color: var(--ink); animation: pista-neutra 1.4s var(--ease) infinite alternate; }
+html.calm .cubo.hint { animation: none; box-shadow: 0 0 0 7px rgba(35, 40, 47, .28); }
+
+/* ---------- Busca lo rojo ---------- */
+.busca-layout { display: grid; gap: clamp(8px, 2cqh, 18px); grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+.busca-orden { display: flex; align-items: center; justify-content: center; gap: 12px; min-width: 0; }
+.busca-orden .prompt { flex: 0 1 auto; min-width: 0; }
+.busca-color { width: clamp(44px, 10cqh, 84px); aspect-ratio: 1; flex: none; padding: 4px; border-radius: 16px; background: var(--mesa); }
+
+/* ---------- Mis colores ---------- */
+.color-item { padding: 6%; grid-template-rows: minmax(0, 1fr) auto; background: var(--mesa); }
+.color-nombre { font-size: clamp(12px, calc(var(--cell, 120px) * .13), 24px); font-weight: 900; line-height: 1.1; text-align: center; }
+.color-card h2 { margin: 0; }
+.color-cosas { display: flex; justify-content: center; gap: 12px; width: 100%; }
+.color-cosa { flex: 1 1 0; min-width: 0; max-width: min(190px, 34vh); aspect-ratio: 1; padding: 8px; border: 3px solid var(--line); border-radius: var(--radius); background: var(--mesa); cursor: pointer; }
+
+/* ---------- Pintar libre ---------- */
+.libre-layout { display: grid; gap: clamp(8px, 2cqmin, 20px); grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
+.libre-layout .stage-box .stage { width: min(100cqw, 133.33cqh); height: auto; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; }
+.lamina-libre svg { display: block; width: 100%; height: 100%; stroke: #1b1f24; stroke-width: 3.5; stroke-linejoin: round; stroke-linecap: round; fill: none; forced-color-adjust: none; }
+.lamina-libre .z { fill: var(--mesa); cursor: pointer; transition: fill var(--dur); }
+.lamina-libre .n { fill: #1b1f24; }
+.lamina-libre :is(.n, .f) { pointer-events: none; }
+.libre-lado { --t: min(110px, (100cqw - 40px) / 6); display: grid; gap: clamp(8px, 2cqmin, 20px); justify-content: center; align-content: center; }
+.paleta, .laminas { display: grid; gap: 8px; grid-template-columns: repeat(6, var(--t)); }
+.laminas { grid-template-columns: repeat(4, var(--t)); justify-content: center; }
+.pintura { width: var(--t); height: var(--t); min-width: 0; display: grid; place-items: center; padding: 5px; border: 4px solid var(--line); border-radius: 18px; background: var(--mesa); cursor: pointer; }
+.pintura[aria-pressed="true"] { border-color: var(--ink); background: #fff; }
+.laminas .pintura { background: var(--card); }
+.goma { font-size: calc(var(--t) * .5); line-height: 1; font-family: var(--emoji); }
+@container (aspect-ratio > 1.2) {
+  .libre-layout { grid-template-columns: minmax(0, 1fr) auto; grid-template-rows: minmax(0, 1fr); }
+  .libre-lado { --t: min(120px, (100cqh - 44px) / 4, 9cqw); }
+  .paleta, .laminas { grid-template-columns: repeat(4, var(--t)); }
+}
+
+/* ---------- Laboratorio ---------- */
+.lab-title { margin: 6px 0 10px; font-size: 24px; }
+.lab { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.lab figure { background: var(--mesa); }
+.lab-dib { display: flex; height: 110px; }
+.lab-dib .dib { flex: 1; }
+.lab figcaption { color: var(--ink); }
+
+/* Inicio en el móvil: los dos selectores en una fila y con el icono encima, para que las siete tarjetas no se aplasten */
+@media (max-width: 640px) {
+  .home-head { gap: 6px 10px; margin-bottom: 8px; }
+  .home-head .chooser {
+    flex: 1 1 40%; min-width: 0; min-height: 56px; padding: 6px 4px; gap: 2px;
+    display: grid; justify-items: center; align-content: center; font-size: 16px; line-height: 1.1; border-radius: 18px; text-align: center;
+  }
+  .home-head .chooser-icon { font-size: 20px; }
+  .home-head .chooser-caret { display: none; }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .home-head { gap: 6px 10px; margin-bottom: 6px; }
+  .home-head :is(.chooser, .btn) { min-height: 40px; padding: 4px 12px; font-size: 15px; }
+  .game-card:not(.main) { padding: 2px 6px; gap: 0; }
+  .game-card:not(.main) .game-icon { width: 34px; height: 34px; font-size: 22px; }
+  .game-card:not(.main) .game-title { font-size: 16px; line-height: 1.05; }
+}
+
+/* En el móvil, los títulos largos van en dos líneas en vez de cortarse */
+@media (max-width: 480px) { .topbar h1 { white-space: normal; line-height: 1.1; } }

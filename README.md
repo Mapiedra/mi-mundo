@@ -11,6 +11,7 @@ se instala desde el navegador, funciona sin conexión y no pasa por ninguna tien
 | 🔤 Letras · Mis Letras | `mis-letras/` | https://mapiedra.github.io/mi-mundo/mis-letras/ |
 | 📝 Palabras · Mis Palabras | `mis-palabras/` | https://mapiedra.github.io/mi-mundo/mis-palabras/ |
 | ✍️ Números · Mis Números | `mis-numeros/` | https://mapiedra.github.io/mi-mundo/mis-numeros/ |
+| 🎨 Colores · Mis Colores | `mis-colores/` | https://mapiedra.github.io/mi-mundo/mis-colores/ |
 | 📦 Conceptos · Mis Conceptos | `mis-conceptos/` | https://mapiedra.github.io/mi-mundo/mis-conceptos/ |
 | 🔺 Formas · Mis Formas | `mis-formas/` | https://mapiedra.github.io/mi-mundo/mis-formas/ |
 | 🚗 Coches · Mi Garaje de Marcas | `mi-garage/` | https://mapiedra.github.io/mi-mundo/mi-garage/ |
@@ -33,6 +34,7 @@ core/                    ← el motor, común a todos los juegos
                          y piezas para los propios: pizarra (trazar con el dedo) y tren
   componentes/           Web Components: mm-barra, mm-progreso, mm-opcion, mm-casilla, mm-selector,
                          mm-fin-ronda, mm-instalar, mm-tarjeta; trazo.js (seguir el dedo por un dibujo);
+                         arrastre.js (llevar una pieza con el dedo o tocando);
                          letras.js (letras y palabras dibujadas con sus trazos)
   datos/letras.js        los trazos de las letras, comunes a Mis Letras y Mis Palabras
   lib/                   voz, sonidos, almacén, perfil (nombre del niño), control parental, ajuste a pantalla…
@@ -40,7 +42,7 @@ core/                    ← el motor, común a todos los juegos
   simbolos.css           lo común de Números, Letras y Palabras: pizarra, baldosas, tren y laboratorio
   letras.css             letras y palabras dibujadas (Letras y Palabras)
   sw-core.js             lógica común de los service workers
-mi-garage/  mi-pasaporte/  mis-numeros/  mis-letras/  mis-palabras/  mis-conceptos/  mis-formas/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
+mi-garage/  mi-pasaporte/  mis-numeros/  mis-letras/  mis-palabras/  mis-colores/  mis-conceptos/  mis-formas/   ← cada juego: paquete.js + datos + imágenes (+ juegos propios si hace falta)
 scripts/                 generadores de iconos y miniaturas; scripts/pruebas/ para capturas de comparación
 ```
 
@@ -96,7 +98,7 @@ usa la carcasa, el inicio (los bloques de números hacen de zonas y la ayuda de 
 **Mis Conceptos** compara escenas parecidas y añade:
 - `opciones.preguntas(n, ctx)` en «escuchar» y «elegir»: la app da las preguntas ya hechas (`Pregunta` en
   `core/tipos.d.js`), con sus dibujos y frases, y el motor pone la pantalla, la voz, la ayuda y las estrellas.
-- Arrastrar o tocar (`mis-conceptos/componentes/arrastre.js`).
+- Arrastrar o tocar (`core/componentes/arrastre.js`, que también usa Mis Colores).
 
 ### Añadir un juego nuevo
 1. Crear la carpeta (por ejemplo `mis-colores/`) con `index.html` (copiar el de `mi-garage/`), `paquete.js`, sus datos e imágenes,
@@ -130,12 +132,14 @@ npx -p typescript tsc -p jsconfig.json   # comprobar los tipos (sin compilar nad
   - `trazos.mjs`: un dedo simulado repasa todas las cifras, letras, tildes y sílabas, y comprueba que no se puede atajar.
   - `juegos.mjs`: partidas completas de Mis Letras en todos los niveles y formas.
   - `palabras.mjs [write,listen…]`: revisa la lista de Mis Palabras y juega partidas completas de sus siete juegos, también con palabras de la familia. Con nombres de juego se puede repartir en varios procesos.
+  - `colores.mjs [paint,sort… · datos · frases]`: revisa los tonos (que se distingan y que los avisos no los cambien), las frases y los dibujos de Mis Colores y juega partidas completas en los cuatro niveles y los cinco pasos. Con `PAGINAS=14` va más deprisa.
   - `conceptos.mjs [put,listen… · datos · frases]`: revisa los datos, frases y escenas de Mis Conceptos (que ninguna pregunta tenga dos respuestas) y juega partidas completas de sus siete juegos, arrastrando y tocando.
   - `formas.mjs [reglas,trace,fit,listen,name,find,build,memory,album,cuerpos]`: revisa las preguntas y los dibujos de Mis Formas (una sola respuesta verdadera, planas y cuerpos sin mezclar) y juega partidas completas en los cuatro niveles, arrastrando y tocando.
   - `sin-conexion.mjs`: instala cada app con lo que se publica, apaga el servidor y comprueba que sigue abriendo.
 - Cada `push` a `main` se publica en GitHub Pages (`.github/workflows/pages.yml`).
 
 ## Créditos
+- Dibujos de Mis Colores: propios.
 - Pictogramas de Mis Conceptos: Autor pictogramas: Sergio Palao. Origen: ARASAAC (http://www.arasaac.org). Licencia: CC (BY-NC-SA). Propiedad: Gobierno de Aragón (España). Las escenas que los combinan con dibujos propios se comparten con la misma licencia (ver `mis-conceptos/assets/LICENCIA.md`).
 - Logotipos: [car-logos-dataset](https://github.com/filippofilip95/car-logos-dataset) (marcas registradas de sus dueños; uso educativo sin ánimo de lucro).
 - Países: [mledoze/countries](https://github.com/mledoze/countries) (ODbL). Banderas: [flag-icons](https://github.com/lipis/flag-icons) (MIT) y Wikimedia Commons.

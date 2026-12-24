@@ -1,7 +1,7 @@
 // @ts-check
 // Ponlo en su sitio, cuando no hay sitios: cada dibujo se lleva a la bandeja de su concepto (abierto o cerrado).
 import { el, speak, sfx, celebrate, tryAgain, progressBar, roundEnd, escena, picto, ahora, ronda, deLaPareja, POR_ID } from '../comun.js';
-import { arrastrable } from '../componentes/arrastre.js';
+import { arrastrable } from '../../core/componentes/arrastre.js';
 
 /** @param {HTMLElement} view @param {import('../comun.js').Ctx} ctx */
 export function mount(view, { scope, setRepeat, arg }) {

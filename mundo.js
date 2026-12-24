@@ -18,6 +18,7 @@ const JUEGOS = [
   { id: 'mis-letras', titulo: 'Letras', icono: '🔤', color: 'green', pista: 'Escribe el abecedario', clave: 'mis-letras:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mis-palabras', titulo: 'Palabras', icono: '📝', color: 'amber', pista: 'Escribe tus primeras palabras', clave: 'mis-palabras:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mis-numeros', titulo: 'Números', icono: '✍️', color: 'purple', pista: 'Escribe y cuenta', clave: 'mis-numeros:v1', premio: ['estrella', 'estrellas', '⭐'] },
+  { id: 'mis-colores', titulo: 'Colores', icono: '🎨', color: '', pista: 'Pinta, busca y mezcla', clave: 'mis-colores:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mis-conceptos', titulo: 'Conceptos', icono: '📦', color: 'red', pista: 'Grande, dentro, abierto…', clave: 'mis-conceptos:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mis-formas', titulo: 'Formas', icono: '🔺', color: 'navy', pista: 'Dibuja y encaja formas', clave: 'mis-formas:v1', premio: ['estrella', 'estrellas', '⭐'] },
   { id: 'mi-garage', titulo: 'Coches', icono: '🚗', color: 'blue', pista: 'Marcas de coches', clave: 'mi-garage:v1', premio: ['estrella', 'estrellas', '⭐'] },

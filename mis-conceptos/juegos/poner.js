@@ -3,7 +3,7 @@
 // toca el sitio. Si va a otro sitio, se ve y se oye dónde ha quedado y vuelve: así también se aprende el contrario.
 import { el, shuffle, speak, sfx, celebrate, tryAgain, progressBar, roundEnd, escena, caja, ahora, ronda, orden, conOtraCosa, RONDA, POR_ID } from '../comun.js';
 import { mount as clasificar } from './clasificar.js';
-import { arrastrable } from '../componentes/arrastre.js';
+import { arrastrable } from '../../core/componentes/arrastre.js';
 import { ANCHO, ALTO } from '../componentes/escena.js';
 
 /** @typedef {import('../comun.js').Variante} Variante */

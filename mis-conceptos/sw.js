@@ -4,13 +4,13 @@ importScripts('../core/sw-core.js');
 
 self.mmServiceWorker({
   id: 'mis-conceptos',
-  version: 'v1',
+  version: 'v2',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'estilos.css', 'comun.js', 'preguntas.js', 'favicon.ico',
     'datos/conceptos.js', 'datos/objetos.js', 'datos/medidas.js', 'datos/escenas/todas.js', 'datos/escenas/piezas.js',
     'datos/escenas/donde.js', 'datos/escenas/como.js', 'datos/escenas/cuanto.js', 'datos/escenas/estado.js',
     'datos/escenas/pasa.js', 'datos/escenas/cuando.js', 'datos/escenas/siento.js',
-    'componentes/escena.js', 'componentes/arrastre.js',
+    'componentes/escena.js', '../core/componentes/arrastre.js',
     'juegos/poner.js', 'juegos/clasificar.js', 'juegos/mirar.js', 'juegos/album.js', 'juegos/lab.js', 'assets/LICENCIA.md',
     'assets/icons/icon.svg', 'assets/icons/icon-96.png', 'assets/icons/icon-192.png', 'assets/icons/icon-512.png',
     'assets/icons/maskable-192.png', 'assets/icons/maskable-512.png', 'assets/icons/apple-touch-icon.png',

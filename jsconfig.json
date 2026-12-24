@@ -10,6 +10,6 @@
     "strict": false,
     "skipLibCheck": true
   },
-  "include": ["core/**/*.js", "mundo.js", "mi-garage/paquete.js", "mi-pasaporte/paquete.js", "mi-pasaporte/datos/zonas.js", "mis-numeros/paquete.js", "mis-letras/**/*.js", "mis-palabras/**/*.js", "mis-conceptos/**/*.js", "mis-formas/**/*.js"],
-  "exclude": ["core/sw-core.js", "mis-letras/sw.js", "mis-palabras/sw.js", "mis-conceptos/sw.js", "mis-formas/sw.js", "node_modules"]
+  "include": ["core/**/*.js", "mundo.js", "mi-garage/paquete.js", "mi-pasaporte/paquete.js", "mi-pasaporte/datos/zonas.js", "mis-numeros/paquete.js", "mis-letras/**/*.js", "mis-palabras/**/*.js", "mis-colores/**/*.js", "mis-conceptos/**/*.js", "mis-formas/**/*.js"],
+  "exclude": ["core/sw-core.js", "mis-letras/sw.js", "mis-palabras/sw.js", "mis-colores/sw.js", "mis-conceptos/sw.js", "mis-formas/sw.js", "node_modules"]
 }

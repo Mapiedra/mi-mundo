@@ -39,7 +39,7 @@ Si falla, oye y ve lo que ha elegido y prueba otra vez; al segundo fallo brilla 
 - `paquete.js`: la declaración para el motor. `datos/conceptos.js`: familias, parejas y pictogramas.
 - `datos/escenas/`: un archivo por familia. Cada variante sabe dibujarse y decir su frase para los dos conceptos;
   `piezas.js` tiene lo común. Para añadir una basta con escribirla ahí.
-- `preguntas.js`: qué se pregunta en cada ronda (sin pantalla). `componentes/`: la escena y el arrastre.
+- `preguntas.js`: qué se pregunta en cada ronda (sin pantalla). `componentes/`: la escena. El arrastre es del motor (`core/componentes/arrastre.js`).
 - `#/lab` muestra todas las escenas con su frase; `#/lab/estado` o `#/lab/abierto`, solo esas.
 - `scripts/fetch-pictos.mjs`: baja los pictogramas que falten (la app nunca llama a ARASAAC) y rehace
   `datos/medidas.js` y `assets/LICENCIA.md`. `make-icons.mjs` y `make-social.mjs`: iconos y miniatura.

@@ -27,6 +27,9 @@ const GRUPOS = [
     ...(grupo === 'p1' ? ['', 'album', 'ajustes', 'write/helicóptero', 'write/sol', 'write/pingüino', 'write/mano'] : []), ...(grupo === 'familia' ? ['write/mia-2', 'write/mi-nombre'] : []),
     'write', `write/${{ p1: 'luna', p5: 'queso', p4: 'tren', p7: 'mariposa', p6: 'avión', familia: 'mia-1', todas: 'pato' }[grupo]}`, 'syllables', 'spell', 'missing', 'listen', 'memory',
   ], { 'mis-palabras:v1': { ...PAL, forma, level, grupo } }]),
+  ...[['p1', 1], ['p2', 3], ['p3', 4], ['p5', 2]].map(([grupo, level]) => [`colores-${grupo}`, 'mis-colores/', [
+    ...(grupo === 'p1' ? ['', 'album', 'free', 'lab', 'ajustes'] : []), 'paint', 'listen', 'choose', 'sort', 'find', 'mix',
+  ], { 'mis-colores:v1': { stars: { rojo: 12, azul: 1, gris: 3 }, calm: true, grupo, level } }]),
   ...[[1, 'primeras'], [2, 'nuevas'], [3, 'lados'], [4, 'todas'], [3, 'mas', 5], [4, 'cuerpos', 6]].map(([level, grupo, n = level]) => [`formas${n}`, 'mis-formas/', level === 1
     ? ['', 'trace', 'trace/circulo', 'trace/cuadrado', 'trace/estrella', 'fit', 'listen', 'name', 'find', 'memory', 'build/casa', 'album', 'lab', 'ajustes'] : ['trace', `trace/${{ 2: 'corazon', 3: 'octogono', 4: 'rombo', 5: 'luna', 6: 'cruz' }[n]}`, 'fit', 'listen', 'name', 'find', 'memory', `build/${{ 2: 'pez', 3: 'tren', 4: 'cohete' }[level]}`],
   { 'mis-formas:v1': { stars: { circulo: 3, cuadrado: 1, estrella: 2 }, calm: true, demo: false, level, grupo } }]),
