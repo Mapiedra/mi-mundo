@@ -1,6 +1,6 @@
 // @ts-check
 // Las preguntas de «Escucha y toca» y «¿Qué forma es?» y las cartas de «Parejas», dibujadas para los juegos del motor.
-import { pack, shuffle, forma, objeto, objetosDe, colores, delGrupo, paraEscuchar, paraNombrar, variada, COLOR } from '../comun.js';
+import { pack, shuffle, forma, objeto, objetosDe, colores, delGrupo, paraEscuchar, paraNombrar, paraParejas, variada, COLOR } from '../comun.js';
 
 /** @typedef {import('../comun.js').Forma} Forma */
 /** @typedef {import('../../core/tipos.d.js').Pregunta} Pregunta */
@@ -43,6 +43,8 @@ export function preguntasNombre(n) {
   });
 }
 
+/** @param {number} n */
+export const formasParejas = (n) => paraParejas({ lista: delGrupo({ cuerpos: true }), nivel: pack.nivel().id, n });
 /** El color de la primera carta de cada pareja, para que la segunda sea de otro. @type {Map<string, string>} */
 const primeras = new Map();
 /** @param {Forma} f */

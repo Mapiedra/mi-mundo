@@ -143,3 +143,8 @@ html.calm .capa.remate { animation: none; }
 }
 @media (max-height: 480px) and (orientation: landscape) { .picker-card { padding: 10px 16px; gap: 8px; } .picker-card h2 { font-size: 22px; } }
 @media (min-width: 700px) and (orientation: landscape) { .picker-grid[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* ---------- Pestañas del álbum: planas y cuerpos ---------- */
+.tabs-formas { grid-template-columns: repeat(2, minmax(0, 220px)); justify-content: center; }
+.tabs-formas .tab-label { display: inline; }
+.ficha-cuenta { display: block; font-size: 18px; font-weight: 800; color: var(--muted); }

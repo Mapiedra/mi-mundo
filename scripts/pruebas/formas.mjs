@@ -19,12 +19,13 @@ const COMUN = `
   const hasta = async (f, que, ms = 9000) => { const t = Date.now(); for (;;) { const v = f(); if (v) return v; if (Date.now() - t > ms) throw new Error('no llega: ' + que); await espera(20); } };
   const fallos = []; const mal = (c, t) => { if (!c) fallos.push(t); };
   const dicho = window.__dicho;
+  const nombres = () => { for (const n of qq('.album-forma .name')) { const r = document.createRange(); r.selectNodeContents(n); const a = r.getBoundingClientRect(), b = n.parentNode.getBoundingClientRect(); mal(a.left >= b.left && a.right <= b.right, n.textContent + ': el nombre se sale'); } };
   const estrellas = () => Object.values(JSON.parse(localStorage.getItem('mis-formas:v1')).stars || {}).reduce((a, b) => a + b, 0);
   const cabe = (donde) => { const v = q('main'); mal(v.scrollHeight <= v.clientHeight + 2 && v.scrollWidth <= v.clientWidth + 2, donde + ': se sale de la pantalla'); };
 `;
 
 const REGLAS = `${COMUN}
-  const { tableros, paraEscuchar, paraNombrar, paraBuscar } = await import('/mi-mundo/mis-formas/preguntas.js');
+  const { tableros, paraEscuchar, paraNombrar, paraBuscar, paraParejas } = await import('/mi-mundo/mis-formas/preguntas.js');
   const { OBJETOS } = await import('/mi-mundo/mis-formas/datos/objetos.js');
   const { FORMAS, TODAS, GRUPOS, POR_ID, VARIANTES } = await import('/mi-mundo/mis-formas/datos/formas.js');
   const { forma } = await import('/mi-mundo/mis-formas/componentes/forma.js');
@@ -68,6 +69,17 @@ const REGLAS = `${COMUN}
       mal(!p.cosas.some((x) => x.forma !== p.f.id && x.dentro.includes(p.f.id)), 'buscar ' + p.f.id + ': otra cosa la lleva dentro');
     }
   }
+  // Las que solo se distinguen contando los lados no salen juntas
+  const LADOS = { hexagono: 6, heptagono: 7, octogono: 8, eneagono: 9, decagono: 10, dodecagono: 12, circulo: 13 };
+  const cerca = (a, b, nivel) => a !== b && LADOS[a] && LADOS[b] && Math.abs(LADOS[a] - LADOS[b]) < (nivel === 4 ? 2 : 3);
+  for (const g of GRUPOS) for (const nivel of [1, 2, 3, 4]) for (let k = 0; k < 60; k++) {
+    const lista = TODAS.filter((f) => g.formas.includes(f.id));
+    for (const p of [...paraEscuchar({ lista, nivel, n: 6 }), ...paraNombrar({ lista, nivel, n: 6 })]) mal(!p.opciones.some((x) => cerca(x.id, p.f.id, nivel)), 'casi iguales: ' + p.f.id + ' ' + nivel + ' ' + p.opciones.map((x) => x.id));
+    for (const p of paraBuscar({ lista, nivel, n: 6 })) mal(!p.cosas.some((x) => cerca(x.forma, p.f.id, nivel)), 'buscar casi iguales: ' + p.f.id);
+    const juntas = [paraParejas({ lista, nivel, n: 6 }).map((f) => f.id), ...(g.id === 'cuerpos' ? [] : tableros({ lista, nivel }).map((t) => t.map((h) => h.f.id)))];
+    mal(juntas[0].length === 6, 'parejas: ' + juntas[0]);
+    for (const ids of juntas) mal(!ids.some((a) => ids.some((b) => cerca(a, b, nivel))), 'casi iguales juntas ' + nivel + ': ' + ids);
+  }
   const lados = (id) => { const [, , w, h] = POR_ID[id].caja; return Math.max(w, h) / Math.min(w, h); };
   mal(lados('cuadrado') === 1, 'el cuadrado no es cuadrado'); mal(lados('rectangulo') >= 1.6, 'rectángulo casi cuadrado');
   mal(lados('ovalo') >= 1.45, 'óvalo casi círculo'); mal(lados('rombo') >= 1.45, 'rombo casi cuadrado');
@@ -98,7 +110,7 @@ const TRACE = `${COMUN}
     mal(q('.tracer .relleno'), 'no se rellena'); mal(dicho.some((d) => / Es una? /.test(d)), 'no dice qué es'); cabe('pizarra terminada');
     return b;
   }
-  mal(qq('.album-item').length === 18, 'no salen las 18'); cabe('elegir');
+  mal(qq('.album-item').length === 22, 'no salen las 22'); cabe('elegir'); nombres();
   q('.pick-random').click();
   for (let i = 0; i < 3; i++) (await dibujar()).click();
   await hasta(() => q('.round-end'), 'fin de ronda'); cabe('fin');
@@ -228,11 +240,13 @@ const BUILD = (nivel, tocando) => `${COMUN}
   return fallos;`;
 
 const ALBUM = `${COMUN}
-  mal(qq('.album-item').length === 24, 'no salen las 24'); cabe('álbum');
+  for (const [k, n] of [[1, 9], [0, 22]]) {
+  qq('.tabs-formas .tab')[k].click(); await espera(60); mal(qq('.album-item').length === n, 'no salen las ' + n); cabe('álbum'); nombres();
   for (const b of qq('.album-item')) {
     b.click(); await espera(15);
     const m = q('.modal-card'), r = m.getBoundingClientRect(); mal(r.top >= 0 && r.bottom <= innerHeight && m.scrollHeight <= m.clientHeight + 1, 'ficha de ' + b.ariaLabel + ': no cabe');
     mal(m.querySelectorAll('.ficha-cosa').length === 3, 'cosas'); m.querySelector('button.btn').click(); mal(!q('.modal'), 'no se cierra');
+  }
   }
   qq('.album-item')[2].click(); await espera(20); q('.modal a').click(); await hasta(() => q('.tracer') && !q('.modal'), 'ir a dibujar');
   return fallos;`;
@@ -268,6 +282,7 @@ for (const [n, [juego, ronda]] of [['listen', 6], ['name', 6], ['find', 5]].entr
   partida(`${juego} nivel ${level}`, juego, PREGUNTAS(juego, level, ronda), { level, grupo: GRUPO(level + n + k * 2) }, TAM[(level + k * 2 + n) % 4]);
 }
 if (toca('build')) for (const level of [1, 2, 3, 4]) for (const k of [0, 1]) partida(`build nivel ${level} ${k ? 'tocando' : 'arrastrando'}`, 'build', BUILD(level, !!k), { level, grupo: 'cuerpos' }, TAM[(level + k * 2) % 4]);
+if (toca('album')) for (const tam of TAM) partida('lista de dibujar', 'trace', `${COMUN}\n  await hasta(() => q('.album-item'), 'lista'); await espera(80); cabe('lista'); nombres(); return fallos;`, {}, tam);
 if (toca('album')) for (const tam of TAM) partida('album', 'album', ALBUM, {}, tam);
 if (toca('memory')) for (const level of [1, 2, 3, 4]) partida(`memory nivel ${level}`, 'memory', MEMORY(level), { level, grupo: GRUPO(level) }, TAM[level - 1]);
 if (toca('cuerpos')) for (const [k, r] of ['trace', 'fit'].entries()) partida(`${r} con el grupo de los cuerpos`, r, k ? FIT(2, true) : TRACE, { level: 2, grupo: 'cuerpos' });

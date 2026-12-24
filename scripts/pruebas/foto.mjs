@@ -31,7 +31,7 @@ const GRUPOS = [
     ...(grupo === 'p1' ? ['', 'album', 'free', 'lab', 'ajustes'] : []), 'paint', 'listen', 'choose', 'sort', 'find', 'mix',
   ], { 'mis-colores:v1': { stars: { rojo: 12, azul: 1, gris: 3 }, calm: true, grupo, level } }]),
   ...[[1, 'primeras'], [2, 'nuevas'], [3, 'lados'], [4, 'todas'], [3, 'mas', 5], [4, 'cuerpos', 6]].map(([level, grupo, n = level]) => [`formas${n}`, 'mis-formas/', level === 1
-    ? ['', 'trace', 'trace/circulo', 'trace/cuadrado', 'trace/estrella', 'fit', 'listen', 'name', 'find', 'memory', 'build/casa', 'album', 'lab', 'ajustes'] : ['trace', `trace/${{ 2: 'corazon', 3: 'octogono', 4: 'rombo', 5: 'luna', 6: 'cruz' }[n]}`, 'fit', 'listen', 'name', 'find', 'memory', `build/${{ 2: 'pez', 3: 'tren', 4: 'cohete' }[level]}`],
+    ? ['', 'trace', 'trace/circulo', 'trace/cuadrado', 'trace/estrella', 'fit', 'listen', 'name', 'find', 'memory', 'build/casa', 'album', 'lab', 'ajustes'] : ['trace', `trace/${{ 2: 'corazon', 3: 'dodecagono', 4: 'rombo', 5: 'luna', 6: 'cruz' }[n]}`, 'fit', 'listen', 'name', 'find', 'memory', `build/${{ 2: 'pez', 3: 'tren', 4: 'cohete' }[level]}`],
   { 'mis-formas:v1': { stars: { circulo: 3, cuadrado: 1, estrella: 2 }, calm: true, demo: false, level, grupo } }]),
   ...[['donde', 1], ['como', 3], ['cuanto', 2], ['estado', 4], ['pasa', 2], ['cuando', 3], ['siento', 1]].map(([familia, level]) => [`conceptos-${familia}`, 'mis-conceptos/', [
     ...(familia === 'donde' ? ['', 'ajustes'] : []), 'put', 'look', 'listen', 'choose', 'opposite', 'memory', 'album',

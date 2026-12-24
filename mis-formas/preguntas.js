@@ -2,7 +2,7 @@
 // Qué sale en cada ronda. Sin pantalla: solo elige formas (se prueba aparte).
 import { shuffle } from '../core/lib/dom.js';
 import { menosPremiados } from '../core/lib/ronda.js';
-import { FORMAS, CUERPOS, POR_ID, VARIANTES } from './datos/formas.js';
+import { FORMAS, CUERPOS, POR_ID, VARIANTES, casiIguales } from './datos/formas.js';
 import { OBJETOS, objetosDe } from './datos/objetos.js';
 
 /** @typedef {import('./datos/formas.js').Forma} Forma */
@@ -24,7 +24,7 @@ export function tableros({ lista, nivel, n = TABLEROS }) {
   const cuantos = HUECOS[nivel - 1];
   return menosPremiados(n, lista, (f) => f.id).map((primera) => {
     const out = [primera];
-    const add = (/** @type {Forma[]} */ l) => { for (const f of shuffle(l)) if (out.length < cuantos && !out.includes(f)) out.push(f); };
+    const add = (/** @type {Forma[]} */ l) => { for (const f of shuffle(l)) if (out.length < cuantos && !out.includes(f) && !out.some((x) => casiIguales(x, f, nivel))) out.push(f); };
     if (nivel === 1) { // muy distintas entre sí
       add(lista.filter((f) => !seParecen(primera, f)));
       add(FORMAS.filter((f) => !seParecen(primera, f)));
@@ -57,7 +57,7 @@ const OPCIONES = [2, 3, 3, 4];
  * @param {Forma} f @param {{ lista: Forma[], nivel: number, vale: (otra: Forma) => boolean }} o
  */
 function otras(f, { lista, nivel, vale }) {
-  const todas = [...shuffle(lista), ...shuffle(f.cuerpo ? CUERPOS : FORMAS)].filter((x, i, l) => l.indexOf(x) === i && x !== f && vale(x));
+  const todas = [...shuffle(lista), ...shuffle(f.cuerpo ? CUERPOS : FORMAS)].filter((x, i, l) => l.indexOf(x) === i && x !== f && !casiIguales(f, x, nivel) && vale(x));
   const peso = (/** @type {Forma} */ x) => (nivel === 1 ? Number(seParecen(f, x)) : nivel >= 3 ? Number(!seParecen(f, x)) : 0);
   return todas.sort((a, b) => peso(a) - peso(b));
 }
@@ -88,6 +88,19 @@ export const paraNombrar = ({ lista, nivel, n }) => menosPremiados(n, lista, (f)
   const o = nivel === 4 ? shuffle(objetosDe(f.id).filter((x) => !f.cuerpo || !x.dentro.length))[0] : undefined;
   return { f, o, opciones: shuffle([f, ...otras(f, { lista, nivel, vale: (x) => !esUna(x, f) && !o?.dentro.includes(x.id) }).slice(0, OPCIONES[nivel - 1] - 1)]) };
 });
+
+/**
+ * Las formas de «Parejas»: del grupo, sin dos casi iguales; si no llegan, se completan con otras.
+ * @param {{ lista: Forma[], nivel: number, n: number }} o @returns {Forma[]}
+ */
+export function paraParejas({ lista, nivel, n }) {
+  /** @type {Forma[]} */
+  const out = [];
+  for (const f of [...menosPremiados(lista.length, lista, (x) => x.id), ...shuffle(lista[0].cuerpo ? CUERPOS : FORMAS)]) {
+    if (out.length < n && !out.includes(f) && !out.some((x) => casiIguales(x, f, nivel))) out.push(f);
+  }
+  return out;
+}
 
 /** Cosas de cada pregunta de «Busca la forma», por nivel. */
 const COSAS = [2, 3, 3, 6];

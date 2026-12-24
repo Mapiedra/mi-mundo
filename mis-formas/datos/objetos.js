@@ -15,7 +15,16 @@
  * @property {[number, number, number, number]} [caja]   lo que se ve; por defecto, la forma con un poco de aire
  * @property {string[]} dentro   otras formas que se ven en el dibujo: si se preguntan, esta cosa no sale
  */
-import { CARAS_CUBO, TAPA_CILINDRO, CARA_PIRAMIDE, CARA_PRISMA } from './formas.js';
+import { CARAS_CUBO, TAPA_CILINDRO, CARA_PIRAMIDE, CARA_PRISMA, CARAS_POLIEDRO, PUNTOS } from './formas.js';
+
+/** El mismo polígono, más pequeño. @param {string} id @param {number} k */
+const menor = (id, k) => { const l = PUNTOS[id], cy = l.reduce((s, q) => s + q[1], 0) / l.length; return `M${l.map(([x, y]) => `${(70 + (x - 70) * k).toFixed(1)},${(cy + (y - cy) * k).toFixed(1)}`).join('L')}Z`; };
+/** Del centro a cada vértice. @param {string} id */
+const radios = (id) => { const l = PUNTOS[id], cy = l.reduce((s, q) => s + q[1], 0) / l.length; return l.map((q) => `M70,${cy.toFixed(1)}L${q}`).join(''); };
+/** Un punto en cada lado, a k del centro. @param {string} id @param {number} k @param {(x: string, y: string, i: number) => string} f */
+const enLados = (id, k, f) => { const l = PUNTOS[id], cy = l.reduce((s, q) => s + q[1], 0) / l.length; return l.map((q, i) => { const r = l[(i + 1) % l.length]; return f((70 + ((q[0] + r[0]) / 2 - 70) * k).toFixed(1), (cy + ((q[1] + r[1]) / 2 - cy) * k).toFixed(1), i); }).join(''); };
+/** Uno de cada dos sectores. @param {string} id */
+const alternos = (id) => PUNTOS[id].map((q, i, l) => (i % 2 ? '' : `M70,70L${q}L${l[(i + 1) % l.length]}Z`)).join('');
 
 /** @type {[string, string, string, Partial<Objeto>][]}  forma, cosa, color y dibujo */
 const LISTA = [
@@ -58,6 +67,18 @@ const LISTA = [
   ['octogono', 'la señal de stop', '#d6362f', { encima: `<path d="M48.9,19L19,48.9V91.1L48.9,121H91.1L121,91.1V48.9L91.1,19Z" fill="none" stroke="#fff" stroke-width="4"/><path d="M43,58H33V70H43V82H32M50,58H62M56,58V82M69,58H81V82H69ZM89,82V58H100V71H89" stroke="#fff" stroke-width="5.5"/>` }],
   ['octogono', 'la sombrilla', '#f3c33c', { dentro: ['triangulo'], encima: `<g fill="#3d85c6" stroke="none"><path d="M70,70L45.1,9.9H94.9ZM70,70L130.1,45.1V94.9ZM70,70L94.9,130.1H45.1ZM70,70L9.9,94.9V45.1Z"/></g><path d="M45.1,9.9L94.9,130.1M94.9,9.9L45.1,130.1M130.1,45.1L9.9,94.9M130.1,94.9L9.9,45.1" stroke-width="3"/><circle cx="70" cy="70" r="6" fill="#fff"/>` }],
   ['octogono', 'la gema', '#58c2a8', { dentro: ['trapecio'], encima: `<path d="M57.6,40L40,57.6V82.4L57.6,100H82.4L100,82.4V57.6L82.4,40Z" fill="#a9e6d6" stroke="#23806a" stroke-width="3"/><path d="M57.6,40L45.1,9.9M82.4,40L94.9,9.9M100,57.6L130.1,45.1M100,82.4L130.1,94.9M82.4,100L94.9,130.1M57.6,100L45.1,130.1M40,82.4L9.9,94.9M40,57.6L9.9,45.1" stroke="#23806a" stroke-width="3"/><path d="M54,64L64,54" stroke="#fff" stroke-width="6"/>` }],
+  ['heptagono', 'el pastillero', '#bfe3f7', { dentro: ['triangulo', 'circulo'], encima: `<path d="${radios('heptagono')}" stroke-width="3"/>${enLados('heptagono', 0.66, (x, y, i) => `<circle cx="${x}" cy="${y}" r="7" fill="${['#e0455a', '#f3c33c', '#6fb545'][i % 3]}" stroke-width="3"/>`)}` }],
+  ['heptagono', 'la moneda inglesa', '#cfd5de', { encima: `<path d="${menor('heptagono', 0.82)}" stroke="#8891a3" stroke-width="3"/><path d="M62,54H46V68Q62,64 62,78Q62,92 45,88M83,54C69,54 69,90 83,90C97,90 97,54 83,54Z" stroke="#5b6478" stroke-width="7"/>` }],
+  ['heptagono', 'el medallón', '#f3c33c', { dentro: ['corazon'], caja: [-26, -48, 192, 192], detras: `<path d="M12,-46L64,6M128,-46L76,6" stroke="#b98a14" stroke-width="6" stroke-dasharray="9 6"/>`, encima: `<path d="M70,60C64,42 40,44 42,64C44,82 60,92 70,104C80,92 96,82 98,64C100,44 76,42 70,60Z" fill="#d6362f"/>` }],
+  ['eneagono', 'el reloj de pared', '#fffdf6', { encima: `<path d="${menor('eneagono', 0.9)}" stroke="#7a4a21" stroke-width="8"/><path d="M70,28V34M70,108V114M28,71H34M106,71H112" stroke-width="5"/><path d="M70,71V42M70,71L48,82" stroke-width="6"/><circle cx="70" cy="71" r="4" fill="#2b2b33"/>` }],
+  ['eneagono', 'la tarta', '#fbd3e0', { dentro: ['triangulo', 'circulo'], encima: `<path d="${radios('eneagono')}" stroke="#c9698b" stroke-width="3"/>${enLados('eneagono', 0.74, (x, y) => `<circle cx="${x}" cy="${y}" r="6" fill="#d6362f" stroke-width="3"/>`)}` }],
+  ['eneagono', 'la mesa', '#c98a52', { dentro: ['circulo'], encima: `<path d="${menor('eneagono', 0.86)}" stroke="#8a5524" stroke-width="3"/><circle cx="70" cy="71" r="24" fill="#fff"/><circle cx="70" cy="71" r="14" stroke="#8fb0d3" stroke-width="3"/><path d="M34,56V88M106,56V88" stroke="#5b6478" stroke-width="5"/>` }],
+  ['decagono', 'la piscina', '#eef3f8', { encima: `<path d="${menor('decagono', 0.8)}" fill="#6cc5ea" stroke-width="3"/><path d="M36,58Q44,50 52,58T68,58M66,78Q74,70 82,78T98,78M42,94Q50,86 58,94T74,94" stroke="#fff" stroke-width="5"/>` }],
+  ['decagono', 'la cama elástica', '#3d85c6', { encima: `<path d="${menor('decagono', 0.74)}" fill="#3b4152"/>${enLados('decagono', 0.87, (x, y) => `<path d="M${x},${y}h.1" stroke="#fff" stroke-width="6"/>`)}<path d="M62,70H78M70,62V78" stroke="#8891a3" stroke-width="4"/>` }],
+  ['decagono', 'la telaraña', '#eef1f8', { dentro: ['triangulo', 'circulo'], encima: `<path d="${radios('decagono')}${menor('decagono', 0.72)}${menor('decagono', 0.44)}" stroke="#8891a3" stroke-width="3"/><path d="M58,62L48,54M58,70H46M58,78L48,86M82,62L92,54M82,70H94M82,78L92,86" stroke-width="3"/><circle cx="70" cy="70" r="12" fill="#2b2b33"/><path d="M66,68V69M74,68V69" stroke="#fff"/>` }],
+  ['dodecagono', 'la noria', '#e3f1fb', { dentro: ['triangulo', 'circulo'], caja: [-26, -14, 192, 192], detras: `<path d="M70,70L34,172M70,70L106,172M20,174H120" stroke-width="8"/>`, encima: `<path d="${radios('dodecagono')}" stroke="#8891a3" stroke-width="3"/>${PUNTOS.dodecagono.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="9" fill="${['#e0455a', '#f3c33c', '#3d85c6', '#6fb545'][i % 4]}" stroke-width="3"/>`).join('')}<circle cx="70" cy="70" r="9" fill="#f3c33c"/>` }],
+  ['dodecagono', 'la libra', '#f3c33c', { dentro: ['circulo'], encima: `<circle cx="70" cy="70" r="42" fill="#dfe4ec" stroke="#8891a3"/><path d="M58,54L72,44V96M57,96H87" stroke="#5b6478" stroke-width="8"/>` }],
+  ['dodecagono', 'la carpa', '#fff', { dentro: ['triangulo'], encima: `<path d="${alternos('dodecagono')}" fill="#e0455a" stroke-width="3"/><circle cx="70" cy="70" r="7" fill="#f3c33c"/>` }],
   // Más formas
   ['luna', 'el cruasán', '#e2a04a', { encima: `<g stroke="#9c5f1c" stroke-width="4"><path d="M85,14L82,25M54,29L67,43M36,58L56,65M36,83L56,77M55,112L67,97M85,126L82,115"/></g>` }],
   ['luna', 'la lamparita', '#ffe58a', { caja: [-20, -10, 180, 180], detras: `<path d="M75,126V150" stroke="#7a4a21" stroke-width="10"/><path d="M42,154H108" stroke="#7a4a21" stroke-width="12"/>`, encima: `<path d="M46,64V65M59,79V80" stroke-width="7"/><path d="M50,94Q57,98 62,93" stroke-width="4"/>` }],
@@ -96,6 +117,15 @@ const LISTA = [
   ['prisma', 'el queso', '#f7cf55', { encima: `${CARA_PRISMA}<g fill="#d9a425" stroke="#a87412" stroke-width="3"><ellipse cx="40" cy="86" rx="8" ry="9"/><ellipse cx="58" cy="106" rx="5" ry="5"/><ellipse cx="78" cy="60" rx="7" ry="10"/><ellipse cx="102" cy="78" rx="8" ry="11"/></g>` }],
   ['prisma', 'el calendario de mesa', '#e76f51', { encima: `<path d="M46,42L82,118L128,92L92,16Z" fill="#fff"/><path d="M46,42L92,16L99,31L53,57Z" fill="#d6362f"/><g stroke="#5b6478" stroke-width="5"><path d="M64,65V66M77,58V59M90,51V52M72,82V83M85,75V76M98,68V69M80,99V100M93,92V93M106,85V86"/></g>` }],
   ['prisma', 'la chocolatina', '#8a5530', { encima: `<path d="M46,42L82,118L128,92L92,16Z" fill="#f3c33c"/><path d="M56,36L92,112M82,22L118,98" stroke="#b5273f" stroke-width="6"/><path d="M34,92L46,66L58,92" stroke="#c98a52" stroke-width="5" fill="none"/>` }],
+  ['octaedro', 'el diamante', '#8fdcf0', { encima: `${CARAS_POLIEDRO.octaedro}<path d="M112,14V30M104,22H120M22,24V34M17,29H27" stroke="#f3c33c" stroke-width="4"/>` }],
+  ['octaedro', 'el dado de ocho caras', '#6fb545', { encima: `${CARAS_POLIEDRO.octaedro}<path transform="translate(22 4)" d="M58,56C48,56 48,42 58,42C68,42 68,56 58,56C46,56 46,74 58,74C70,74 70,56 58,56Z" stroke="#fff" stroke-width="5"/>` }],
+  ['octaedro', 'el adorno de cristal', '#c9a4ee', { caja: [-26, -46, 192, 192], detras: `<path d="M70,8V-44" stroke-width="3"/><circle cx="70" cy="-4" r="6" fill="#f3c33c"/>`, encima: CARAS_POLIEDRO.octaedro }],
+  ['dodecaedro', 'el dado de doce caras', '#d6453d', { encima: `${CARAS_POLIEDRO.dodecaedro}<path d="M54,63L61,57V84M71,63Q72,57 79,57Q87,57 86,65Q85,70 71,84H87" stroke="#fff" stroke-width="5"/>` }],
+  ['dodecaedro', 'el calendario de doce caras', '#fdf6e6', { encima: `${CARAS_POLIEDRO.dodecaedro}<path d="M56,56H84" stroke="#d6362f" stroke-width="7"/><path d="M56,68V69M70,68V69M84,68V69M56,79V80M70,79V80M84,79V80M63,90V91M77,90V91" stroke="#5b6478" stroke-width="6"/>` }],
+  ['dodecaedro', 'el farolillo', '#f6a52d', { caja: [-26, -44, 192, 192], detras: `<path d="M70,10V-42M70,130V146" stroke-width="4"/><path d="M62,130V144M78,130V144" stroke="#d6362f" stroke-width="5"/>`, encima: `${CARAS_POLIEDRO.dodecaedro}<path d="M70,56C60,70 60,86 70,86C80,86 80,70 70,56Z" fill="#fff3b8" stroke-width="3"/>` }],
+  ['icosaedro', 'el dado de veinte caras', '#7e6bd6', { encima: `${CARAS_POLIEDRO.icosaedro}<path d="M57,69Q58,65 63,65Q68,65 67,70Q66,74 57,83H68M78,65C72,65 72,83 78,83C84,83 84,65 78,65Z" stroke="#fff" stroke-width="4"/>` }],
+  ['icosaedro', 'la piñata', '#e76fa8', { caja: [-26, -40, 192, 192], detras: `<path d="M70,10V-38" stroke-width="4"/><path d="M52,120V148M88,120V148" stroke="#f3c33c" stroke-width="6"/><path d="M64,126V150M76,126V150" stroke="#3d85c6" stroke-width="6"/>`, encima: CARAS_POLIEDRO.icosaedro }],
+  ['icosaedro', 'la pelota de papel', '#58c2a8', { detras: `<path d="M44,140H96" stroke="#c3cad6" stroke-width="8"/>`, encima: CARAS_POLIEDRO.icosaedro }],
 ];
 
 /** @param {string} t */

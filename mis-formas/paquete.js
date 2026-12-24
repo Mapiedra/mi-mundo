@@ -1,7 +1,7 @@
 // @ts-check
 // Mis Formas: dibujarlas con el dedo, encajarlas en su hueco y reconocerlas, con voz.
 import { GRUPOS, LEVELS, TODAS, forma } from './comun.js';
-import { preguntasEscuchar, preguntasNombre, primeraCarta, segundaCarta } from './juegos/hechas.js';
+import { preguntasEscuchar, preguntasNombre, formasParejas, primeraCarta, segundaCarta } from './juegos/hechas.js';
 
 /** @typedef {import('./comun.js').Forma} Forma */
 
@@ -44,7 +44,7 @@ export default {
     { id: 'find', tipo: 'propio', modulo: './juegos/buscar.js', titulo: 'Busca la forma', icono: '🔎', color: 'red', pista: 'Encuentra cosas con esa forma' },
     { id: 'build', tipo: 'propio', modulo: './juegos/construir.js', titulo: 'Construye', icono: '🏠', color: 'navy', pista: 'Haz una casa, un barco, un pez…' },
     { id: 'memory', tipo: 'parejas', titulo: 'Parejas', icono: '🃏', color: 'purple', pista: 'Junta las que son iguales',
-      opciones: { titulo: 'Busca las parejas', decir: 'Busca las parejas', primera: primeraCarta, segunda: segundaCarta } },
+      opciones: { titulo: 'Busca las parejas', decir: 'Busca las parejas', elegir: formasParejas, primera: primeraCarta, segunda: segundaCarta } },
     { id: 'album', tipo: 'propio', modulo: './juegos/album.js', titulo: 'Mis formas', icono: '⭐', color: '', pista: 'Todas, con tus estrellas' },
     // Sin tarjeta: para revisar los dibujos.
     { id: 'lab', tipo: 'propio', modulo: './juegos/lab.js', titulo: 'Laboratorio de formas', icono: '🔬', color: 'navy', pista: 'Todos los dibujos', oculto: true },

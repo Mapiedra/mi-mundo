@@ -22,7 +22,7 @@ export function mount(view, { scope, setRepeat, arg }) {
       el('div.pick-head', {}, el('p.album-head', {}, '¿Qué forma quieres dibujar?'),
         el('button.btn.pick-random', { type: 'button', onclick: () => { sfx.pop(); start(); } }, '🎲 Al azar')),
       el('div.fit-area.album-area', {}, grid));
-    fitGrid(scope, grid, FORMAS.length, { gap: (w) => (w < 500 ? 8 : 14), max: 250 });
+    fitGrid(scope, grid, FORMAS.length, { gap: (w) => (w < 500 ? 6 : 14), max: 250, ratio: Math.min(innerWidth, innerHeight) < 500 ? 0.8 : 1 });
     const say = () => speak('¿Qué forma quieres dibujar? Toca una');
     setRepeat(say);
     say();
