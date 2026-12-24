@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#4a5563"/>
+  <path transform="translate(1 4) scale(2.55)" d="M100 18C118 18 121 36 136 34C156 31 170 44 163 62C158 76 182 80 181 100C180 120 158 118 161 136C164 157 144 167 128 159C114 152 109 180 91 177C75 174 80 153 63 155C42 157 31 142 39 126C46 111 19 108 21 89C23 72 46 78 45 61C44 43 61 33 78 39C90 43 85 18 100 18Z" fill="#fff" stroke="#1b1f24" stroke-width="5" stroke-linejoin="round"/>
+  <path transform="translate(196 190) scale(1.58)" d="M0 -34C8 -16 24 -2 24 14A24 24 0 0 1 -24 14C-24 -2 -8 -16 0 -34Z" fill="#e01f1f" stroke="#1b1f24" stroke-width="4.4" stroke-linejoin="round"/>
+  <path transform="translate(318 190) scale(1.58)" d="M0 -34C8 -16 24 -2 24 14A24 24 0 0 1 -24 14C-24 -2 -8 -16 0 -34Z" fill="#1c5fd6" stroke="#1b1f24" stroke-width="4.4" stroke-linejoin="round"/>
+  <path transform="translate(196 314) scale(1.58)" d="M0 -34C8 -16 24 -2 24 14A24 24 0 0 1 -24 14C-24 -2 -8 -16 0 -34Z" fill="#ffe01a" stroke="#1b1f24" stroke-width="4.4" stroke-linejoin="round"/>
+  <path transform="translate(318 314) scale(1.58)" d="M0 -34C8 -16 24 -2 24 14A24 24 0 0 1 -24 14C-24 -2 -8 -16 0 -34Z" fill="#22a03c" stroke="#1b1f24" stroke-width="4.4" stroke-linejoin="round"/>
+</svg>
