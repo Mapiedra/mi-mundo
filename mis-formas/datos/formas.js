@@ -18,6 +18,8 @@
  * @property {number} giro        cuántos grados se puede girar sin que parezca otra
  * @property {string[]} tambien   formas que son un caso de esta (un cuadrado es un rectángulo): si se pide esta, no se ofrecen
  * @property {string[]} similar   formas que se parecen
+ * @property {boolean} [cuerpo]    con volumen: no se dibuja con el dedo ni se encaja
+ * @property {string} [encima]     de los cuerpos, las caras y el brillo (SVG)
  */
 
 /** Vértices de un polígono regular, desde arriba y hacia la izquierda. @param {number} n @param {number} cx @param {number} cy @param {number} R @param {number} [r] radio de los entrantes @param {number} [ini] ángulo del primero */
@@ -67,7 +69,8 @@ export const GRUPOS = [
   { id: 'primeras', label: 'Las primeras', icon: '🔺', color: 'blue', hint: 'Círculo, cuadrado, triángulo…', formas: ['circulo', 'cuadrado', 'triangulo', 'rectangulo'] },
   { id: 'nuevas', label: 'Nuevas', icon: '⭐', color: 'amber', hint: 'Óvalo, rombo, estrella y corazón', formas: ['ovalo', 'rombo', 'estrella', 'corazon'] },
   { id: 'lados', label: 'Con más lados', icon: '🐝', color: 'teal', hint: 'Semicírculo, pentágono y hexágono', formas: ['semicirculo', 'pentagono', 'hexagono'] },
-  { id: 'todas', label: 'Todas', icon: '🧩', color: 'purple', hint: 'Las once formas', formas: Object.keys(DIBUJO) },
+  { id: 'cuerpos', label: 'Cuerpos', icon: '🧊', color: 'red', hint: 'Esfera, cubo, cilindro y cono', formas: ['esfera', 'cubo', 'cilindro', 'cono'] },
+  { id: 'todas', label: 'Todas', icon: '🧩', color: 'purple', hint: 'Las once formas planas', formas: Object.keys(DIBUJO) },
 ];
 
 const NOMBRES = {
@@ -87,8 +90,33 @@ export const FORMAS = Object.entries(DIBUJO).map(([id, { d, caja, tip, giro }]) 
     tambien: TAMBIEN[id] || [], similar: PARECIDAS.filter((p) => p.includes(id)).map((p) => (p[0] === id ? p[1] : p[0])),
   };
 });
+const claro = 'fill="#fff" fill-opacity=".34"', oscuro = 'fill="#1a1f33" fill-opacity=".2"';
+/** Lo que se ve de un cubo además de su silueta: la cara de arriba, clara, y la de al lado, oscura. */
+export const CARAS_CUBO = `<path d="M14,46L42,16H126L98,46Z" ${claro}/><path d="M98,46L126,16V98L98,126Z" ${oscuro}/>`;
+export const TAPA_CILINDRO = `<ellipse cx="70" cy="32" rx="46" ry="18" ${claro}/>`;
+
+/** @type {[string, string, [number, number, number, number], string, string[]][]}  id, silueta, caja, caras y parecidas */
+const VOLUMEN = [
+  ['esfera', 'M70,10 A60,60 0 1 0 70,130 A60,60 0 1 0 70,10', [10, 10, 120, 120], `<path d="M112,28A60,60 0 0 1 28,113A72,72 0 0 0 112,28Z" ${oscuro} stroke="none"/><ellipse cx="50" cy="42" rx="17" ry="11" transform="rotate(-38 50 42)" fill="#fff" fill-opacity=".6" stroke="none"/>`, ['cono']],
+  ['cubo', 'M14,46 L42,16 L126,16 L126,98 L98,126 L14,126 L14,46', [14, 16, 112, 110], CARAS_CUBO, ['cilindro']],
+  ['cilindro', 'M24,32 A46,18 0 0 1 116,32 L116,108 A46,18 0 0 1 24,108 L24,32', [24, 14, 92, 112], `<path d="M92,48V124A46,18 0 0 0 116,108V32A46,18 0 0 1 92,48Z" ${oscuro} stroke="none"/>${TAPA_CILINDRO}`, ['cubo', 'cono']],
+  ['cono', 'M70,8 L18,110 A52,18 0 0 0 122,110 L70,8', [18, 8, 104, 120], `<path d="M70,8L122,110A52,18 0 0 1 88,127Z" ${oscuro} stroke="none"/><path d="M62,44L46,84" stroke="#fff" stroke-opacity=".6" stroke-width="8"/>`, ['esfera', 'cilindro']],
+];
+/** @type {Forma[]} */
+export const CUERPOS = VOLUMEN.map(([id, trazo, caja, encima, similar]) => {
+  const say = id === 'esfera' ? 'la esfera' : `el ${id}`;
+  return { id, name: id, say, un: say.replace(/^el /, 'un ').replace(/^la /, 'una '), grupo: 'cuerpos', sub: 'cuerpos', trazo, caja, encima, similar, tambien: [], tip: '', giro: 0, cuerpo: true };
+});
+/** Planas y cuerpos. @type {Forma[]} */
+export const TODAS = [...FORMAS, ...CUERPOS];
 /** @type {Record<string, Forma>} */
-export const POR_ID = Object.fromEntries(FORMAS.map((f) => [f.id, f]));
+export const POR_ID = Object.fromEntries(TODAS.map((f) => [f.id, f]));
+
+/** Otros dibujos de la misma forma, para que no aprenda uno solo (desde «Yo solo»). @type {Record<string, { trazo: string, caja: [number, number, number, number] }[]>} */
+export const VARIANTES = Object.fromEntries(Object.entries({
+  triangulo: [[[70, 10], [32, 128], [108, 128]], [[20, 18], [20, 124], [130, 124]], [[44, 34], [8, 118], [132, 118]]],
+  rectangulo: [[[8, 46], [8, 94], [132, 94], [132, 46]]],
+}).map(([id, l]) => [id, l.map((pts) => ({ trazo: poligono(pts), caja: cajaDe(pts) }))]));
 
 export const LEVELS = [
   { id: 1, label: 'Con ayuda', icon: '⭐', hint: 'De una en una, con todas las pistas' },

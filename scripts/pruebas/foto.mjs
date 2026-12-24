@@ -28,7 +28,7 @@ const GRUPOS = [
     'write', `write/${{ p1: 'luna', p5: 'queso', p4: 'tren', p7: 'mariposa', p6: 'avión', familia: 'mia-1', todas: 'pato' }[grupo]}`, 'syllables', 'spell', 'missing', 'listen', 'memory',
   ], { 'mis-palabras:v1': { ...PAL, forma, level, grupo } }]),
   ...[[1, 'primeras'], [2, 'nuevas'], [3, 'lados'], [4, 'todas']].map(([level, grupo]) => [`formas${level}`, 'mis-formas/', level === 1
-    ? ['', 'trace', 'trace/circulo', 'trace/cuadrado', 'trace/estrella', 'fit', 'lab', 'ajustes'] : ['trace', `trace/${{ 2: 'corazon', 3: 'hexagono', 4: 'rombo' }[level]}`, 'fit'],
+    ? ['', 'trace', 'trace/circulo', 'trace/cuadrado', 'trace/estrella', 'fit', 'listen', 'name', 'find', 'memory', 'build/casa', 'album', 'lab', 'ajustes'] : ['trace', `trace/${{ 2: 'corazon', 3: 'hexagono', 4: 'rombo' }[level]}`, 'fit', 'listen', 'name', 'find', 'memory', `build/${{ 2: 'pez', 3: 'tren', 4: 'cohete' }[level]}`],
   { 'mis-formas:v1': { stars: { circulo: 3, cuadrado: 1, estrella: 2 }, calm: true, demo: false, level, grupo } }]),
   ...[['donde', 1], ['como', 3], ['cuanto', 2], ['estado', 4], ['pasa', 2], ['cuando', 3], ['siento', 1]].map(([familia, level]) => [`conceptos-${familia}`, 'mis-conceptos/', [
     ...(familia === 'donde' ? ['', 'ajustes'] : []), 'put', 'look', 'listen', 'choose', 'opposite', 'memory', 'album',

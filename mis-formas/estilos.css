@@ -15,8 +15,10 @@
 
 /* ---------- Formas dibujadas ---------- */
 .forma { display: block; width: 100%; height: 100%; overflow: visible; }
-.forma path { fill: var(--c); stroke: color-mix(in srgb, var(--c) 72%, #1a1f33); stroke-width: 4; stroke-linejoin: round; }
-.forma.hueco path { fill: #d3d8e6; stroke: #a3abc4; stroke-dasharray: 7 6; stroke-linecap: round; }
+.forma > path { fill: var(--c); stroke: color-mix(in srgb, var(--c) 72%, #1a1f33); stroke-width: 4; stroke-linejoin: round; }
+.forma.hueco > path { fill: #d3d8e6; stroke: #a3abc4; stroke-dasharray: 7 6; stroke-linecap: round; }
+
+.forma .caras { fill: none; stroke: color-mix(in srgb, var(--c) 72%, #1a1f33); stroke-width: 4; stroke-linejoin: round; stroke-linecap: round; }
 
 /* ---------- Inicio: dos tarjetas grandes y seis normales ---------- */
 .game-card.main { grid-column: auto; grid-row: auto; }
@@ -34,6 +36,7 @@
   .game-card { display: flex; text-align: center; padding: 6px; }
   .game-title, .game-card.main .game-title { align-self: auto; font-size: clamp(16px, 5cqw, 24px); }
   .game-hint { display: none; }
+  .game-card .game-icon, .game-card.main .game-icon { width: clamp(30px, 8cqh, 84px); height: clamp(30px, 8cqh, 84px); font-size: clamp(20px, 5.4cqh, 54px); }
 }
 
 /* ---------- Dibuja la forma ---------- */
@@ -82,3 +85,52 @@ html.calm .arrastrable.vuelve { transition: none; }
 
 .mini-item .forma { width: 100%; height: 100%; }
 .lab-title { margin: 6px 0 10px; font-size: 24px; }
+
+/* ---------- Cosas con su forma ---------- */
+.objeto { display: block; width: 100%; height: 100%; }
+.objeto .luz, .objeto .luz-borde { fill: none; stroke-linejoin: round; opacity: 0; }
+.objeto .luz { stroke: var(--primary); stroke-width: 7; stroke-dasharray: 12 8; }
+.objeto .luz-borde { stroke: #fff; stroke-width: 13; }
+.con-luz .luz, .con-luz .luz-borde { opacity: 1; transition: opacity .5s var(--ease); }
+html.calm .con-luz .luz, html.calm .con-luz .luz-borde { transition: none; }
+.lab-objetos { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.lab-objetos figure { margin: 0; padding: 8px; text-align: center; background: var(--card); border-radius: 14px; }
+.lab-objetos .objeto, .lab-objetos .forma { height: 140px; }
+/* Al acertar en «¿Qué forma es?» también se ilumina */
+.quiz-layout:has(.option.correct) .objeto :is(.luz, .luz-borde) { opacity: 1; }
+.stage > :is(.forma, .objeto) { width: 82%; height: 82%; }
+.logo-option.cosa { padding: 4%; }
+.cont-icon .forma { width: 1.5em; height: 1.5em; }
+.busca-head { flex: none; width: 100%; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 14px; }
+.layout .busca-head .prompt { min-width: 0; flex: 0 1 auto; white-space: normal; text-wrap: balance; }
+.busca-forma { flex: none; width: clamp(48px, 11cqh, 96px); height: clamp(48px, 11cqh, 96px); }
+.trazo-cosa { min-height: 0; height: 100%; display: grid; place-items: center; }
+.trazo-cosa .objeto { height: 100%; max-height: 300px; min-height: 0; }
+
+/* ---------- Construye ---------- */
+.capa { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 24px; pointer-events: none; }
+.capa.remate { animation: rellenar .7s var(--ease); }
+html.calm .capa.remate { animation: none; }
+.a-ciegas .sitio:not(.hint) .hueco { opacity: 0; }
+.marca { grid-area: 1 / 1; place-self: center; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; background: #fff; border: 3px dashed #8c94ad; color: #5f6680; font-size: 24px; font-weight: 900; line-height: 1; }
+.sitio.lleno .marca { display: none; }
+.piezas-lado { grid-area: options; width: 100%; height: 100%; min-width: 0; min-height: 0; display: grid; gap: 10px; grid-template-columns: minmax(0, .8fr) minmax(0, 1fr); }
+.piezas-lado .piezas-caja { grid-area: auto; }
+.modelo-caja { container-type: size; min-width: 0; min-height: 0; display: grid; place-items: center; }
+.modelo { width: 100%; height: 100%; max-width: 340px; background: #fbf7ef; border-radius: 14px; }
+.modelo-caja .modelo { width: min(100cqw, 133.33cqh); height: auto; aspect-ratio: 4 / 3; border: 3px solid #e2d6bf; }
+@container (aspect-ratio > 1.2) { .piezas-lado { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, .55fr) minmax(0, 1fr); } }
+.lab-obras { grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); }
+.lab-obras .modelo { height: auto; aspect-ratio: 4 / 3; }
+
+/* ---------- Mis formas ---------- */
+.forma-card { gap: 10px; }
+.ficha-forma { width: min(40vw, 24vh, 200px); aspect-ratio: 1; padding: 0; border: 0; background: none; cursor: pointer; }
+.ficha-cosas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.ficha-cosa { min-width: 0; padding: 8px 4px; display: grid; gap: 4px; justify-items: center; align-content: start; font-size: 15px; font-weight: 800; line-height: 1.15; border: 2px solid var(--line); border-radius: 16px; background: var(--card); cursor: pointer; }
+.ficha-cosa .objeto { height: min(13vh, 100px); }
+/* Móvil tumbado: la forma a la izquierda y lo demás al lado */
+@media (max-height: 480px) and (orientation: landscape) {
+  .forma-card { width: min(94vw, 720px); grid-template-columns: auto minmax(0, 1fr); padding: 14px 18px; gap: 4px 18px; }
+  .ficha-forma { grid-row: 1 / span 4; width: min(28vw, 50vh); }
+}

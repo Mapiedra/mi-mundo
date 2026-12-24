@@ -1,6 +1,7 @@
 // @ts-check
 // Mis Formas: dibujarlas con el dedo, encajarlas en su hueco y reconocerlas, con voz.
-import { GRUPOS, LEVELS, FORMAS, forma } from './comun.js';
+import { GRUPOS, LEVELS, TODAS, forma } from './comun.js';
+import { preguntasEscuchar, preguntasNombre, primeraCarta, segundaCarta } from './juegos/hechas.js';
 
 /** @typedef {import('./comun.js').Forma} Forma */
 
@@ -13,7 +14,7 @@ export default {
   forma: 'cuadrada',
   tema: { principal: '#3f4f9e', suave: '#e5e8f6', borde: '#bdc5e6' },
   coleccion: {
-    cargar: async () => FORMAS,
+    cargar: async () => TODAS,
     dibujo: (f) => forma(f, { entera: true }),
     cosa: 'forma',
     premio: { uno: 'estrella', varios: 'estrellas', icono: '⭐' },
@@ -38,6 +39,13 @@ export default {
   juegos: [
     { id: 'trace', tipo: 'propio', modulo: './juegos/trazar.js', titulo: 'Dibuja la forma', icono: '✍️', color: 'blue', pista: 'Repásala con el dedo', principal: true },
     { id: 'fit', tipo: 'propio', modulo: './juegos/encajar.js', titulo: 'Encaja la forma', icono: '🧩', color: 'amber', pista: 'Lleva cada pieza a su hueco', principal: true },
+    { id: 'listen', tipo: 'escuchar', titulo: 'Escucha y toca', icono: '👂', color: 'green', pista: 'Oye el nombre y toca la forma', opciones: { ronda: 6, max: 420, preguntas: preguntasEscuchar } },
+    { id: 'name', tipo: 'elegir', titulo: '¿Qué forma es?', icono: '💬', color: 'teal', pista: 'Mira la forma y di su nombre', opciones: { ronda: 6, preguntas: preguntasNombre } },
+    { id: 'find', tipo: 'propio', modulo: './juegos/buscar.js', titulo: 'Busca la forma', icono: '🔎', color: 'red', pista: 'Encuentra cosas con esa forma' },
+    { id: 'build', tipo: 'propio', modulo: './juegos/construir.js', titulo: 'Construye', icono: '🏠', color: 'navy', pista: 'Haz una casa, un barco, un pez…' },
+    { id: 'memory', tipo: 'parejas', titulo: 'Parejas', icono: '🃏', color: 'purple', pista: 'Junta las que son iguales',
+      opciones: { titulo: 'Busca las parejas', decir: 'Busca las parejas', primera: primeraCarta, segunda: segundaCarta } },
+    { id: 'album', tipo: 'propio', modulo: './juegos/album.js', titulo: 'Mis formas', icono: '⭐', color: '', pista: 'Todas, con tus estrellas' },
     // Sin tarjeta: para revisar los dibujos.
     { id: 'lab', tipo: 'propio', modulo: './juegos/lab.js', titulo: 'Laboratorio de formas', icono: '🔬', color: 'navy', pista: 'Todos los dibujos', oculto: true },
   ],
@@ -57,7 +65,10 @@ export default {
         { tipo: 'si-no', clave: 'demo', etiqueta: 'Demostración al empezar (con ayuda)' },
         { tipo: 'opciones', clave: 'round', etiqueta: 'Formas por ronda', valores: [3, 5] },
       ] },
-      { titulo: 'Juegos', lista: [{ tipo: 'si-no', clave: 'colors', etiqueta: 'Formas de colores variados' }] },
+      { titulo: 'Juegos', lista: [
+        { tipo: 'si-no', clave: 'colors', etiqueta: 'Formas de colores variados' },
+        { tipo: 'opciones', clave: 'pairs', etiqueta: 'Parejas', valores: [3, 4, 6] },
+      ] },
     ],
     probarVoz: { frase: 'Hola. Un círculo, un cuadrado y un triángulo' },
   },
