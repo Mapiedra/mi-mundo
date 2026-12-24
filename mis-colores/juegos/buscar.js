@@ -5,7 +5,7 @@ import { el, speak, sfx, celebrate, progressBar, roundEnd, dibujo, ahora, colore
 /** @param {HTMLElement} view @param {import('../comun.js').Ctx} ctx */
 export function mount(view, { scope, setRepeat, arg }) {
   function start() {
-    const s = ahora();
+    const s = ahora(arg);
     const lista = coloresDeRonda(RONDA, arg);
     const barra = progressBar(lista.length);
     /** @type {any[]} */

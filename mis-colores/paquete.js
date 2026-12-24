@@ -46,6 +46,9 @@ export default {
     { id: 'sort', tipo: 'propio', modulo: './juegos/cubos.js', titulo: 'Cada uno a su cubo', icono: '🪣', color: 'purple', pista: 'Llévalo al cubo de su color' },
     { id: 'find', tipo: 'propio', modulo: './juegos/buscar.js', titulo: 'Busca lo rojo', icono: '🔎', color: 'red', pista: 'Busca todo lo de un color' },
     { id: 'mix', tipo: 'propio', modulo: './juegos/mezclar.js', titulo: 'Mezcla colores', icono: '🧪', color: 'navy', pista: 'Junta dos y mira qué sale' },
+    { id: 'album', tipo: 'propio', modulo: './juegos/album.js', titulo: 'Mis colores', icono: '⭐', color: 'green', pista: 'Tus colores y tus estrellas' },
+    // Sin tarjeta: se abre al acabar Píntalo.
+    { id: 'free', tipo: 'propio', modulo: './juegos/libre.js', titulo: 'Pintar libre', icono: '🖼️', color: 'amber', pista: 'Pinta como quieras', oculto: true },
     // Sin tarjeta: para revisar los tonos, los dibujos y las frases.
     { id: 'lab', tipo: 'propio', modulo: './juegos/lab.js', titulo: 'Laboratorio de colores', icono: '🔬', color: 'navy', pista: 'Tonos y dibujos', oculto: true },
   ],

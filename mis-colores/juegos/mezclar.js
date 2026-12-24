@@ -6,7 +6,7 @@ import { el, speak, sfx, celebrate, tryAgain, progressBar, roundEnd, tarro, manc
 /** @param {HTMLElement} view @param {import('../comun.js').Ctx} ctx */
 export function mount(view, { scope, setRepeat, arg }) {
   function start() {
-    const { nivel, ...s } = ahora();
+    const { nivel, ...s } = ahora(arg);
     const lista = rondaMezclas(RONDA, { ...s, nivel }, arg);
     const barra = progressBar(lista.length);
     /** @type {any[]} */

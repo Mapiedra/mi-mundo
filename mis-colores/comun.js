@@ -22,8 +22,16 @@ export { PINTABLES, DE_SU_COLOR, COSAS } from './datos/cosas.js';
 /** @typedef {import('./datos/cosas.js').Cosa} Cosa */
 /** @typedef {import('../core/tipos.d.js').Pregunta} Pregunta */
 
-/** Lo elegido en el inicio y en Ajustes. @returns {import('./preguntas.js').Ahora} */
-export const ahora = () => ({ paso: /** @type {any} */ (pack.zona()).paso, nivel: pack.nivel().id, facil: !!settings.get('facil') });
+/**
+ * Lo elegido en el inicio y en Ajustes. Si se pide un color (desde el álbum), el paso es uno en el que salga.
+ * @param {string} [pedido] @returns {import('./preguntas.js').Ahora}
+ */
+export function ahora(pedido) {
+  const suyo = (pedido && POR_ID[pedido]?.paso) || 0;
+  let paso = /** @type {any} */ (pack.zona()).paso;
+  if (suyo === 5) paso = 5; else if (suyo) paso = paso === 5 ? 4 : Math.max(paso, suyo);
+  return { paso, nivel: pack.nivel().id, facil: !!settings.get('facil') };
+}
 
 /** Los colores de una ronda: el pedido (#/paint/rojo) o los que menos estrellas tienen. @param {number} n @param {string} [pedido] @returns {string[]} */
 export const coloresDeRonda = (n, pedido) => (pedido && POR_ID[pedido] ? Array(n).fill(pedido) : menosPremiados(n, pack.pool(), (/** @type {Color} */ c) => c.id).map((/** @type {Color} */ c) => c.id));
@@ -36,7 +44,7 @@ export function mancha(c, que = 'mancha') {
 
 /** «Escucha y toca»: el color o, en el Reto, una cosa de un color. @param {number} n @param {Ctx} ctx @returns {Pregunta[]} */
 export function preguntasEscuchar(n, { arg }) {
-  const s = ahora();
+  const s = ahora(arg);
   return coloresDeRonda(n, arg).map((c) => {
     if (s.nivel < 4) {
       return {
@@ -58,7 +66,7 @@ export function preguntasEscuchar(n, { arg }) {
 
 /** «¿De qué color es?»: se ve la cosa pintada; en el Reto, sin pintar, y hay que acordarse. @param {number} n @param {Ctx} ctx @returns {Pregunta[]} */
 export function preguntasElegir(n, { arg }) {
-  const s = ahora();
+  const s = ahora(arg);
   const pinta = shuffle(PINTABLES);
   return coloresDeRonda(n, arg).map((c, i) => {
     const suya = cosaDe(c);

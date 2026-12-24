@@ -7,7 +7,7 @@ import { arrastrable } from '../../core/componentes/arrastre.js';
 /** @param {HTMLElement} view @param {import('../comun.js').Ctx} ctx */
 export function mount(view, { scope, setRepeat, arg }) {
   function start() {
-    const s = ahora();
+    const s = ahora(arg);
     const { cubos, cosas } = rondaCubos(coloresDeRonda(1, arg)[0], s);
     const barra = progressBar(cosas.length);
     /** @type {any[]} */

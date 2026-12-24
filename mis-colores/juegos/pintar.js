@@ -6,7 +6,7 @@ import { el, speak, sfx, celebrate, tryAgain, addStar, progressBar, roundEnd, di
 /** @param {HTMLElement} view @param {import('../comun.js').Ctx} ctx */
 export function mount(view, { scope, setRepeat, arg }) {
   function start() {
-    const s = ahora();
+    const s = ahora(arg);
     const lista = rondaPintar(coloresDeRonda(RONDA, arg), s);
     const barra = progressBar(lista.length);
     /** @type {any[]} */
@@ -15,7 +15,11 @@ export function mount(view, { scope, setRepeat, arg }) {
 
     function preguntar() {
       if (!scope.alive) return;
-      if (i >= lista.length) return roundEnd(view, { items: ganados, onAgain: start, title: '¡Qué bien pintas!' });
+      if (i >= lista.length) {
+        roundEnd(view, { items: ganados, onAgain: start, title: '¡Qué bien pintas!' });
+        view.querySelector('.end-actions .btn-primary')?.after(el('a.btn', { href: '#/free' }, '🖼️ Pintar libre'));
+        return;
+      }
       const { piden, botes } = lista[i];
       const dos = piden.length > 1;
       const frase = pinta(piden), decir = () => speak(frase);

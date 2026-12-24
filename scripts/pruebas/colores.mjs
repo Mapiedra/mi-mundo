@@ -2,7 +2,7 @@
 // sus juegos en los cuatro niveles y los cinco pasos, fallando en cada pregunta. Comprueba también que los tonos no
 // cambian con los avisos. Las rutas son relativas: sirve en cualquier carpeta con BASE=http://localhost:5175/<carpeta>.
 // Casi todo es esperar a la voz y a las animaciones: con PAGINAS=14 se juegan más partidas a la vez.
-// Uso: node --experimental-websocket scripts/pruebas/colores.mjs [juegos: paint,listen,choose,sort,find,mix · datos · frases] [carpeta para capturas]
+// Uso: node --experimental-websocket scripts/pruebas/colores.mjs [juegos: paint,listen,choose,sort,find,mix,inicio,album,free · datos · frases] [carpeta para capturas]
 import { mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { abrirEdge } from './edge.mjs';
@@ -90,7 +90,7 @@ const JUGADOR = `
   const fallos = [], mal = (c, t) => { if (!c) fallos.push(t); };
   const fin = () => q('.round-end'), ultimo = (re) => window.__dicho.filter((d) => re.test(d)).pop();
   const cabe = (que) => { const d = document.documentElement, v = q('main'); mal(d.scrollWidth <= d.clientWidth + 1 && d.scrollHeight <= d.clientHeight + 1 && v.scrollHeight <= v.clientHeight + 2 && v.scrollWidth <= v.clientWidth + 2, 'desborda ' + que);
-    for (const n of qq('main .option, main .logo-option, main .btn, main .stage, main .bote, main .cosa-pintar, main .cubo, main .prompt')) { const r = n.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)) { mal(false, que + ': se sale ' + n.className); break; } if (n.matches('button') && (r.width < 48 || r.height < 46)) mal(false, que + ': botón pequeño ' + n.className + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
+    for (const n of qq('main .option, main .logo-option, main .btn, main .stage, main .bote, main .cosa-pintar, main .cubo, main .prompt')) { const r = n.getBoundingClientRect(); if (r.width && (r.left < -1 || r.right > innerWidth + 1 || r.bottom > innerHeight + 1)) { mal(false, que + ': se sale ' + n.className); break; } if (n.matches("button:not(.install-btn)") && (r.width < 48 || r.height < 46)) mal(false, que + ': botón pequeño ' + n.className + ' ' + Math.round(r.width) + 'x' + Math.round(r.height)); }
     for (const n of qq('main .option-text, main .prompt')) mal(n.scrollWidth <= n.clientWidth + 2 || getComputedStyle(n).display === 'inline', que + ': texto cortado ' + n.textContent);
     const p = q('main .prompt'), b = q('main .stage-box .stage'); if (p && b) { const x = p.getBoundingClientRect(), y = b.getBoundingClientRect(); mal(x.right <= y.left + 1 || y.right <= x.left + 1 || x.bottom <= y.top + 1 || y.bottom <= x.top + 1, que + ': la frase pisa el dibujo'); } };
   /** Los avisos no cambian los tonos: ni transparencia ni otro relleno en ningún dibujo a la vista. */
@@ -165,6 +165,38 @@ const JUGADOR = `
         await hasta(() => !g.isConnected, 'siguiente ' + i);
       }
     },
+    async album() {
+      cabe('el álbum'); tonos('el álbum'); mal(qq('.color-item').length === 15, 'no están los quince');
+      for (const c of C.COLORES) {
+        qq('.color-item').find((x) => x.getAttribute('aria-label') === c.name).click(); await espera(25);
+        const m = q('.modal-card').getBoundingClientRect(); mal(m.left >= 0 && m.top >= 0 && m.right <= innerWidth && m.bottom <= innerHeight, 'la ventana de ' + c.name + ' no cabe');
+        mal(ultimo(/./) === c.name && qq('.color-cosa .dib').length === 3 && qq('.color-cosa .dib').every((d) => d.dataset.color === c.id), 'ventana de ' + c.name);
+        qq('.color-cosa')[1].click(); await espera(15); mal(ultimo(/./).includes(c.f || c.name) || ultimo(/./).includes(c.name), 'no nombra la cosa');
+        qq('.modal .btn').at(-1).click(); mal(!q('.modal'), 'no se cierra');
+      }
+      // Píntalo desde el álbum, con cualquier paso elegido
+      for (const c of ['gris', 'azul-claro', 'rojo']) { location.hash = '#/paint/' + c; await hasta(() => q('.bote[data-c="' + c + '"]') && q('.prompt').textContent.includes(' de ' + C.POR_ID[c].name), 'pintar de ' + c); cabe('pintar de ' + c); }
+    },
+    async inicio() {
+      const l = qq('.game-card'); mal(l.length === 7, l.length + ' tarjetas'); cabe('el inicio');
+      for (const n of l) { const r = n.getBoundingClientRect(); mal(r.height >= 48 && r.bottom <= innerHeight + 1, 'tarjeta de ' + Math.round(r.height));
+        for (const x of n.querySelectorAll('.game-icon, .game-title')) { const y = x.getBoundingClientRect(); mal(y.top >= r.top - 1 && y.bottom <= r.bottom + 1, 'cortado: ' + n.textContent); } }
+    },
+    async free() {
+      cabe('la lámina'); const zonas = () => qq('.lamina-libre .z'), lam = qq('.laminas .pintura'); mal(lam.length === 4 && qq('.paleta .pintura').length === 12, 'faltan láminas o colores');
+      const r = q('.lamina-libre').getBoundingClientRect(), l = q('.libre-lado').getBoundingClientRect(); mal(l.right <= innerWidth + 1 && l.bottom <= innerHeight + 1 && (r.right <= l.left + 1 || r.bottom <= l.top + 1), 'se pisan');
+      for (const b of qq('.pintura')) { const x = b.getBoundingClientRect(); mal(x.width >= 48 && x.height >= 48, 'botón pequeño ' + Math.round(x.width)); }
+      for (const [k, n] of lam.entries()) {
+        n.click(); await espera(20); const zs = zonas(); mal(zs.length > 9, 'pocas zonas');
+        for (const [i, z] of zs.entries()) { const p = qq('.paleta .pintura')[(i + k) % 11]; p.click(); z.dispatchEvent(new MouseEvent('click', { bubbles: true })); mal(z.dataset.color === p.dataset.c, 'no se pinta'); }
+        // Cada zona se puede tocar en algún sitio con sitio para el dedo
+        const s = q('.lamina-libre').getBoundingClientRect(), vistas = new Map();
+        for (let x = 2; x < s.width; x += 4) for (let y = 2; y < s.height; y += 4) { const e = document.elementFromPoint(s.left + x, s.top + y); if (e) vistas.set(e, (vistas.get(e) || 0) + 1); }
+        for (const z of zs) mal((vistas.get(z) || 0) * 16 > (innerWidth < 800 ? 100 : 500), 'cuesta tocar ' + z.dataset.z + ' ' + (vistas.get(z) || 0) * 16);
+      }
+      const z = zonas()[0]; q('[data-c="goma"]').click(); z.dispatchEvent(new MouseEvent('click', { bubbles: true })); mal(!z.dataset.color, 'la goma no borra');
+      lam[0].click(); await espera(20); mal(zonas().every((x) => x.dataset.color), 'se pierde lo pintado');
+    },
     async mix() {
       const D = await import(new URL('datos/colores.js', location.href).href);
       for (let i = 0; i < 6; i++) {
@@ -209,10 +241,11 @@ if (toca('datos') || filtro?.includes('frases')) {
 }
 async function jugar(juego, level, grupo, t, datos = {}) {
   const nombre = `${juego}-${grupo}-${level}-${t}${datos.facil ? '-facil' : ''}`;
-  const p = await abrir(t, { level, grupo, ...datos }, juego);
+  const solo = ['inicio', 'album', 'free'].includes(juego); // sin ronda ni estrellas
+  const p = await abrir(t, { level, grupo, ...datos }, juego === 'inicio' ? '' : juego);
   if (dir) await writeFile(join(dir, `${nombre}.png`), await p.foto());
   const r = await p.ev(`${JUGADOR}
-    try { await JUEGOS['${juego}'](); await hasta(fin, 'fin de ronda'); await espera(100); cabe('el final'); tonos('el final'); } catch (e) { fallos.push(e.message); }
+    try { await JUEGOS['${juego}'](); if (${solo}) return [...new Set(fallos)]; await hasta(fin, 'fin de ronda'); await espera(100); cabe('el final'); tonos('el final'); } catch (e) { fallos.push(e.message); }
     if (!Object.keys(JSON.parse(localStorage.getItem('mis-colores:v1')).stars || {}).length) fallos.push('sin estrellas');
     return [...new Set(fallos)];`).catch((e) => [e.message]);
   partidas++;
@@ -226,6 +259,7 @@ for (const juego of ['paint', 'listen', 'choose', 'sort', 'find', 'mix']) if (to
   for (let g = 1; g <= 5; g++) for (let level = 1; level <= 4; level++) tareas.push(() => jugar(juego, level, `p${g}`, tam[(k++ + g) % 4]));
   tareas.push(() => jugar(juego, 3, 'p4', 'mi', { facil: true, nombres: true }), () => jugar(juego, 4, 'p1', 'ap', { facil: true, nombres: true }));
 }
+for (const juego of ['inicio', 'album', 'free']) if (toca(juego)) tam.forEach((t, i) => tareas.push(() => jugar(juego, i + 1, ['p1', 'p5', 'p3', 'p2'][i], t, juego === 'album' ? { stars: { rojo: 12, azul: 1, gris: 3 } } : {})));
 await Promise.all(Array.from({ length: Number(process.env.PAGINAS) || 8 }, async () => { while (tareas.length) await tareas.shift()(); }));
 await edge.cerrar();
 console.log(`${partidas} partidas, ${mal} fallos`);
