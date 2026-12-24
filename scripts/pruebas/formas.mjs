@@ -98,7 +98,7 @@ const TRACE = `${COMUN}
     mal(q('.tracer .relleno'), 'no se rellena'); mal(dicho.some((d) => / Es una? /.test(d)), 'no dice qué es'); cabe('pizarra terminada');
     return b;
   }
-  mal(qq('.album-item').length === 11, 'no salen las 11'); cabe('elegir');
+  mal(qq('.album-item').length === 18, 'no salen las 18'); cabe('elegir');
   q('.pick-random').click();
   for (let i = 0; i < 3; i++) (await dibujar()).click();
   await hasta(() => q('.round-end'), 'fin de ronda'); cabe('fin');
@@ -228,7 +228,7 @@ const BUILD = (nivel, tocando) => `${COMUN}
   return fallos;`;
 
 const ALBUM = `${COMUN}
-  mal(qq('.album-item').length === 15, 'no salen las 15'); cabe('álbum');
+  mal(qq('.album-item').length === 24, 'no salen las 24'); cabe('álbum');
   for (const b of qq('.album-item')) {
     b.click(); await espera(15);
     const m = q('.modal-card'), r = m.getBoundingClientRect(); mal(r.top >= 0 && r.bottom <= innerHeight && m.scrollHeight <= m.clientHeight + 1, 'ficha de ' + b.ariaLabel + ': no cabe');
@@ -250,7 +250,7 @@ const MEMORY = (nivel) => `${COMUN}
   await hasta(() => q('.round-end'), 'fin de ronda'); mal(estrellas() === pares.length, 'estrellas');
   return fallos;`;
 
-const GRUPO = (n) => ['primeras', 'nuevas', 'lados', 'todas', 'cuerpos'][n % 5];
+const GRUPO = (n) => ['primeras', 'nuevas', 'lados', 'mas', 'cuerpos'][n % 5];
 const TAM = [[1280, 800], [800, 1280], [375, 667], [844, 390]];
 /** @type {(() => Promise<void>)[]} */
 const tareas = [];
@@ -263,7 +263,7 @@ const partida = (nombre, ruta, prueba, almacen, [ancho, alto] = TAM[0]) => tarea
 });
 if (toca('reglas')) partida('reglas', '', REGLAS, {});
 if (toca('trace')) for (const level of [1, 2, 3, 4]) partida(`trace nivel ${level}`, 'trace', TRACE, { level, grupo: 'todas' }, TAM[level - 1]);
-if (toca('fit')) for (const level of [1, 2, 3, 4]) for (const [k, tam] of TAM.entries()) partida(`fit nivel ${level} ${k % 2 ? 'tocando' : 'arrastrando'}`, 'fit', FIT(level, !!(k % 2)), { level, grupo: ['primeras', 'nuevas', 'lados', 'todas'][(level + k) % 4] }, tam);
+if (toca('fit')) for (const level of [1, 2, 3, 4]) for (const [k, tam] of TAM.entries()) partida(`fit nivel ${level} ${k % 2 ? 'tocando' : 'arrastrando'}`, 'fit', FIT(level, !!(k % 2)), { level, grupo: ['primeras', 'nuevas', 'lados', 'mas'][(level + k) % 4] }, tam);
 for (const [n, [juego, ronda]] of [['listen', 6], ['name', 6], ['find', 5]].entries()) if (toca(juego)) for (const level of [1, 2, 3, 4]) for (const k of [0, 1]) {
   partida(`${juego} nivel ${level}`, juego, PREGUNTAS(juego, level, ronda), { level, grupo: GRUPO(level + n + k * 2) }, TAM[(level + k * 2 + n) % 4]);
 }

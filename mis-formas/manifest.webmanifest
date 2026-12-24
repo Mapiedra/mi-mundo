@@ -2,7 +2,7 @@
   "id": "./",
   "name": "Mis Formas",
   "short_name": "Mis Formas",
-  "description": "Las formas en español con voz: dibújalas con el dedo, encájalas en su hueco, búscalas en objetos y construye dibujos con ellas. Once formas planas y cuatro cuerpos, con cuatro niveles de ayuda. Pensada para niños con autismo. Gratis, sin anuncios y funciona sin conexión.",
+  "description": "Las formas en español con voz: dibújalas con el dedo, encájalas en su hueco, búscalas en objetos y construye dibujos con ellas. Dieciocho formas planas y seis cuerpos, con cuatro niveles de ayuda. Pensada para niños con autismo. Gratis, sin anuncios y funciona sin conexión.",
   "lang": "es",
   "dir": "ltr",
   "start_url": "./",
@@ -125,7 +125,7 @@
       "sizes": "1080x2160",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Las quince formas, con sus estrellas"
+      "label": "Las veinticuatro formas, con sus estrellas"
     },
     {
       "src": "assets/screenshots/wide-fit.png",

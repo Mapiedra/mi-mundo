@@ -134,3 +134,12 @@ html.calm .capa.remate { animation: none; }
   .forma-card { width: min(94vw, 720px); grid-template-columns: auto minmax(0, 1fr); padding: 14px 18px; gap: 4px 18px; }
   .ficha-forma { grid-row: 1 / span 4; width: min(28vw, 50vh); }
 }
+
+/* ---------- Lista de grupos: son seis y caben sin desplazar ---------- */
+@media (max-width: 520px) and (max-height: 760px) {
+  .picker-card { width: 100%; padding: 14px 16px; gap: 10px; }
+  .picker-card h2 { font-size: 26px; }
+  .picker-card .picker-hint { display: none; }
+}
+@media (max-height: 480px) and (orientation: landscape) { .picker-card { padding: 10px 16px; gap: 8px; } .picker-card h2 { font-size: 22px; } }
+@media (min-width: 700px) and (orientation: landscape) { .picker-grid[data-n="6"] { grid-template-columns: repeat(3, minmax(0, 1fr)); } }

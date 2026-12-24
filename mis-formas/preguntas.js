@@ -84,7 +84,7 @@ export const paraEscuchar = ({ lista, nivel, n }) => menosPremiados(n, lista, (f
  * @param {{ lista: Forma[], nivel: number, n: number }} o @returns {{ f: Forma, o?: Objeto, opciones: Forma[] }[]}
  */
 export const paraNombrar = ({ lista, nivel, n }) => menosPremiados(n, lista, (f) => f.id).map((f) => {
-  // Solo hay cuatro cuerpos: la cosa no puede llevar otro encima (el gorro y su pompón)
+  // Hay pocos cuerpos: la cosa no puede llevar otro encima (el gorro y su pompón)
   const o = nivel === 4 ? shuffle(objetosDe(f.id).filter((x) => !f.cuerpo || !x.dentro.length))[0] : undefined;
   return { f, o, opciones: shuffle([f, ...otras(f, { lista, nivel, vale: (x) => !esUna(x, f) && !o?.dentro.includes(x.id) }).slice(0, OPCIONES[nivel - 1] - 1)]) };
 });

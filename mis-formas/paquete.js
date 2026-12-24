@@ -50,7 +50,7 @@ export default {
     { id: 'lab', tipo: 'propio', modulo: './juegos/lab.js', titulo: 'Laboratorio de formas', icono: '🔬', color: 'navy', pista: 'Todos los dibujos', oculto: true },
   ],
   ajustesPorDefecto: {
-    grupo: 'primeras', // primeras, nuevas, lados o todas
+    grupo: 'primeras', // primeras, nuevas, lados, mas, cuerpos o todas
     tolerance: 'auto', // carril del trazo: auto (según ayuda), wide, normal, tight
     demo: true,        // demostración del trazo al empezar (con ayuda)
     colors: true,      // formas de colores variados
