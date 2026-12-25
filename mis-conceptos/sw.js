@@ -4,7 +4,7 @@ importScripts('../core/sw-core.js');
 
 self.mmServiceWorker({
   id: 'mis-conceptos',
-  version: 'v2',
+  version: 'v3',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'estilos.css', 'comun.js', 'preguntas.js', 'favicon.ico',
     'datos/conceptos.js', 'datos/objetos.js', 'datos/medidas.js', 'datos/escenas/todas.js', 'datos/escenas/piezas.js',

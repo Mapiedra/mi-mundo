@@ -4,7 +4,7 @@ importScripts('../core/sw-core.js');
 
 self.mmServiceWorker({
   id: 'mis-palabras',
-  version: 'v2',
+  version: 'v3',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'estilos.css', 'comun.js', 'favicon.ico',
     'datos/palabras.js', 'datos/silabas.js', 'datos/familia.js', 'ajustes/familia.js',

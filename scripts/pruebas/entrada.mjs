@@ -46,4 +46,5 @@ a.cerrar();
 const b = await pestana(); // otra pestaña: juego suelto
 for (const juego of ['mi-garage', 'mi-pasaporte', 'mis-numeros', 'mis-letras', 'mis-palabras', 'mis-colores', 'mis-conceptos', 'mis-formas']) { await b.ir(`${BASE}/${juego}/`); await b.estado(`Suelto: ${juego}`); }
 await b.tocar('#go'); await b.estado('  pulsar ¡Vamos!');
+await b.tocar('.mundo-btn'); await b.estado('  de suelto a Mi Mundo');
 process.exit(0);

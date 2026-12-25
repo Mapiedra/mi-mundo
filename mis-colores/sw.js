@@ -4,7 +4,7 @@ importScripts('../core/sw-core.js');
 
 self.mmServiceWorker({
   id: 'mis-colores',
-  version: 'v1',
+  version: 'v2',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'estilos.css', 'comun.js', 'frases.js', 'preguntas.js', 'favicon.ico',
     'datos/colores.js', 'datos/cosas.js', 'datos/laminas.js', 'componentes/dibujos.js',

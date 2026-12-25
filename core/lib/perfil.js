@@ -41,6 +41,13 @@ export const perfil = {
 /** ¿Se llegó a este juego desde el centro? (lo apunta el centro al tocar una tarjeta) */
 export const vieneDeMiMundo = () => sessionStorage.getItem('desde-mi-mundo') === '1';
 
+/**
+ * ¿Hay que ofrecer 🌍 para ir a Mi Mundo? Sí si se llegó desde el centro y también si en este
+ * dispositivo ya se usa Mi Mundo (hay nombre): a un juego se entra además por los accesos directos
+ * del icono, por su propio icono o por un enlace, y desde ahí también hay que poder cambiar de app.
+ */
+export const hayMiMundo = () => vieneDeMiMundo() || !!state.nombre;
+
 /** «El mundo de Miguel» o «Mi Mundo» si aún no hay nombre. */
 export const nombreMundo = () => (state.nombre ? `El mundo de ${state.nombre}` : 'Mi Mundo');
 

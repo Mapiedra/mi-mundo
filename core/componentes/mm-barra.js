@@ -1,10 +1,10 @@
 // @ts-check
 // <mm-barra>: barra superior, siempre igual en todos los juegos:
-//   🏠 casa (o 🌍 Mi Mundo en el inicio, si se llegó desde el centro) · título · 🔊 repetir · ⚙️ ajustes
+//   🏠 casa (o 🌍 Mi Mundo en el inicio, si se usa Mi Mundo en el dispositivo) · título · 🔊 repetir · ⚙️ ajustes
 // El engranaje hay que mantenerlo pulsado 2 segundos y, si el adulto lo ha configurado, pide PIN o suma.
 import { el } from '../lib/dom.js';
 import { puertaAdultos } from '../lib/parental.js';
-import { vieneDeMiMundo } from '../lib/perfil.js';
+import { hayMiMundo } from '../lib/perfil.js';
 
 export class MmBarra extends HTMLElement {
   connectedCallback() {
@@ -26,12 +26,12 @@ export class MmBarra extends HTMLElement {
   /** @param {string} t */
   titulo(t) { this.h1.textContent = t; }
 
-  /** En el inicio no hay casa; si se llegó desde el centro, aparece 🌍 para volver. @param {boolean} enInicio */
+  /** En el inicio no hay casa; si se usa Mi Mundo, aparece 🌍 para cambiar de app. @param {boolean} enInicio */
   inicio(enInicio) {
     // En el propio centro (atributo «centro») nunca hay botón para volver a él
-    const desdeMundo = !this.hasAttribute('centro') && vieneDeMiMundo();
+    const conMundo = !this.hasAttribute('centro') && hayMiMundo();
     this.casaBtn.hidden = enInicio;
-    this.mundoBtn.hidden = !(enInicio && desdeMundo);
+    this.mundoBtn.hidden = !(enInicio && conMundo);
   }
 
   /** @param {(() => void) | null} fn */

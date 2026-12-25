@@ -115,6 +115,8 @@ En Ajustes (del centro o de cualquier juego):
 - **Pantalla completa** al empezar; el botón «atrás» no saca de la app.
 - **Pantalla «¡Vamos!»** (`core/lib/entrada.js`): sale al abrir Mi Mundo o un juego suelto; ese toque activa la voz,
   el sonido y la pantalla completa. Al pasar del centro a un juego, o al volver, se entra directamente.
+- **Volver a Mi Mundo:** en el inicio de cada app sale 🌍 si se llegó desde el centro o si en el dispositivo ya se usa
+  Mi Mundo (hay nombre), también al entrar por un acceso directo o por el icono de la app. Dentro de un juego, 🏠 lleva a ese inicio.
 - **Juegos que aparecen** en el centro.
 - **Bloquear el dispositivo:** una web no puede impedir salir con el botón de inicio; el sistema sí, gratis:
   «Fijar pantalla» (Android) o «Acceso Guiado» (iPhone/iPad). La guía está en Ajustes.

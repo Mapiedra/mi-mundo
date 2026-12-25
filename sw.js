@@ -7,7 +7,7 @@ const BASE_MANIFEST = new URL('manifest.webmanifest', self.registration.scope).h
 
 self.mmServiceWorker({
   id: 'mi-mundo',
-  version: 'v10',
+  version: 'v11',
   sinMotor: true,
   excluir: ['mi-garage/', 'mi-pasaporte/', 'mis-numeros/', 'mis-letras/', 'mis-palabras/', 'mis-colores/', 'mis-conceptos/', 'mis-formas/'], // cada juego tiene su propio service worker
   archivos: [

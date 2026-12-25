@@ -4,7 +4,7 @@ importScripts('../core/sw-core.js');
 
 self.mmServiceWorker({
   id: 'mis-formas',
-  version: 'v1',
+  version: 'v2',
   archivos: [
     './', 'index.html', 'manifest.webmanifest', 'paquete.js', 'estilos.css', 'comun.js', 'favicon.ico',
     '../core/componentes/arrastre.js', 'preguntas.js', 'datos/formas.js', 'datos/objetos.js', 'datos/construcciones.js', 'componentes/forma.js', 'componentes/objeto.js', 'componentes/tablero.js',
